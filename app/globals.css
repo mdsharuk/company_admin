@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #1f2937;
+  --sidebar-bg: #f3f4f6;
+  --header-bg: #ffffff;
+  --border-color: #e5e7eb;
+  --text-muted: #6b7280;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #6C5CE7;
+  --color-primary-dark: #5A4BD1;
+  --font-sans: var(--font-instrument-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Instrument Sans", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Dropdown enter animation */
+@keyframes dropdown-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Sidebar submenu enter animation */
+@keyframes submenu-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Sidebar collapsed submenu enter animation */
+@keyframes submenu-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+/* Action button styles */
+.btn-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  color: #0B3A5D !important;
+  background-color: transparent !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-color: #0B3A5D !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+.btn-action:hover {
+  background-color: transparent !important;
+  color: #0B3A5D !important;
+  border-color: #0B3A5D !important;
+}
+
+.notifications-compact td {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}

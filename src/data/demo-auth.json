@@ -1,0 +1,55 @@
+{
+  "users": {
+    "admin@company.com": {
+      "password": "password",
+      "id": "usr_company_admin",
+      "name": "Company Admin",
+      "email": "admin@company.com",
+      "role": "company_admin",
+      "accessToken": "company-admin-access-token",
+      "refreshToken": "company-admin-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_company_profile",
+        "manage_branches",
+        "manage_users",
+        "manage_roles",
+        "manage_leads",
+        "manage_call_center",
+        "manage_counselling",
+        "manage_students",
+        "manage_services",
+        "manage_packages",
+        "manage_applications",
+        "manage_visa",
+        "manage_documents",
+        "manage_accounts",
+        "manage_agents",
+        "manage_marketing",
+        "manage_tasks",
+        "view_reports",
+        "manage_settings",
+        "view_audit_logs",
+        "manage_subscription"
+      ],
+      "menus": []
+    },
+    "admin@local": {
+      "password": "password",
+      "id": "usr_admin",
+      "name": "Admin User",
+      "email": "admin@local",
+      "role": "company_admin",
+      "accessToken": "admin-access-token",
+      "refreshToken": "admin-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_users",
+        "create_user",
+        "assign_menu_permissions",
+        "view_menus"
+      ],
+      "menus": []
+    }
+  }
+}
