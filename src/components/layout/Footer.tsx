@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-gray-500">
             &copy; {new Date().getFullYear()} Study Abroad. Proudly powered by{" "}
-            <span className="text-[#0B3A5D] font-medium">Study Abroad SaaS</span>.
+            <span className="text-[#0B3A5D] font-medium">Study Abroad</span>.
           </p>
           <nav className="flex items-center gap-4">
             <Link href="/" className="text-sm text-gray-500 hover:text-[#0B3A5D] transition-colors">

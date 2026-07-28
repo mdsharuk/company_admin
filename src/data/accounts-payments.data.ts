@@ -69,7 +69,7 @@ export const mockExpenseCategories: ExpenseCategory[] = [
   { id: "EC003", name: "Office Supplies", description: "Stationery, printer supplies, furniture", itemCount: 2 },
   { id: "EC004", name: "Marketing", description: "Online ads, campaigns, promotional materials", itemCount: 2 },
   { id: "EC005", name: "Travel & Transport", description: "Client transport, staff travel, fuel", itemCount: 1 },
-  { id: "EC006", name: "Software & Tools", description: "Software licenses, SaaS subscriptions", itemCount: 1 },
+  { id: "EC006", name: "Software & Tools", description: "Software licenses, tool subscriptions", itemCount: 1 },
   { id: "EC007", name: "Training & Development", description: "Staff training, workshops, certifications", itemCount: 1 },
   { id: "EC008", name: "Salaries & Bonuses", description: "Staff salaries, bonuses, commissions", itemCount: 1 },
 ];

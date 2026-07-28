@@ -14,16 +14,6 @@ const formatLabel = (segment: string): string => {
 
 const breadcrumbMap: Record<string, string> = {
   dashboard: "Dashboard",
-  "company-management": "Company Management",
-  "subscription-plans": "Subscription Plans",
-  "saas-billing": "SAAS Billing",
-  "feature-control": "Feature Control",
-  "services-module-control": "Services Module Control",
-  "system-announcements": "System Announcements",
-  "system-settings": "System Settings",
-  "support-tickets": "Support Tickets",
-  "audit-logs": "Audit Logs",
-  "platform-reports": "Platform Reports",
   "branch-management": "Branch Management",
   "all-branches": "All Branches",
   "add-new-branch": "Add New Branch",

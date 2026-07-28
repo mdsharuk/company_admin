@@ -1,88 +1,76 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Building2,
-  CheckCircle2,
+  Users,
+  GraduationCap,
+  FileText,
   DollarSign,
-  Clock,
+  UserPlus,
+  TrendingUp,
 } from "lucide-react";
 
-export const SAAS_DASHBOARD_STATS = [
+export const COMPANY_DASHBOARD_STATS = [
   {
-    title: "Total Companies",
-    value: "124",
+    title: "Total Leads",
+    value: "1,248",
     change: "+12%",
     changeType: "up" as const,
-    icon: Building2,
+    icon: UserPlus,
     iconBg: "bg-gradient-to-br from-blue-500 to-blue-600",
   },
   {
-    title: "Active Subscriptions",
-    value: "98",
+    title: "Total Students",
+    value: "386",
     change: "+8%",
     changeType: "up" as const,
-    icon: CheckCircle2,
+    icon: GraduationCap,
     iconBg: "bg-gradient-to-br from-green-500 to-green-600",
   },
   {
-    title: "Monthly Revenue",
-    value: "$52,400",
+    title: "Active Applications",
+    value: "124",
     change: "+15%",
     changeType: "up" as const,
-    icon: DollarSign,
+    icon: FileText,
     iconBg: "bg-gradient-to-br from-purple-500 to-purple-600",
   },
   {
-    title: "Trial Companies",
-    value: "18",
-    change: "+3",
-    changeType: "neutral" as const,
-    icon: Clock,
+    title: "Total Revenue",
+    value: "$84,200",
+    change: "+5%",
+    changeType: "up" as const,
+    icon: DollarSign,
     iconBg: "bg-gradient-to-br from-yellow-500 to-yellow-600",
   },
 ];
 
-export const RECENT_SIGNUPS = [
-  { id: "1", name: "Global Education Hub", email: "admin@globaleduhub.com", plan: "Professional", status: "Active", signupDate: "Jul 10, 2026" },
-  { id: "2", name: "Pacific Study Consultants", email: "info@pacificstudy.com", plan: "Business", status: "Active", signupDate: "Jul 8, 2026" },
-  { id: "3", name: "NextGen Education", email: "hello@nextgenedu.com", plan: "Starter", status: "Trial", signupDate: "Jul 6, 2026" },
-  { id: "4", name: "Bright Future Academy", email: "contact@brightfuture.edu", plan: "Professional", status: "Active", signupDate: "Jul 4, 2026" },
-  { id: "5", name: "Overseas Pathway", email: "support@overseaspath.com", plan: "Starter", status: "Trial", signupDate: "Jul 2, 2026" },
-  { id: "6", name: "EduVista International", email: "admin@eduvista.com", plan: "Enterprise", status: "Active", signupDate: "Jul 1, 2026" },
-  { id: "7", name: "ScholarHub Global", email: "info@scholarhub.com", plan: "Business", status: "Active", signupDate: "Jun 28, 2026" },
-  { id: "8", name: "Academic Pathways Inc", email: "contact@academicpathways.com", plan: "Professional", status: "Active", signupDate: "Jun 25, 2026" },
-  { id: "9", name: "StudyNest International", email: "hello@studynest.com", plan: "Starter", status: "Trial", signupDate: "Jun 22, 2026" },
-  { id: "10", name: "Edvisors Consulting", email: "admin@edvisors.com", plan: "Enterprise", status: "Active", signupDate: "Jun 20, 2026" },
-  { id: "11", name: "Global Study Partners", email: "info@globalstudypartners.com", plan: "Business", status: "Active", signupDate: "Jun 18, 2026" },
-  { id: "12", name: "ProStudy Academy", email: "contact@prostudy.com", plan: "Professional", status: "Active", signupDate: "Jun 15, 2026" },
-  { id: "13", name: "Meridian Education", email: "support@meridianedu.com", plan: "Starter", status: "Trial", signupDate: "Jun 12, 2026" },
-  { id: "14", name: "Elite Scholars Group", email: "admin@elitescholars.com", plan: "Enterprise", status: "Active", signupDate: "Jun 10, 2026" },
-  { id: "15", name: "Worldwide Study Hub", email: "info@worldwistudy.com", plan: "Business", status: "Active", signupDate: "Jun 8, 2026" },
-  { id: "16", name: "FutureReady Education", email: "hello@futureready.com", plan: "Professional", status: "Active", signupDate: "Jun 5, 2026" },
-  { id: "17", name: "Gateway Global Studies", email: "contact@gatewayglobal.com", plan: "Starter", status: "Trial", signupDate: "Jun 2, 2026" },
-  { id: "18", name: "Pinnacle Education Group", email: "admin@pinnacleedu.com", plan: "Enterprise", status: "Active", signupDate: "May 28, 2026" },
-  { id: "19", name: "Academy Connect Plus", email: "info@academyconnect.com", plan: "Business", status: "Active", signupDate: "May 25, 2026" },
-  { id: "20", name: "EduCompass Worldwide", email: "support@educompass.com", plan: "Professional", status: "Active", signupDate: "May 22, 2026" },
-  { id: "21", name: "ScholarFirst Academy", email: "hello@scholarfirst.com", plan: "Starter", status: "Trial", signupDate: "May 20, 2026" },
-  { id: "22", name: "Nova Education Partners", email: "admin@novaedu.com", plan: "Business", status: "Active", signupDate: "May 18, 2026" },
-  { id: "23", name: "Pathway Education Group", email: "info@pathwayedu.com", plan: "Enterprise", status: "Active", signupDate: "May 15, 2026" },
-  { id: "24", name: "StudyGo International", email: "contact@studygo.com", plan: "Professional", status: "Active", signupDate: "May 12, 2026" },
+export const RECENT_LEADS = [
+  { id: "1", name: "Ahmad Khan", email: "ahmad.khan@email.com", source: "Website", status: "New", assignedTo: "Sara Ali", createdAt: "Jul 10, 2026" },
+  { id: "2", name: "Fatima Zahra", email: "fatima.z@email.com", source: "Referral", status: "Contacted", assignedTo: "Ahmed Raza", createdAt: "Jul 9, 2026" },
+  { id: "3", name: "Omar Hassan", email: "omar.h@email.com", source: "Walk-in", status: "Counselling", assignedTo: "Sara Ali", createdAt: "Jul 8, 2026" },
+  { id: "4", name: "Ayesha Malik", email: "ayesha.m@email.com", source: "Instagram", status: "New", assignedTo: "Unassigned", createdAt: "Jul 7, 2026" },
+  { id: "5", name: "Usman Ali", email: "usman.a@email.com", source: "Facebook", status: "Follow-up", assignedTo: "Ahmed Raza", createdAt: "Jul 6, 2026" },
+  { id: "6", name: "Hira Naveed", email: "hira.n@email.com", source: "Google Ads", status: "Converted", assignedTo: "Sara Ali", createdAt: "Jul 5, 2026" },
+  { id: "7", name: "Bilal Shah", email: "bilal.s@email.com", source: "Website", status: "New", assignedTo: "Unassigned", createdAt: "Jul 4, 2026" },
+  { id: "8", name: "Zainab Fatima", email: "zainab.f@email.com", source: "Referral", status: "Contacted", assignedTo: "Ahmed Raza", createdAt: "Jul 3, 2026" },
 ];
 
-export const REVENUE_DATA = [
-  { month: "Jan", amount: 32000 },
-  { month: "Feb", amount: 35000 },
-  { month: "Mar", amount: 38000 },
-  { month: "Apr", amount: 41000 },
-  { month: "May", amount: 44000 },
-  { month: "Jun", amount: 48000 },
-  { month: "Jul", amount: 52400 },
+export const LEAD_STATUS_BREAKDOWN = [
+  { label: "New", count: 312, color: "#3b82f6" },
+  { label: "Contacted", count: 198, color: "#eab308" },
+  { label: "Counselling", count: 145, color: "#a855f7" },
+  { label: "Follow-up", count: 89, color: "#f97316" },
+  { label: "Converted", count: 420, color: "#22c55e" },
+  { label: "Closed", count: 84, color: "#6b7280" },
 ];
 
-export const COMPANY_STATUS_BREAKDOWN = [
-  { label: "Active", count: 98, color: "#22c55e" },
-  { label: "Trial", count: 18, color: "#eab308" },
-  { label: "Expired", count: 5, color: "#ef4444" },
-  { label: "Suspended", count: 3, color: "#6b7280" },
+export const APPLICATION_SUMMARY = [
+  { month: "Jan", submitted: 18, approved: 12 },
+  { month: "Feb", submitted: 22, approved: 15 },
+  { month: "Mar", submitted: 28, approved: 19 },
+  { month: "Apr", submitted: 32, approved: 24 },
+  { month: "May", submitted: 35, approved: 28 },
+  { month: "Jun", submitted: 41, approved: 33 },
+  { month: "Jul", submitted: 38, approved: 30 },
 ];
 
 export const LEARNING_RESOURCES = [
