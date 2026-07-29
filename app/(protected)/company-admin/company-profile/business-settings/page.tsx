@@ -148,33 +148,37 @@ export default function BusinessSettingsPage() {
       </Card>
 
       {/* Custom Fields */}
-      <Card>
-        <CardPadding>
+      <Card className="overflow-hidden">
+        <CardPadding className="p-3 sm:p-5">
           <CardHeader title="Custom Field Settings" description="Add extra fields to Lead, Student, or Application forms" />
           <div className="space-y-3 mb-5">
             {customFields.map((field, i) => (
-              <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                <span className="flex-1 text-sm font-medium text-gray-900">{field.name}</span>
-                <span className="text-xs text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">{field.type}</span>
-                <span className="text-xs text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">{field.target}</span>
-                <button onClick={() => removeField(i)} className="p-1 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded transition-colors">
-                  <X size={14} />
-                </button>
+              <div key={i} className="flex flex-col sm:flex-row sm:items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                <span className="flex-1 min-w-0 text-sm font-medium text-gray-900">{field.name}</span>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-xs text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">{field.type}</span>
+                  <span className="text-xs text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">{field.target}</span>
+                  <button onClick={() => removeField(i)} className="p-1 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded transition-colors">
+                    <X size={14} />
+                  </button>
+                </div>
               </div>
             ))}
           </div>
-          <div className="flex items-center gap-3 p-3 border-2 border-dashed border-gray-200 rounded-lg">
-            <input value={newField.name} onChange={(e) => setNewField({ ...newField, name: e.target.value })} placeholder="Field name" className="flex-1 px-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            <select value={newField.type} onChange={(e) => setNewField({ ...newField, type: e.target.value })} className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-white">
-              <option value="text">Text</option><option value="dropdown">Dropdown</option><option value="date">Date</option>
-            </select>
-            <select value={newField.target} onChange={(e) => setNewField({ ...newField, target: e.target.value })} className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-white">
-              <option>Lead</option><option>Student</option><option>Application</option>
-            </select>
-            <button onClick={addField} className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium rounded-lg hover:opacity-90 transition-colors" style={{ color: "#fff", backgroundColor: "#0B3A5D" }}>
-              <Plus size={14} />
-              Add
-            </button>
+          <div className="flex flex-col gap-3 p-3 border-2 border-dashed border-gray-200 rounded-lg">
+            <input value={newField.name} onChange={(e) => setNewField({ ...newField, name: e.target.value })} placeholder="Field name" className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <div className="flex flex-wrap items-center gap-2">
+              <select value={newField.type} onChange={(e) => setNewField({ ...newField, type: e.target.value })} className="flex-1 min-w-0 px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white">
+                <option value="text">Text</option><option value="dropdown">Dropdown</option><option value="date">Date</option>
+              </select>
+              <select value={newField.target} onChange={(e) => setNewField({ ...newField, target: e.target.value })} className="flex-1 min-w-0 px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white">
+                <option>Lead</option><option>Student</option><option>Application</option>
+              </select>
+              <button onClick={addField} className="inline-flex items-center justify-center gap-1 px-4 py-2 text-sm font-medium rounded-lg hover:opacity-90 transition-colors whitespace-nowrap" style={{ color: "#fff", backgroundColor: "#0B3A5D" }}>
+                <Plus size={14} />
+                Add
+              </button>
+            </div>
           </div>
         </CardPadding>
       </Card>

@@ -20,6 +20,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   ChevronRight,
+  AlertCircle,
 } from "lucide-react";
 
 interface HeaderProps {
@@ -32,6 +33,7 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
   const dispatch = useDispatch();
   const [showDropdown, setShowDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
@@ -394,7 +396,7 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
                 {/* Menu Items */}
                 <div className="py-1.5">
                   <a
-                    href="#"
+                    href="/company-admin/profile/my-profile"
                     className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors mx-1.5 rounded-lg cursor-pointer"
                   >
                     <User size={17} className="text-gray-500" />
@@ -412,7 +414,7 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
                   <button
                     onClick={() => {
                       setShowDropdown(false);
-                      handleLogout();
+                      setShowLogoutModal(true);
                     }}
                     className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors mx-1.5 rounded-lg cursor-pointer"
                   >
@@ -427,6 +429,38 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
           </div>
         </div>
       </div>
+
+      {/* Logout Confirmation Modal */}
+      {showLogoutModal && (
+        <div className="fixed inset-0 z-[1002] flex items-center justify-center bg-black/50">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 overflow-hidden">
+            <div className="p-6 text-center">
+              <div className="mx-auto w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
+                <AlertCircle size={24} className="text-red-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Sign Out</h3>
+              <p className="text-sm text-gray-500">Are you sure you want to sign out? You will need to log in again to access your account.</p>
+            </div>
+            <div className="flex border-t border-gray-100">
+              <button
+                onClick={() => setShowLogoutModal(false)}
+                className="flex-1 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => {
+                  setShowLogoutModal(false);
+                  handleLogout();
+                }}
+                className="flex-1 px-4 py-3 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 transition-colors border-l border-gray-100"
+              >
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

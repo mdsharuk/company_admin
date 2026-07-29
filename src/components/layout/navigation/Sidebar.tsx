@@ -22,7 +22,21 @@ export function Sidebar({
 
   // Build and memoize menu items
   const menuItems = useMemo(() => {
-    return flattenMenuItems(modules);
+    const items = flattenMenuItems(modules);
+    // Remove "Logout" from any menu's children
+    return items.map((item) => {
+      if (item.children && item.children.length > 0) {
+        return {
+          ...item,
+          children: item.children.filter(
+            (child) =>
+              child.id?.toLowerCase() !== "logout" &&
+              child.title?.toLowerCase() !== "logout"
+          ),
+        };
+      }
+      return item;
+    });
   }, [modules]);
 
   // Load expanded state from localStorage and auto-expand active parent on mount
@@ -78,9 +92,11 @@ export function Sidebar({
     <div className="relative flex flex-col h-full">
       {/* Menu Navigation */}
       <nav
-        className="flex-1 overflow-y-auto font-[family-name:var(--font-instrument-sans)]"
+        className="flex-1 overflow-y-auto font-[family-name:var(--font-instrument-sans)] pb-[20px] lg:pb-[70px]"
         style={{
-          padding: collapsed ? "12px 8px 32px" : "12px 12px 32px",
+          paddingTop: "4px",
+          paddingLeft: collapsed ? "8px" : "12px",
+          paddingRight: collapsed ? "8px" : "12px",
           transition: "padding 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
         }}
       >

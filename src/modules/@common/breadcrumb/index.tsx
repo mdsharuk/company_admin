@@ -13,7 +13,19 @@ const formatLabel = (segment: string): string => {
 };
 
 const breadcrumbMap: Record<string, string> = {
+  "company-admin": "Company Admin",
   dashboard: "Dashboard",
+  "company-overview": "Company Overview",
+  "lead-summary": "Lead Summary",
+  "student-summary": "Student Summary",
+  "application-summary": "Application Summary",
+  "visa-summary": "Visa Summary",
+  "payment-summary": "Payment Summary",
+  "company-profile": "Company Profile",
+  "company-information": "Company Information",
+  "logo-branding": "Logo & Branding",
+  "contact-details": "Contact Details",
+  "business-settings": "Business Settings",
   "branch-management": "Branch Management",
   "all-branches": "All Branches",
   "add-new-branch": "Add New Branch",
@@ -30,21 +42,26 @@ const breadcrumbMap: Record<string, string> = {
   "permission-matrix": "Permission Matrix",
   "custom-permission": "Custom Permission",
   "menu-access-control": "Menu Access Control",
+  "lead-management": "Lead Management",
+  "all-leads": "All Leads",
+  "add-new-lead": "Add New Lead",
+  "assigned-leads": "Assigned Leads",
+  "unassigned-leads": "Unassigned Leads",
+  "duplicate-leads": "Duplicate Leads",
+  "lead-import": "Lead Import",
+  "lead-source": "Lead Source",
   "call-center": "Call Center",
   "call-queue": "Call Queue",
   "call-logs": "Call Logs",
   "callback-list": "Callback List",
   "call-status": "Call Status",
   "agent-performance": "Agent Performance",
-  "counselling": "Counselling",
+  counselling: "Counselling",
   "counselling-leads": "Counselling Leads",
   "student-conversion": "Student Conversion",
   "counselling-notes": "Counselling Notes",
   "follow-up-schedule": "Follow-up Schedule",
   "appointment-list": "Appointment List",
-  "eligibility-assessment": "Eligibility Assessment",
-  "shortlist-builder": "Shortlist Builder",
-  "counsellor-performance": "Counsellor Performance",
   "student-management": "Student Management",
   "all-students": "All Students",
   "add-student": "Add Student",
@@ -149,24 +166,15 @@ const breadcrumbMap: Record<string, string> = {
   "notification-settings": "Notification Settings",
   "invoice-settings": "Invoice Settings",
   "service-settings": "Service Settings",
+  "audit-logs": "Audit Logs",
   subscription: "Subscription",
   "current-plan": "Current Plan",
   "usage-limit": "Usage Limit",
   "billing-history": "Billing History",
   "upgrade-plan": "Upgrade Plan",
-  revenue: "Revenue Report",
-  "profit-loss": "Profit & Loss Report",
-  security: "Security",
-  "platform-overview": "Platform Overview",
-  "revenue-summary": "Revenue Summary",
-  "active-companies": "Active Companies",
-  "trial-companies": "Trial Companies",
-  "expired-companies": "Expired Companies",
-  "system-usage": "System Usage",
-  "all-companies": "All Companies",
-  "add-new-company": "Add New Company",
-  "company-details": "Company Details",
-  "suspended-companies": "Suspended Companies",
+  profile: "Profile",
+  "my-profile": "My Profile",
+  "change-password": "Change Password",
 };
 
 export default function Breadcrumb({
@@ -193,16 +201,16 @@ export default function Breadcrumb({
   if (breadcrumbs.length === 0) return null;
 
   return (
-    <nav className="flex items-center  text-sm text-[#696981]">
+    <nav className="flex flex-wrap items-center text-xs sm:text-sm text-[#696981] gap-y-1">
       <Link
         href="/"
-        className="inline-flex items-center hover:text-violet-600 transition-colors"
+        className="inline-flex items-center hover:text-violet-600 transition-colors shrink-0"
       >
         <Home size={14} />
       </Link>
       {breadcrumbs.map((item, index) => (
         <React.Fragment key={index}>
-          <ChevronRight size={14} className="text-gray-400 shrink-0" />
+          <ChevronRight size={14} className="text-gray-400 shrink-0 mx-0.5 sm:mx-1" />
           {item.href ? (
             <Link
               href={item.href}
