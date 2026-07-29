@@ -100,3 +100,57 @@ h6 {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
+
+/* Lead Management Table - Increased row height */
+.lead-management-table .ant-table-cell {
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+}
+
+/* Custom Scrollbar Styles */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Firefox scrollbar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+/* Ant Design Drawer Close Button */
+.ant-drawer-close {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  right: 16px !important;
+  top: 16px !important;
+}
+
+.ant-drawer-close svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Select dropdown option padding */
+select option {
+  padding: 8px 12px;
+  min-height: 36px;
+  line-height: 1.5;
+}

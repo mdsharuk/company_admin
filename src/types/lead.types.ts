@@ -26,6 +26,9 @@ export type LeadSource =
 export interface Lead {
   id: string;
   name: string;
+  firstName?: string;
+  middleName?: string;
+  lastName?: string;
   email: string;
   phone: string;
   secondaryPhone?: string;
@@ -47,6 +50,25 @@ export interface Lead {
   conversionDate?: string;
   createdAt: string;
   updatedAt: string;
+  leadType?: string;
+  isEnglishTested?: boolean;
+  isWalking?: boolean;
+  courseLevel?: string;
+  countryPreference?: string;
+  intake?: string;
+  department?: string;
+  specialization?: string;
+  education?: string;
+  englishProficiencies?: string;
+  state?: string;
+  city?: string;
+  callStatus?: string;
+  assignedStatus?: string;
+  leadSteps?: string;
+  actionDate?: string;
+  dateOfBirth?: string;
+  gender?: string;
+  maritalStatus?: string;
 }
 
 export interface LeadSourceItem {

@@ -1,196 +1,290 @@
 "use client";
 
-import React from "react";
-import { CommonTable, type CommonTableColumn, type CommonTableFilter } from "@/modules/@common/table/CommonTable";
+import { useState, useMemo } from "react";
+import { Table } from "antd";
+import dayjs from "dayjs";
 import type { Lead } from "@/types/lead.types";
-import Link from "next/link";
+import { FilterBar } from "./filter-bar";
+import { allLeadsColumns } from "./all-leads-columns";
+import { SearchFilterModal } from "./search-filter-modal";
+import { CreateListModal } from "./create-list-modal";
+import { ImportLeadsDrawer } from "./import-leads-drawer";
+import { CreateLeadsModal } from "./create-leads-modal";
 
 type AllLeadsTableProps = {
   data: Lead[];
-  onAdd?: () => void;
 };
 
-const statusColorMap: Record<string, string> = {
-  New: "bg-blue-100 text-blue-700 border border-blue-200",
-  Contacted: "bg-yellow-100 text-yellow-700 border border-yellow-200",
-  Qualified: "bg-purple-100 text-purple-700 border border-purple-200",
-  Proposal: "bg-indigo-100 text-indigo-700 border border-indigo-200",
-  Negotiation: "bg-orange-100 text-orange-700 border border-orange-200",
-  Converted: "bg-emerald-100 text-emerald-700 border border-emerald-200",
-  Lost: "bg-red-100 text-red-700 border border-red-200",
-};
+export function AllLeadsTable({ data }: AllLeadsTableProps) {
+  // Table state
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
-const priorityColorMap: Record<string, string> = {
-  Hot: "bg-red-50 text-red-600 border border-red-200",
-  Warm: "bg-orange-50 text-orange-600 border border-orange-200",
-  Cold: "bg-blue-50 text-blue-600 border border-blue-200",
-};
+  // Filter states
+  const [createdDateRange, setCreatedDateRange] = useState<
+    [dayjs.Dayjs | null, dayjs.Dayjs | null] | null
+  >(null);
+  const [createdDateOpen, setCreatedDateOpen] = useState(false);
+  const [actionDateRange, setActionDateRange] = useState<
+    [dayjs.Dayjs | null, dayjs.Dayjs | null] | null
+  >(null);
+  const [actionDateOpen, setActionDateOpen] = useState(false);
+  const [callStatus, setCallStatus] = useState<string[]>([]);
+  const [callStatusOpen, setCallStatusOpen] = useState(false);
+  const [leadStatus, setLeadStatus] = useState<string[]>([]);
+  const [leadStatusOpen, setLeadStatusOpen] = useState(false);
+  const [leadType, setLeadType] = useState<string[]>([]);
+  const [leadTypeOpen, setLeadTypeOpen] = useState(false);
+  const [assignedStatus, setAssignedStatus] = useState("");
+  const [assignedStatusOpen, setAssignedStatusOpen] = useState(false);
+  const [leadSource, setLeadSource] = useState("");
+  const [leadSourceOpen, setLeadSourceOpen] = useState(false);
+  const [leadSourceSearch, setLeadSourceSearch] = useState("");
+  const [assigned, setAssigned] = useState("");
+  const [assignedOpen, setAssignedOpen] = useState(false);
+  const [assignedSearch, setAssignedSearch] = useState("");
+  const [listFilter, setListFilter] = useState("");
+  const [listFilterOpen, setListFilterOpen] = useState(false);
+  const [listFilterSearch, setListFilterSearch] = useState("");
+  const [walkIn, setWalkIn] = useState("");
+  const [walkInOpen, setWalkInOpen] = useState(false);
+  const [leadSteps, setLeadSteps] = useState("");
+  const [leadStepsOpen, setLeadStepsOpen] = useState(false);
+  const [leadStepsSearch, setLeadStepsSearch] = useState("");
 
-const sourceColorMap: Record<string, string> = {
-  Website: "bg-blue-50 text-blue-600",
-  Facebook: "bg-blue-50 text-blue-500",
-  Instagram: "bg-pink-50 text-pink-600",
-  "Google Ads": "bg-green-50 text-green-600",
-  Referral: "bg-violet-50 text-violet-600",
-  "Walk-in": "bg-amber-50 text-amber-600",
-  Agent: "bg-cyan-50 text-cyan-600",
-  Other: "bg-gray-50 text-gray-600",
-};
+  // Modal states
+  const [showSearchFilter, setShowSearchFilter] = useState(false);
+  const [searchBy, setSearchBy] = useState("");
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const [showCreateList, setShowCreateList] = useState(false);
+  const [listName, setListName] = useState("");
+  const [showImportLeads, setShowImportLeads] = useState(false);
+  const [showCreateLeads, setShowCreateLeads] = useState(false);
+  const [importActionType, setImportActionType] = useState("Create new leads");
+  const [importCreateDate, setImportCreateDate] = useState("2026-07-29");
 
-export function AllLeadsTable({ data, onAdd }: AllLeadsTableProps) {
-  const sources = [...new Set(data.map((l) => l.source))];
-  const assignedUsers = [...new Set(data.map((l) => l.assignedTo).filter(Boolean))];
+  // Filtered data
+  const filteredData = useMemo(() => {
+    return data.filter((lead) => {
+      const matchesSearch =
+        !searchTerm ||
+        lead.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lead.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        lead.phone.includes(searchTerm) ||
+        lead.id.toLowerCase().includes(searchTerm.toLowerCase());
 
-  const filters: CommonTableFilter[] = [
-    {
-      key: "status",
-      label: "Status",
-      options: [
-        { label: "New", value: "New" },
-        { label: "Contacted", value: "Contacted" },
-        { label: "Qualified", value: "Qualified" },
-        { label: "Proposal", value: "Proposal" },
-        { label: "Negotiation", value: "Negotiation" },
-        { label: "Converted", value: "Converted" },
-        { label: "Lost", value: "Lost" },
-      ],
-    },
-    {
-      key: "source",
-      label: "Source",
-      options: sources.map((s) => ({ label: s, value: s })),
-    },
-    {
-      key: "assignedTo",
-      label: "Assigned To",
-      options: assignedUsers.map((u) => ({ label: u, value: u })),
-    },
-  ];
+      const matchesSearchFilter =
+        !searchKeyword ||
+        (searchBy === "name" &&
+          lead.name.toLowerCase().includes(searchKeyword.toLowerCase())) ||
+        (searchBy === "email" &&
+          lead.email.toLowerCase().includes(searchKeyword.toLowerCase())) ||
+        (searchBy === "phone" && lead.phone.includes(searchKeyword)) ||
+        (searchBy === "id" &&
+          lead.id.toLowerCase().includes(searchKeyword.toLowerCase()));
 
-  const columns: CommonTableColumn<Record<string, unknown>>[] = [
-    {
-      key: "id",
-      title: "Lead ID",
-      render: (_value, record) => {
-        const lead = record as unknown as Lead;
-        return (
-          <Link
-            href={`/company-admin/lead-management/all-leads?view=${lead.id}`}
-            className="font-mono text-xs text-blue-600 hover:text-blue-700"
-          >
-            {lead.id}
-          </Link>
-        );
-      },
-    },
-    {
-      key: "name",
-      title: "Name",
-      render: (_value, record) => {
-        const lead = record as unknown as Lead;
-        return <span className="font-semibold text-gray-900 text-sm">{lead.name}</span>;
-      },
-    },
-    {
-      key: "email",
-      title: "Email",
-      hideOnMobile: true,
-      render: (_value, record) => {
-        const lead = record as unknown as Lead;
-        return <span className="text-sm text-gray-500">{lead.email}</span>;
-      },
-    },
-    {
-      key: "phone",
-      title: "Phone",
-      hideOnMobile: true,
-      render: (_value, record) => {
-        const lead = record as unknown as Lead;
-        return <span className="text-sm text-gray-600">{lead.phone}</span>;
-      },
-    },
-    {
-      key: "source",
-      title: "Source",
-      render: (_value, record) => {
-        const lead = record as unknown as Lead;
-        return (
-          <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${sourceColorMap[lead.source] || "bg-gray-100 text-gray-600"}`}>
-            {lead.source}
-          </span>
-        );
-      },
-    },
-    {
-      key: "status",
-      title: "Status",
-      render: (_value, record) => {
-        const lead = record as unknown as Lead;
-        return (
-          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusColorMap[lead.status] || "bg-gray-100 text-gray-500"}`}>
-            {lead.status}
-          </span>
-        );
-      },
-    },
-    {
-      key: "priority",
-      title: "Priority",
-      hideOnMobile: true,
-      render: (_value, record) => {
-        const lead = record as unknown as Lead;
-        return (
-          <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${priorityColorMap[lead.priority] || "bg-gray-100 text-gray-600"}`}>
-            {lead.priority}
-          </span>
-        );
-      },
-    },
-    {
-      key: "assignedTo",
-      title: "Assigned To",
-      hideOnMobile: true,
-      render: (_value, record) => {
-        const lead = record as unknown as Lead;
-        return lead.assignedTo ? (
-          <span className="text-sm text-gray-700">{lead.assignedTo}</span>
-        ) : (
-          <span className="text-xs text-gray-400 italic">Unassigned</span>
-        );
-      },
-    },
-    {
-      key: "createdAt",
-      title: "Created",
-      hideOnMobile: true,
-      render: (_value, record) => {
-        const lead = record as unknown as Lead;
-        return <span className="text-xs text-gray-500">{new Date(lead.createdAt).toLocaleDateString()}</span>;
-      },
-    },
-  ];
+      const matchesCreatedDate =
+        !createdDateRange ||
+        !createdDateRange[0] ||
+        !createdDateRange[1] ||
+        (dayjs(lead.createdAt).isAfter(createdDateRange[0].startOf("day")) &&
+          dayjs(lead.createdAt).isBefore(createdDateRange[1].endOf("day")));
+      const matchesActionDate =
+        !actionDateRange ||
+        !actionDateRange[0] ||
+        !actionDateRange[1] ||
+        (lead.actionDate &&
+          dayjs(lead.actionDate).isAfter(actionDateRange[0].startOf("day")) &&
+          dayjs(lead.actionDate).isBefore(actionDateRange[1].endOf("day")));
+      const matchesCallStatus =
+        callStatus.length === 0 || callStatus.includes(lead.callStatus || "");
+      const matchesLeadStatus =
+        leadStatus.length === 0 || leadStatus.includes(lead.status || "");
+      const matchesLeadType =
+        leadType.length === 0 || leadType.includes(lead.leadType || "");
+      const matchesAssignedStatus =
+        !assignedStatus ||
+        (assignedStatus === "Assigned" && lead.assignedTo) ||
+        (assignedStatus === "Not Assigned" && !lead.assignedTo);
+      const matchesLeadSource = !leadSource || lead.source === leadSource;
+      const matchesAssigned = !assigned || lead.assignedTo === assigned;
+      const matchesWalkIn =
+        !walkIn ||
+        (walkIn === "Yes" && lead.isWalking) ||
+        (walkIn === "No" && !lead.isWalking);
+      const matchesLeadSteps = !leadSteps || lead.leadSteps === leadSteps;
+
+      return (
+        matchesSearch &&
+        matchesSearchFilter &&
+        matchesCreatedDate &&
+        matchesActionDate &&
+        matchesCallStatus &&
+        matchesLeadStatus &&
+        matchesLeadType &&
+        matchesAssignedStatus &&
+        matchesLeadSource &&
+        matchesAssigned &&
+        matchesWalkIn &&
+        matchesLeadSteps
+      );
+    });
+  }, [
+    data,
+    searchTerm,
+    searchBy,
+    searchKeyword,
+    createdDateRange,
+    actionDateRange,
+    callStatus,
+    leadStatus,
+    leadType,
+    assignedStatus,
+    leadSource,
+    assigned,
+    walkIn,
+    leadSteps,
+  ]);
+
+  // Reset filters
+  const handleResetFilters = () => {
+    setCreatedDateRange(null);
+    setActionDateRange(null);
+    setCallStatus([]);
+    setLeadStatus([]);
+    setLeadType([]);
+    setAssignedStatus("");
+    setLeadSource("");
+    setAssigned("");
+    setAssignedSearch("");
+    setListFilter("");
+    setListFilterSearch("");
+    setWalkIn("");
+    setLeadSteps("");
+    setLeadStepsSearch("");
+    setSearchTerm("");
+    setSearchBy("");
+    setSearchKeyword("");
+  };
 
   return (
-    <CommonTable
-      title=""
-      description=""
-      data={data as unknown as Record<string, unknown>[]}
-      columns={columns}
-      filters={filters}
-      searchPlaceholder="Search leads by name, email, phone..."
-      addButtonLabel="Add New Lead"
-      onAdd={onAdd}
-      searchKey={(record, searchTerm) => {
-        const lead = record as unknown as Lead;
-        return (
-          lead.name.toLowerCase().includes(searchTerm) ||
-          lead.email.toLowerCase().includes(searchTerm) ||
-          lead.phone.includes(searchTerm) ||
-          lead.id.toLowerCase().includes(searchTerm) ||
-          lead.assignedTo.toLowerCase().includes(searchTerm)
-        );
-      }}
-      pageSize={10}
-    />
+    <div className="bg-white rounded-lg">
+      <FilterBar
+        createdDateRange={createdDateRange}
+        setCreatedDateRange={setCreatedDateRange}
+        createdDateOpen={createdDateOpen}
+        setCreatedDateOpen={setCreatedDateOpen}
+        actionDateRange={actionDateRange}
+        setActionDateRange={setActionDateRange}
+        actionDateOpen={actionDateOpen}
+        setActionDateOpen={setActionDateOpen}
+        callStatus={callStatus}
+        setCallStatus={setCallStatus}
+        callStatusOpen={callStatusOpen}
+        setCallStatusOpen={setCallStatusOpen}
+        leadStatus={leadStatus}
+        setLeadStatus={setLeadStatus}
+        leadStatusOpen={leadStatusOpen}
+        setLeadStatusOpen={setLeadStatusOpen}
+        leadType={leadType}
+        setLeadType={setLeadType}
+        leadTypeOpen={leadTypeOpen}
+        setLeadTypeOpen={setLeadTypeOpen}
+        assignedStatus={assignedStatus}
+        setAssignedStatus={setAssignedStatus}
+        assignedStatusOpen={assignedStatusOpen}
+        setAssignedStatusOpen={setAssignedStatusOpen}
+        leadSource={leadSource}
+        setLeadSource={setLeadSource}
+        leadSourceOpen={leadSourceOpen}
+        setLeadSourceOpen={setLeadSourceOpen}
+        leadSourceSearch={leadSourceSearch}
+        setLeadSourceSearch={setLeadSourceSearch}
+        assigned={assigned}
+        setAssigned={setAssigned}
+        assignedOpen={assignedOpen}
+        setAssignedOpen={setAssignedOpen}
+        assignedSearch={assignedSearch}
+        setAssignedSearch={setAssignedSearch}
+        listFilter={listFilter}
+        setListFilter={setListFilter}
+        listFilterOpen={listFilterOpen}
+        setListFilterOpen={setListFilterOpen}
+        listFilterSearch={listFilterSearch}
+        setListFilterSearch={setListFilterSearch}
+        walkIn={walkIn}
+        setWalkIn={setWalkIn}
+        walkInOpen={walkInOpen}
+        setWalkInOpen={setWalkInOpen}
+        leadSteps={leadSteps}
+        setLeadSteps={setLeadSteps}
+        leadStepsOpen={leadStepsOpen}
+        setLeadStepsOpen={setLeadStepsOpen}
+        leadStepsSearch={leadStepsSearch}
+        setLeadStepsSearch={setLeadStepsSearch}
+        onResetFilters={handleResetFilters}
+        onShowSearchFilter={() => setShowSearchFilter(true)}
+        onShowCreateList={() => setShowCreateList(true)}
+        onShowImportLeads={() => setShowImportLeads(true)}
+        onShowCreateLeads={() => setShowCreateLeads(true)}
+      />
+
+      <Table
+        columns={allLeadsColumns}
+        dataSource={filteredData}
+        rowKey="id"
+        scroll={{ x: 2000 }}
+        pagination={{
+          defaultPageSize: 10,
+          showSizeChanger: true,
+          pageSizeOptions: ["10", "15", "20", "50"],
+          showTotal: (total, range) =>
+            `Showing ${range[0]} to ${range[1]} of ${total} entries`,
+        }}
+        rowSelection={{
+          selectedRowKeys,
+          onChange: (keys) => setSelectedRowKeys(keys),
+        }}
+        className="lead-management-table"
+      />
+
+      <SearchFilterModal
+        open={showSearchFilter}
+        searchBy={searchBy}
+        setSearchBy={setSearchBy}
+        searchKeyword={searchKeyword}
+        setSearchKeyword={setSearchKeyword}
+        onApply={() => setShowSearchFilter(false)}
+        onClear={() => {
+          setSearchBy("");
+          setSearchKeyword("");
+          setShowSearchFilter(false);
+        }}
+      />
+
+      <CreateListModal
+        open={showCreateList}
+        listName={listName}
+        setListName={setListName}
+        onClose={() => {
+          setShowCreateList(false);
+          setListName("");
+        }}
+      />
+
+      <ImportLeadsDrawer
+        open={showImportLeads}
+        onClose={() => setShowImportLeads(false)}
+        importActionType={importActionType}
+        setImportActionType={setImportActionType}
+        importCreateDate={importCreateDate}
+        setImportCreateDate={setImportCreateDate}
+      />
+
+      <CreateLeadsModal
+        open={showCreateLeads}
+        onClose={() => setShowCreateLeads(false)}
+      />
+    </div>
   );
 }
