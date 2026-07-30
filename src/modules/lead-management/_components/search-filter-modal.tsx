@@ -22,7 +22,7 @@ export function SearchFilterModal({ open, searchBy, setSearchBy, searchKeyword, 
       footer={
         <div className="flex justify-end gap-2">
           <button onClick={onClear} className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors">Clear</button>
-          <button onClick={onApply} className="px-4 py-2 text-sm font-medium text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors">Apply</button>
+          <button onClick={onApply} className="px-4 py-2 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors">Apply</button>
         </div>
       }
       width={400}

@@ -1,9 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
-import { Input, Select, Button, message } from "antd";
+import { Input, Select, Button, message, DatePicker } from "antd";
+import dayjs from "dayjs";
 import type { Lead, LeadSource, LeadPriority } from "@/types/lead.types";
-import { counsellorOptions, countryOptions, programOptions, sourceOptions } from "@/data/lead-management.data";
+import {
+  counsellorOptions,
+  countryOptions,
+  programOptions,
+  sourceOptions,
+  genderOptions,
+  maritalStatusOptions,
+  fundingOptions,
+  courseLevelOptions,
+  intakeOptions,
+  objectiveOptions,
+  englishTestOptions,
+  achievedMarksOptions,
+  educationLevelOptions,
+  gradingSystemOptions,
+} from "@/data/lead-management.data";
+import { Plus, X } from "lucide-react";
 import EditorTiny from "@/modules/@common/editor/EditorTiny";
 
 type LeadFormProps = {
@@ -12,28 +29,91 @@ type LeadFormProps = {
   onCancel?: () => void;
 };
 
+type EnglishTest = {
+  test: string;
+  marks: string;
+};
+
 export function LeadForm({ initialData, onSubmit, onCancel }: LeadFormProps) {
-  const [formData, setFormData] = useState<Partial<Lead>>({
-    name: "",
+  const [formData, setFormData] = useState({
+    // Basic Information
+    firstName: "",
+    middleName: "",
+    lastName: "",
     email: "",
     phone: "",
-    secondaryPhone: "",
+    dateOfBirth: "",
+    gender: "",
+    maritalStatus: "",
+    country: "",
+    state: "",
+    city: "",
+    address: "",
+    zipcode: "",
+    funding: "",
+    subject: "",
+    leadSource: "" as LeadSource,
+    referralSource: "",
+    // Study Preference
+    preferenceCountries: [] as string[],
+    targetCourseLevel: "",
+    coursePreference: "",
+    specializations: [] as string[],
+    intakes: [] as string[],
+    objective: "",
+    budget: "",
+    // English Proficiency
+    englishTests: [{ test: "", marks: "" }] as EnglishTest[],
+    // Education Summary
+    levelOfEducation: "",
+    nameOfCourse: "",
+    nameOfInstitute: "",
+    primaryLanguage: "",
+    gradingSystem: "",
+    gradesAchieved: "",
+    attendedFrom: "",
+    attendedTo: "",
+    hasGraduated: false,
+    countryOfInstitution: "",
+    cityTown: "",
+    institutionState: "",
+    institutionZipCode: "",
+    // Other
     source: "Website" as LeadSource,
     priority: "Warm" as LeadPriority,
     assignedToId: "",
-    branchId: "BR-001",
-    branchName: "Main Office - Dubai",
-    country: "",
-    program: "",
-    nationality: "",
     notes: "",
     followUpDate: "",
     ...initialData,
   });
 
+  const handleInputChange = (field: string, value: any) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleEnglishTestChange = (index: number, field: keyof EnglishTest, value: string) => {
+    const updated = [...formData.englishTests];
+    updated[index] = { ...updated[index], [field]: value };
+    setFormData((prev) => ({ ...prev, englishTests: updated }));
+  };
+
+  const addEnglishTest = () => {
+    setFormData((prev) => ({
+      ...prev,
+      englishTests: [...prev.englishTests, { test: "", marks: "" }],
+    }));
+  };
+
+  const removeEnglishTest = (index: number) => {
+    if (formData.englishTests.length > 1) {
+      const updated = formData.englishTests.filter((_, i) => i !== index);
+      setFormData((prev) => ({ ...prev, englishTests: updated }));
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.phone) {
+    if (!formData.firstName || !formData.email || !formData.phone) {
       message.error("Please fill in all required fields");
       return;
     }
@@ -43,137 +123,563 @@ export function LeadForm({ initialData, onSubmit, onCancel }: LeadFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Full Name <span className="text-red-500">*</span>
-          </label>
-          <Input
-            placeholder="Enter full name"
-            value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Email <span className="text-red-500">*</span>
-          </label>
-          <Input
-            type="email"
-            placeholder="Enter email address"
-            value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Phone <span className="text-red-500">*</span>
-          </label>
-          <Input
-            placeholder="Enter phone number"
-            value={formData.phone}
-            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Secondary Phone</label>
-          <Input
-            placeholder="Enter secondary phone"
-            value={formData.secondaryPhone}
-            onChange={(e) => setFormData({ ...formData, secondaryPhone: e.target.value })}
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Lead Source</label>
-          <Select
-            className="w-full"
-            placeholder="Select source"
-            value={formData.source}
-            onChange={(value) => setFormData({ ...formData, source: value as LeadSource })}
-            options={sourceOptions}
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Priority</label>
-          <Select
-            className="w-full"
-            placeholder="Select priority"
-            value={formData.priority}
-            onChange={(value) => setFormData({ ...formData, priority: value as LeadPriority })}
-            options={[
-              { value: "Hot", label: "Hot" },
-              { value: "Warm", label: "Warm" },
-              { value: "Cold", label: "Cold" },
-            ]}
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Interested Country</label>
-          <Select
-            className="w-full"
-            placeholder="Select country"
-            value={formData.country}
-            onChange={(value) => setFormData({ ...formData, country: value })}
-            options={countryOptions}
-            showSearch
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Program</label>
-          <Select
-            className="w-full"
-            placeholder="Select program"
-            value={formData.program}
-            onChange={(value) => setFormData({ ...formData, program: value })}
-            options={programOptions}
-            showSearch
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Assigned Counsellor</label>
-          <Select
-            className="w-full"
-            placeholder="Select counsellor"
-            value={formData.assignedToId}
-            onChange={(value) => {
-              const counsellor = counsellorOptions.find((c) => c.value === value);
-              setFormData({
-                ...formData,
-                assignedToId: value,
-                assignedTo: counsellor?.label || "",
-              });
-            }}
-            options={counsellorOptions}
-            showSearch
-            allowClear
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Nationality</label>
-          <Input
-            placeholder="Enter nationality"
-            value={formData.nationality}
-            onChange={(e) => setFormData({ ...formData, nationality: e.target.value })}
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Follow-up Date</label>
-          <Input
-            type="date"
-            value={formData.followUpDate}
-            onChange={(e) => setFormData({ ...formData, followUpDate: e.target.value })}
-          />
+      {/* BASIC INFORMATION */}
+      <div>
+        <h3 className="text-sm font-semibold text-gray-900 mb-4 uppercase">
+          Basic Information (Profile)
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              First name <span className="text-red-500">*</span>
+            </label>
+            <Input
+              placeholder="Enter first name"
+              value={formData.firstName}
+              onChange={(e) => handleInputChange("firstName", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Middle name
+            </label>
+            <Input
+              placeholder="Enter middle name"
+              value={formData.middleName}
+              onChange={(e) => handleInputChange("middleName", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Last name
+            </label>
+            <Input
+              placeholder="Enter last name"
+              value={formData.lastName}
+              onChange={(e) => handleInputChange("lastName", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Email address <span className="text-red-500">*</span>
+            </label>
+            <Input
+              type="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={(e) => handleInputChange("email", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Mobile number <span className="text-red-500">*</span>
+            </label>
+            <Input
+              placeholder="Enter mobile"
+              value={formData.phone}
+              onChange={(e) => handleInputChange("phone", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Date of birth
+            </label>
+            <DatePicker
+              className="w-full"
+              placeholder="Select date"
+              value={formData.dateOfBirth ? dayjs(formData.dateOfBirth) : null}
+              onChange={(date) =>
+                handleInputChange("dateOfBirth", date ? date.format("YYYY-MM-DD") : "")
+              }
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Gender
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.gender || undefined}
+              onChange={(v) => handleInputChange("gender", v)}
+              options={genderOptions}
+              allowClear
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Marital Status
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.maritalStatus || undefined}
+              onChange={(v) => handleInputChange("maritalStatus", v)}
+              options={maritalStatusOptions}
+              allowClear
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Country
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.country || undefined}
+              onChange={(v) => handleInputChange("country", v)}
+              options={countryOptions}
+              allowClear
+              showSearch
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              State
+            </label>
+            <Input
+              placeholder="Enter state"
+              value={formData.state}
+              onChange={(e) => handleInputChange("state", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              City
+            </label>
+            <Input
+              placeholder="Enter city"
+              value={formData.city}
+              onChange={(e) => handleInputChange("city", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Address
+            </label>
+            <Input
+              placeholder="Enter address"
+              value={formData.address}
+              onChange={(e) => handleInputChange("address", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Zipcode
+            </label>
+            <Input
+              placeholder="Enter zipcode"
+              value={formData.zipcode}
+              onChange={(e) => handleInputChange("zipcode", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Funding
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.funding || undefined}
+              onChange={(v) => handleInputChange("funding", v)}
+              options={fundingOptions}
+              allowClear
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Subject
+            </label>
+            <Input
+              placeholder="Enter subject"
+              value={formData.subject}
+              onChange={(e) => handleInputChange("subject", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Lead Source
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.leadSource || undefined}
+              onChange={(v) => handleInputChange("leadSource", v)}
+              options={sourceOptions}
+              allowClear
+              showSearch
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Referral Source
+            </label>
+            <Input
+              placeholder="Enter referral"
+              value={formData.referralSource}
+              onChange={(e) => handleInputChange("referralSource", e.target.value)}
+            />
+          </div>
         </div>
       </div>
+
+      {/* STUDY PREFERENCE */}
+      <div>
+        <h3 className="text-sm font-semibold text-gray-900 mb-4 uppercase">
+          Study Preference
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Preference Countries (upto 3)
+            </label>
+            <Select
+              mode="multiple"
+              placeholder="select.."
+              className="w-full"
+              value={formData.preferenceCountries}
+              onChange={(v) => handleInputChange("preferenceCountries", v)}
+              options={countryOptions}
+              maxTagCount={3}
+              showSearch
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Target course level
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.targetCourseLevel || undefined}
+              onChange={(v) => handleInputChange("targetCourseLevel", v)}
+              options={courseLevelOptions}
+              allowClear
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Course preference
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.coursePreference || undefined}
+              onChange={(v) => handleInputChange("coursePreference", v)}
+              options={programOptions}
+              allowClear
+              showSearch
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Specialization (upto 3)
+            </label>
+            <Select
+              mode="multiple"
+              placeholder="select.."
+              className="w-full"
+              value={formData.specializations}
+              onChange={(v) => handleInputChange("specializations", v)}
+              options={programOptions}
+              maxTagCount={3}
+              showSearch
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Intake (upto 2)
+            </label>
+            <Select
+              mode="multiple"
+              placeholder="select.."
+              className="w-full"
+              value={formData.intakes}
+              onChange={(v) => handleInputChange("intakes", v)}
+              options={intakeOptions}
+              maxTagCount={2}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Objective
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.objective || undefined}
+              onChange={(v) => handleInputChange("objective", v)}
+              options={objectiveOptions}
+              allowClear
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Budget (k)
+            </label>
+            <Input
+              placeholder="Enter budget"
+              value={formData.budget}
+              onChange={(e) => handleInputChange("budget", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Assigned Counsellor
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.assignedToId || undefined}
+              onChange={(v) => {
+                const counsellor = counsellorOptions.find((c) => c.value === v);
+                handleInputChange("assignedToId", v);
+              }}
+              options={counsellorOptions}
+              showSearch
+              allowClear
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* ENGLISH PROFICIENCY TEST */}
+      <div>
+        <h3 className="text-sm font-semibold text-gray-900 mb-4 uppercase">
+          English Proficiency Test
+        </h3>
+        <div className="space-y-4">
+          {formData.englishTests.map((test, index) => (
+            <div key={index} className="border border-gray-200 rounded-lg p-4 space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-sm font-medium text-gray-700">Test {index + 1}</span>
+                {formData.englishTests.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => removeEnglishTest(index)}
+                    className="text-red-500 hover:text-red-700"
+                  >
+                    <X size={16} />
+                  </button>
+                )}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    English proficiency test
+                  </label>
+                  <Select
+                    placeholder="Select.."
+                    className="w-full"
+                    value={test.test || undefined}
+                    onChange={(v) => handleEnglishTestChange(index, "test", v)}
+                    options={englishTestOptions}
+                    allowClear
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Achieved marks
+                  </label>
+                  <Select
+                    placeholder="select.."
+                    className="w-full"
+                    value={test.marks || undefined}
+                    onChange={(v) => handleEnglishTestChange(index, "marks", v)}
+                    options={achievedMarksOptions}
+                    allowClear
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={addEnglishTest}
+            className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-800"
+          >
+            <Plus size={16} /> Add test
+          </button>
+        </div>
+      </div>
+
+      {/* EDUCATION SUMMARY */}
+      <div>
+        <h3 className="text-sm font-semibold text-gray-900 mb-4 uppercase">
+          Education Summary
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Level of education
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.levelOfEducation || undefined}
+              onChange={(v) => handleInputChange("levelOfEducation", v)}
+              options={educationLevelOptions}
+              allowClear
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Name of Course
+            </label>
+            <Input
+              placeholder="Name of Course"
+              value={formData.nameOfCourse}
+              onChange={(e) => handleInputChange("nameOfCourse", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Name of institute
+            </label>
+            <Input
+              placeholder="Name of institute"
+              value={formData.nameOfInstitute}
+              onChange={(e) => handleInputChange("nameOfInstitute", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Primary language of instruction
+            </label>
+            <Input
+              placeholder="Primary language of instruction"
+              value={formData.primaryLanguage}
+              onChange={(e) => handleInputChange("primaryLanguage", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Grading system
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.gradingSystem || undefined}
+              onChange={(v) => handleInputChange("gradingSystem", v)}
+              options={gradingSystemOptions}
+              allowClear
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Grades achieved
+            </label>
+            <Input
+              placeholder="Mark Achieved"
+              value={formData.gradesAchieved}
+              onChange={(e) => handleInputChange("gradesAchieved", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Attended institution from
+            </label>
+            <DatePicker
+              className="w-full"
+              placeholder="Select date"
+              value={formData.attendedFrom ? dayjs(formData.attendedFrom) : null}
+              onChange={(date) =>
+                handleInputChange("attendedFrom", date ? date.format("YYYY-MM-DD") : "")
+              }
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Attended institution to
+            </label>
+            <DatePicker
+              className="w-full"
+              placeholder="Select date"
+              value={formData.attendedTo ? dayjs(formData.attendedTo) : null}
+              onChange={(date) =>
+                handleInputChange("attendedTo", date ? date.format("YYYY-MM-DD") : "")
+              }
+            />
+          </div>
+          <div className="md:col-span-2">
+            <div className="flex items-center gap-3">
+              <label className="text-sm font-medium text-gray-700">
+                I have graduated from this institution
+              </label>
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-gray-500">No</span>
+                <button
+                  type="button"
+                  onClick={() => handleInputChange("hasGraduated", !formData.hasGraduated)}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${formData.hasGraduated ? "bg-blue-600" : "bg-gray-300"}`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${formData.hasGraduated ? "translate-x-6" : "translate-x-1"}`}
+                  />
+                </button>
+                <span className="text-sm text-gray-500">Yes</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Country of Institution
+            </label>
+            <Select
+              placeholder="select.."
+              className="w-full"
+              value={formData.countryOfInstitution || undefined}
+              onChange={(v) => handleInputChange("countryOfInstitution", v)}
+              options={countryOptions}
+              allowClear
+              showSearch
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              City/Town
+            </label>
+            <Input
+              placeholder="Institution Address"
+              value={formData.cityTown}
+              onChange={(e) => handleInputChange("cityTown", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              State
+            </label>
+            <Input
+              placeholder="Institution Address"
+              value={formData.institutionState}
+              onChange={(e) => handleInputChange("institutionState", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Postal/Zip Code
+            </label>
+            <Input
+              placeholder="Institution Address"
+              value={formData.institutionZipCode}
+              onChange={(e) => handleInputChange("institutionZipCode", e.target.value)}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Notes */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">Notes</label>
         <EditorTiny
           value={formData.notes || ""}
-          onChange={(value) => setFormData({ ...formData, notes: value })}
+          onChange={(value) => handleInputChange("notes", value)}
           placeholder="Add any notes about this lead..."
           minHeight={120}
         />
       </div>
+
+      {/* Action Buttons */}
       <div className="flex items-center gap-3 pt-2 justify-end">
         <Button onClick={onCancel} size="large">
           Cancel
@@ -184,7 +690,7 @@ export function LeadForm({ initialData, onSubmit, onCancel }: LeadFormProps) {
           size="large"
           className="!bg-[#0B3A5D] hover:!bg-[#0a3352]"
         >
-          Create Lead
+          Apply
         </Button>
       </div>
     </form>

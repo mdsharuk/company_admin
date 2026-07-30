@@ -107,6 +107,87 @@ h6 {
   padding-bottom: 11px !important;
 }
 
+/* Table header no wrap */
+.lead-management-table .ant-table-thead > tr > th {
+  white-space: nowrap !important;
+}
+
+/* Lead Management Table - Pagination styling */
+.lead-management-table .ant-pagination {
+  margin-top: 16px !important;
+  padding: 12px 0 !important;
+  border-top: 1px solid #e5e7eb !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-total-text {
+  margin-right: auto !important;
+  font-size: 14px !important;
+  color: #4b5563 !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-options {
+  margin-left: 16px !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-options-size-changer {
+  min-width: 70px !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-item {
+  border-radius: 6px !important;
+  border: 1px solid #e5e7eb !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  line-height: 34px !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-item a {
+  color: #4b5563 !important;
+  font-weight: 500 !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-item:hover {
+  border-color: #0B3A5D !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-item:hover a {
+  color: #0B3A5D !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-item-active {
+  background-color: #0B3A5D !important;
+  border-color: #0B3A5D !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-item-active a {
+  color: #ffffff !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-prev,
+.lead-management-table .ant-pagination .ant-pagination-next {
+  min-width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-prev button,
+.lead-management-table .ant-pagination .ant-pagination-next button {
+  color: #4b5563 !important;
+  border-radius: 6px !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-prev:hover button,
+.lead-management-table .ant-pagination .ant-pagination-next:hover button {
+  color: #0B3A5D !important;
+}
+
+.lead-management-table .ant-pagination .ant-pagination-jump-prev,
+.lead-management-table .ant-pagination .ant-pagination-jump-next {
+  min-width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+}
+
 /* Custom Scrollbar Styles */
 .scrollbar-thin::-webkit-scrollbar {
   height: 6px;
@@ -153,4 +234,142 @@ select option {
   padding: 8px 12px;
   min-height: 36px;
   line-height: 1.5;
+}
+
+/* Responsive Table Styles */
+@media (max-width: 1024px) {
+  .lead-management-table .ant-table {
+    font-size: 13px;
+  }
+
+  .lead-management-table .ant-table-cell {
+    padding: 8px 10px !important;
+  }
+
+  .lead-management-table .ant-pagination {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-total-text {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-options {
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .lead-management-table .ant-table {
+    font-size: 12px;
+  }
+
+  .lead-management-table .ant-table-cell {
+    padding: 6px 8px !important;
+  }
+
+  .lead-management-table .ant-table-thead > tr > th {
+    font-size: 12px;
+    padding: 8px 6px !important;
+  }
+
+  .lead-management-table .ant-table-tbody > tr > td {
+    font-size: 12px;
+  }
+
+  .lead-management-table .ant-pagination {
+    padding: 8px 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-total-text {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-item {
+    min-width: 32px !important;
+    height: 32px !important;
+    line-height: 30px !important;
+    font-size: 13px;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-prev,
+  .lead-management-table .ant-pagination .ant-pagination-next {
+    min-width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-options {
+    margin-left: 0 !important;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-options-size-changer {
+    min-width: 70px !important;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lead-management-table .ant-table {
+    font-size: 11px;
+  }
+
+  .lead-management-table .ant-table-cell {
+    padding: 4px 6px !important;
+  }
+
+  .lead-management-table .ant-table-thead > tr > th {
+    font-size: 11px;
+    padding: 6px 4px !important;
+  }
+
+  .lead-management-table .ant-table-tbody > tr > td {
+    font-size: 11px;
+  }
+
+  .lead-management-table .ant-pagination {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0 !important;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-total-text {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0;
+    font-size: 12px;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-item {
+    min-width: 28px !important;
+    height: 28px !important;
+    line-height: 26px !important;
+    font-size: 12px;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-prev,
+  .lead-management-table .ant-pagination .ant-pagination-next {
+    min-width: 28px !important;
+    height: 28px !important;
+    line-height: 28px !important;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-options {
+    margin-top: 8px;
+  }
+
+  .lead-management-table .ant-pagination .ant-pagination-options-size-changer {
+    font-size: 12px;
+  }
 }

@@ -883,3 +883,89 @@ export const sourceOptions = [
   { value: "Agent", label: "Agent" },
   { value: "Other", label: "Other" },
 ];
+
+export const genderOptions = [
+  { value: "Male", label: "Male" },
+  { value: "Female", label: "Female" },
+  { value: "Other", label: "Other" },
+];
+
+export const maritalStatusOptions = [
+  { value: "Single", label: "Single" },
+  { value: "Married", label: "Married" },
+  { value: "Divorced", label: "Divorced" },
+  { value: "Widowed", label: "Widowed" },
+];
+
+export const fundingOptions = [
+  { value: "Self-funded", label: "Self-funded" },
+  { value: "Scholarship", label: "Scholarship" },
+  { value: "Sponsor", label: "Sponsor" },
+  { value: "Loan", label: "Loan" },
+  { value: "Government", label: "Government" },
+];
+
+export const courseLevelOptions = [
+  { value: "Diploma", label: "Diploma" },
+  { value: "Bachelors", label: "Bachelors" },
+  { value: "Masters", label: "Masters" },
+  { value: "PhD", label: "PhD" },
+];
+
+export const intakeOptions = [
+  { value: "Fall 2026", label: "Fall 2026" },
+  { value: "Spring 2027", label: "Spring 2027" },
+  { value: "Summer 2027", label: "Summer 2027" },
+  { value: "Fall 2027", label: "Fall 2027" },
+];
+
+export const objectiveOptions = [
+  { value: "Study", label: "Study" },
+  { value: "Work", label: "Work" },
+  { value: "Immigration", label: "Immigration" },
+  { value: "Research", label: "Research" },
+];
+
+export const englishTestOptions = [
+  { value: "IELTS", label: "IELTS" },
+  { value: "TOEFL", label: "TOEFL" },
+  { value: "PTE", label: "PTE" },
+  { value: "Duolingo", label: "Duolingo" },
+  { value: "Cambridge", label: "Cambridge" },
+];
+
+export const achievedMarksOptions = [
+  { value: "Band 5.0", label: "Band 5.0" },
+  { value: "Band 5.5", label: "Band 5.5" },
+  { value: "Band 6.0", label: "Band 6.0" },
+  { value: "Band 6.5", label: "Band 6.5" },
+  { value: "Band 7.0", label: "Band 7.0" },
+  { value: "Band 7.5", label: "Band 7.5" },
+  { value: "Band 8.0", label: "Band 8.0" },
+  { value: "Band 8.5", label: "Band 8.5" },
+  { value: "Band 9.0", label: "Band 9.0" },
+  { value: "60-70", label: "60-70 (TOEFL/PTE)" },
+  { value: "71-80", label: "71-80 (TOEFL/PTE)" },
+  { value: "81-90", label: "81-90 (TOEFL/PTE)" },
+  { value: "91-100", label: "91-100 (TOEFL/PTE)" },
+  { value: "101-110", label: "101-110 (TOEFL/PTE)" },
+  { value: "111-120", label: "111-120 (TOEFL/PTE)" },
+];
+
+export const educationLevelOptions = [
+  { value: "High School", label: "High School" },
+  { value: "Diploma", label: "Diploma" },
+  { value: "Bachelors", label: "Bachelors" },
+  { value: "Masters", label: "Masters" },
+  { value: "PhD", label: "PhD" },
+];
+
+export const gradingSystemOptions = [
+  { value: "Percentage", label: "Percentage" },
+  { value: "GPA (4.0)", label: "GPA (4.0)" },
+  { value: "GPA (5.0)", label: "GPA (5.0)" },
+  { value: "CGPA (10.0)", label: "CGPA (10.0)" },
+  { value: "First Class", label: "First Class" },
+  { value: "Second Class", label: "Second Class" },
+  { value: "Third Class", label: "Third Class" },
+];

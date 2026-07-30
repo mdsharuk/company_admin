@@ -28,7 +28,7 @@ export function CreateListModal({ open, listName, setListName, onClose }: Create
       footer={
         <div className="flex justify-end gap-2">
           <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors">Cancel</button>
-          <button onClick={handleCreate} className="px-4 py-2 text-sm font-medium text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors">Add</button>
+          <button onClick={handleCreate} className="px-4 py-2 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors">Add</button>
         </div>
       }
       width={500}

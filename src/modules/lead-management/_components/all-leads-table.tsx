@@ -9,7 +9,7 @@ import { allLeadsColumns } from "./all-leads-columns";
 import { SearchFilterModal } from "./search-filter-modal";
 import { CreateListModal } from "./create-list-modal";
 import { ImportLeadsDrawer } from "./import-leads-drawer";
-import { CreateLeadsModal } from "./create-leads-modal";
+import { CreateLeadsDrawer } from "./create-leads-drawer";
 
 type AllLeadsTableProps = {
   data: Lead[];
@@ -229,24 +229,29 @@ export function AllLeadsTable({ data }: AllLeadsTableProps) {
         onShowCreateLeads={() => setShowCreateLeads(true)}
       />
 
-      <Table
-        columns={allLeadsColumns}
-        dataSource={filteredData}
-        rowKey="id"
-        scroll={{ x: 2000 }}
-        pagination={{
-          defaultPageSize: 10,
-          showSizeChanger: true,
-          pageSizeOptions: ["10", "15", "20", "50"],
-          showTotal: (total, range) =>
-            `Showing ${range[0]} to ${range[1]} of ${total} entries`,
-        }}
-        rowSelection={{
-          selectedRowKeys,
-          onChange: (keys) => setSelectedRowKeys(keys),
-        }}
-        className="lead-management-table"
-      />
+      <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+        <Table
+          columns={allLeadsColumns}
+          dataSource={filteredData}
+          rowKey="id"
+          scroll={{ x: 800 }}
+          pagination={{
+            defaultPageSize: 10,
+            showSizeChanger: true,
+            pageSizeOptions: ["10", "15", "20", "50"],
+            showTotal: (total, range) =>
+              `Showing ${range[0]} to ${range[1]} of ${total} entries`,
+            size: "default",
+            responsive: true,
+          }}
+          rowSelection={{
+            selectedRowKeys,
+            onChange: (keys) => setSelectedRowKeys(keys),
+          }}
+          rowClassName={() => "group"}
+          className="lead-management-table"
+        />
+      </div>
 
       <SearchFilterModal
         open={showSearchFilter}
@@ -281,7 +286,7 @@ export function AllLeadsTable({ data }: AllLeadsTableProps) {
         setImportCreateDate={setImportCreateDate}
       />
 
-      <CreateLeadsModal
+      <CreateLeadsDrawer
         open={showCreateLeads}
         onClose={() => setShowCreateLeads(false)}
       />

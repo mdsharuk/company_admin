@@ -84,13 +84,13 @@ type FilterBarProps = {
 };
 
 const btnBase =
-  "inline-flex items-center gap-1.5 px-3 py-2 text-base font-medium rounded-md transition-colors whitespace-nowrap shrink-0";
-const btnInactive = `${btnBase} text-gray-700 bg-gray-100 hover:bg-gray-200`;
-const btnActive = `${btnBase} bg-blue-100 text-blue-700 border border-blue-300`;
+  "inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0";
+const btnInactive = `${btnBase} text-gray-700 bg-white hover:bg-gray-50 border border-gray-200`;
+const btnActive = `${btnBase} bg-blue-50 text-blue-700 border border-blue-300`;
 const clearBtn =
   "px-4 py-1.5 text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 border border-gray-300 rounded-md transition-colors";
 const applyBtn =
-  "px-4 py-1.5 text-sm font-medium text-[#0B3A5D] bg-white hover:bg-gray-50 border border-gray-300 rounded-md transition-colors";
+  "px-4 py-1.5 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] border border-transparent rounded-md transition-colors";
 
 function CheckboxFilterPopover({
   label,
@@ -314,12 +314,12 @@ function SelectFilterPopover({
 export function FilterBar(props: FilterBarProps) {
   return (
     <div className="pb-4 border-b border-gray-100">
-      <div className="flex items-start gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-start gap-4">
         <div className="flex-1 min-w-0 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
           <div className="flex items-center gap-2 pb-1.5">
             <button onClick={props.onShowSearchFilter} className={btnInactive}>
               <Search size={16} />
-              Search Filter
+              <span className="hidden sm:inline">Search Filter</span>
             </button>
 
             {/* Created Date */}
@@ -341,7 +341,7 @@ export function FilterBar(props: FilterBarProps) {
                 className={props.createdDateRange ? btnActive : btnInactive}
               >
                 <Calendar size={16} />
-                Created date
+                <span className="hidden sm:inline">Created date</span>
                 {props.createdDateRange && (
                   <span className="ml-1 text-xs">
                     ({props.createdDateRange[0]?.format("MMM D")} -{" "}
@@ -370,7 +370,7 @@ export function FilterBar(props: FilterBarProps) {
                 className={props.actionDateRange ? btnActive : btnInactive}
               >
                 <Calendar size={16} />
-                Action Date
+                <span className="hidden sm:inline">Action Date</span>
                 {props.actionDateRange && (
                   <span className="ml-1 text-xs">
                     ({props.actionDateRange[0]?.format("MMM D")} -{" "}
@@ -523,23 +523,23 @@ export function FilterBar(props: FilterBarProps) {
               className={`${btnBase} text-red-600 bg-red-50 hover:bg-red-100`}
             >
               <RotateCcw size={16} />
-              Reset Filter
+              <span className="hidden sm:inline">Reset Filter</span>
             </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0 flex-wrap">
           <button onClick={props.onShowCreateList} className={btnInactive}>
             <Plus size={16} />
-            Create List
+            <span className="hidden sm:inline">Create List</span>
           </button>
           <button onClick={props.onShowImportLeads} className={btnInactive}>
             <UploadIcon size={16} />
-            Import Leads
+            <span className="hidden sm:inline">Import Leads</span>
           </button>
           <button onClick={props.onShowCreateLeads} className={btnInactive}>
             <Plus size={16} />
-            Create Leads
+            <span className="hidden sm:inline">Create Leads</span>
           </button>
         </div>
       </div>
