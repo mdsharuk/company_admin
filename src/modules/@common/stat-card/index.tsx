@@ -26,7 +26,7 @@ export function StatCard({ label, value, change, up = true, icon: Icon, color = 
           </span>
         )}
       </div>
-      <p className="text-2xl font-bold text-gray-900">{value}</p>
+      <p className="text-xl font-bold text-gray-900 leading-tight line-clamp-2" title={value}>{value}</p>
       <p className="text-xs text-gray-500 mt-1">{label}</p>
     </div>
   );
