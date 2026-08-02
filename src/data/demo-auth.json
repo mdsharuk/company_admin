@@ -34,20 +34,34 @@
       ],
       "menus": []
     },
-    "admin@local": {
+    "branch.admin@company.com": {
       "password": "password",
-      "id": "usr_admin",
-      "name": "Admin User",
-      "email": "admin@local",
-      "role": "company_admin",
-      "accessToken": "admin-access-token",
-      "refreshToken": "admin-refresh-token",
+      "id": "usr_branch_admin",
+      "name": "Branch Admin",
+      "email": "branch.admin@company.com",
+      "role": "branch_admin",
+      "accessToken": "branch-admin-access-token",
+      "refreshToken": "branch-admin-refresh-token",
       "permissions": [
         "view_dashboard",
-        "view_users",
-        "create_user",
-        "assign_menu_permissions",
-        "view_menus"
+        "view_branch_leads",
+        "manage_branch_leads",
+        "assign_branch_leads",
+        "view_branch_students",
+        "manage_branch_students",
+        "view_branch_applications",
+        "manage_branch_applications",
+        "view_branch_visa",
+        "manage_branch_visa",
+        "view_branch_documents",
+        "manage_branch_documents",
+        "manage_branch_counselling",
+        "manage_branch_call_center",
+        "view_branch_accounts",
+        "view_branch_reports",
+        "manage_branch_users",
+        "manage_branch_tasks",
+        "manage_branch_followups"
       ],
       "menus": []
     }

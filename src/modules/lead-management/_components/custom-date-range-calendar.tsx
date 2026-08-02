@@ -11,11 +11,35 @@ type CustomDateRangeCalendarProps = {
 
 const presets = [
   { label: "Today", value: [dayjs(), dayjs()] as [dayjs.Dayjs, dayjs.Dayjs] },
-  { label: "Yesterday", value: [dayjs().subtract(1, "day"), dayjs().subtract(1, "day")] as [dayjs.Dayjs, dayjs.Dayjs] },
-  { label: "Last 7 Days", value: [dayjs().subtract(7, "day"), dayjs()] as [dayjs.Dayjs, dayjs.Dayjs] },
-  { label: "Last 30 Days", value: [dayjs().subtract(30, "day"), dayjs()] as [dayjs.Dayjs, dayjs.Dayjs] },
-  { label: "This Month", value: [dayjs().startOf("month"), dayjs().endOf("month")] as [dayjs.Dayjs, dayjs.Dayjs] },
-  { label: "Last Month", value: [dayjs().subtract(1, "month").startOf("month"), dayjs().subtract(1, "month").endOf("month")] as [dayjs.Dayjs, dayjs.Dayjs] },
+  {
+    label: "Yesterday",
+    value: [dayjs().subtract(1, "day"), dayjs().subtract(1, "day")] as [
+      dayjs.Dayjs,
+      dayjs.Dayjs,
+    ],
+  },
+  {
+    label: "Last 7 Days",
+    value: [dayjs().subtract(7, "day"), dayjs()] as [dayjs.Dayjs, dayjs.Dayjs],
+  },
+  {
+    label: "Last 30 Days",
+    value: [dayjs().subtract(30, "day"), dayjs()] as [dayjs.Dayjs, dayjs.Dayjs],
+  },
+  {
+    label: "This Month",
+    value: [dayjs().startOf("month"), dayjs().endOf("month")] as [
+      dayjs.Dayjs,
+      dayjs.Dayjs,
+    ],
+  },
+  {
+    label: "Last Month",
+    value: [
+      dayjs().subtract(1, "month").startOf("month"),
+      dayjs().subtract(1, "month").endOf("month"),
+    ] as [dayjs.Dayjs, dayjs.Dayjs],
+  },
 ];
 
 function getWeeksForMonth(month: dayjs.Dayjs) {
@@ -61,18 +85,29 @@ function MonthGrid({
       }
       return false;
     }
-    return date.isAfter(start.startOf("day")) && date.isBefore(end.endOf("day"));
+    return (
+      date.isAfter(start.startOf("day")) && date.isBefore(end.endOf("day"))
+    );
   };
 
-  const isRangeStart = (date: dayjs.Dayjs) => value?.[0] ? date.isSame(value[0], "day") : false;
-  const isRangeEnd = (date: dayjs.Dayjs) => value?.[1] ? date.isSame(value[1], "day") : false;
+  const isRangeStart = (date: dayjs.Dayjs) =>
+    value?.[0] ? date.isSame(value[0], "day") : false;
+  const isRangeEnd = (date: dayjs.Dayjs) =>
+    value?.[1] ? date.isSame(value[1], "day") : false;
 
   return (
     <div className="w-[230px]">
-      <div className="text-center text-sm font-medium mb-2">{month.format("MMM YYYY")}</div>
+      <div className="text-center text-sm font-medium mb-2">
+        {month.format("MMM YYYY")}
+      </div>
       <div className="grid grid-cols-7">
         {dayHeaders.map((d) => (
-          <div key={d} className="text-center text-[11px] text-gray-500 py-1 font-medium">{d}</div>
+          <div
+            key={d}
+            className="text-center text-[11px] text-gray-500 py-1 font-medium"
+          >
+            {d}
+          </div>
         ))}
       </div>
       {weeks.map((week, wi) => (
@@ -106,7 +141,11 @@ function MonthGrid({
   );
 }
 
-export function CustomDateRangeCalendar({ value, onChange, onClose }: CustomDateRangeCalendarProps) {
+export function CustomDateRangeCalendar({
+  value,
+  onChange,
+  onClose,
+}: CustomDateRangeCalendarProps) {
   const [hoveredDate, setHoveredDate] = useState<dayjs.Dayjs | null>(null);
   const [leftMonth, setLeftMonth] = useState(() => {
     if (value && value[0]) return value[0].startOf("month");
@@ -144,9 +183,21 @@ export function CustomDateRangeCalendar({ value, onChange, onClose }: CustomDate
       </div>
       <div className="p-3">
         <div className="flex gap-4">
-          <MonthGrid month={leftMonth} value={value} hoveredDate={hoveredDate} onHover={setHoveredDate} onClick={handleDateClick} />
+          <MonthGrid
+            month={leftMonth}
+            value={value}
+            hoveredDate={hoveredDate}
+            onHover={setHoveredDate}
+            onClick={handleDateClick}
+          />
           <div className="w-px bg-gray-100" />
-          <MonthGrid month={rightMonth} value={value} hoveredDate={hoveredDate} onHover={setHoveredDate} onClick={handleDateClick} />
+          <MonthGrid
+            month={rightMonth}
+            value={value}
+            hoveredDate={hoveredDate}
+            onHover={setHoveredDate}
+            onClick={handleDateClick}
+          />
         </div>
         <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
           <span className="text-xs text-gray-400">
@@ -158,7 +209,10 @@ export function CustomDateRangeCalendar({ value, onChange, onClose }: CustomDate
           </span>
           <div className="flex gap-2">
             <button
-              onClick={() => { onChange(null); onClose(); }}
+              onClick={() => {
+                onChange(null);
+                onClose();
+              }}
               className="px-4 py-1.5 text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 border border-gray-300 rounded-md transition-colors"
             >
               Clear

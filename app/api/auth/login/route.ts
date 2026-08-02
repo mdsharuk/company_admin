@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
   if (u && password === u.password) {
     const res = NextResponse.json({
       accessToken: u.accessToken,
+      role: (u as any).role || "company_admin",
       user: {
         id: u.id,
         name: u.name,

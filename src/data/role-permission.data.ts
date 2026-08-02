@@ -14,6 +14,7 @@ export const mockRoles: Role[] = [
   { id: "ROLE-007", name: "Viewer", description: "Read-only access to all modules", type: "Default", userCount: 1, createdAt: "2020-01-01T00:00:00Z" },
   { id: "ROLE-008", name: "Visa Specialist", description: "Custom role for visa processing", type: "Custom", userCount: 2, createdAt: "2023-06-15T00:00:00Z" },
   { id: "ROLE-009", name: "Document Manager", description: "Custom role for document handling", type: "Custom", userCount: 1, createdAt: "2023-08-20T00:00:00Z" },
+  { id: "ROLE-010", name: "Branch Admin", description: "Manages a specific branch with branch-level access", type: "Default", userCount: 6, createdAt: "2024-01-01T00:00:00Z" },
 ];
 
 export const modules = [
@@ -153,6 +154,19 @@ export const mockRolePermissions: RolePermission[] = [
       delete: false,
     })),
   },
+  {
+    roleId: "ROLE-010",
+    roleName: "Branch Admin",
+    permissions: modules.map((mod) => ({
+      id: `PERM-${mod.replace(/\s+/g, "-").toLowerCase()}`,
+      module: mod,
+      action: "all",
+      view: ["Lead Management", "Student Management", "Application / Admission", "Visa Processing", "Document Management", "Counselling", "Call Center", "Accounts & Payments", "Reports / Analytics", "Branch Management"].includes(mod),
+      add: ["Lead Management", "Student Management", "Counselling", "Call Center", "User Management"].includes(mod),
+      edit: ["Lead Management", "Student Management", "Counselling", "Call Center", "Branch Management"].includes(mod),
+      delete: false,
+    })),
+  },
 ];
 
 export const sidebarMenuItems: MenuItem[] = [
@@ -206,4 +220,5 @@ export const mockMenuAccess: MenuAccess[] = [
   { roleId: "ROLE-007", roleName: "Viewer", menuAccess: Object.fromEntries(sidebarMenuItems.map((m) => [m.id, true])) },
   { roleId: "ROLE-008", roleName: "Visa Specialist", menuAccess: Object.fromEntries(sidebarMenuItems.map((m) => [m.id, ["dashboard", "student-management", "application-admission", "visa-processing", "document-management"].includes(m.id)])) },
   { roleId: "ROLE-009", roleName: "Document Manager", menuAccess: Object.fromEntries(sidebarMenuItems.map((m) => [m.id, ["dashboard", "student-management", "application-admission", "document-management"].includes(m.id)])) },
+  { roleId: "ROLE-010", roleName: "Branch Admin", menuAccess: Object.fromEntries(sidebarMenuItems.map((m) => [m.id, ["dashboard", "lead-management", "student-management", "application-admission", "visa-processing", "document-management", "counselling", "call-center", "accounts-payments", "reports-analytics", "branch-management"].includes(m.id)])) },
 ];

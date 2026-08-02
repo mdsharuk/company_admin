@@ -1934,17 +1934,147 @@ const companyAdminChildUrlMap: Record<string, Record<string, string>> = {
   },
 };
 
+// URL mapping for branch admin routes
+const branchAdminUrlMap: Record<string, string> = {
+  "Dashboard": "dashboard",
+  "Branch Profile": "branch-profile",
+  "Branch Users": "branch-users",
+  "Lead Management": "lead-management",
+  "Call Center": "call-center",
+  "Counselling": "counselling",
+  "Student Management": "student-management",
+  "Services & Packages": "services-packages",
+  "Application / Admission": "application-admission",
+  "Visa Processing": "visa-processing",
+  "Document Management": "document-management",
+  "Accounts View": "accounts-view",
+  "Agent/Sub-Agent": "agent-sub-agent",
+  "Task & Follow-up": "task-followup",
+  "Reports": "reports",
+  "Notifications": "notifications",
+  "Profile": "profile",
+};
+
+// Child URL mapping for branch admin
+const branchAdminChildUrlMap: Record<string, Record<string, string>> = {
+  "Dashboard": {
+    "Branch Overview": "branch-overview",
+    "Lead Summary": "lead-summary",
+    "Student Summary": "student-summary",
+    "Team Summary": "team-summary",
+    "Payment Summary": "payment-summary",
+  },
+  "Branch Profile": {
+    "Branch Information": "branch-information",
+    "Contact Details": "contact-details",
+    "Branch Settings": "branch-settings",
+  },
+  "Branch Users": {
+    "All Branch Users": "all-branch-users",
+    "Add User": "add-user",
+    "Assign Role": "assign-role",
+    "User Activity": "user-activity",
+  },
+  "Lead Management": {
+    "Branch Leads": "branch-leads",
+    "Add Lead": "add-lead",
+    "Assigned Leads": "assigned-leads",
+    "Unassigned Leads": "unassigned-leads",
+    "Duplicate Leads": "duplicate-leads",
+  },
+  "Call Center": {
+    "Branch Call Queue": "branch-call-queue",
+    "Call Logs": "call-logs",
+    "Callback List": "callback-list",
+    "Agent Performance": "agent-performance",
+  },
+  "Counselling": {
+    "Branch Counselling Leads": "branch-counselling-leads",
+    "Follow-ups": "follow-ups",
+    "Counselling Notes": "counselling-notes",
+    "Converted Students": "converted-students",
+  },
+  "Student Management": {
+    "Branch Students": "branch-students",
+    "Student Profiles": "student-profiles",
+    "Student Timeline": "student-timeline",
+  },
+  "Services & Packages": {
+    "View Services": "view-services",
+    "View Packages": "view-packages",
+    "Assign Package to Branch Student": "assign-package-to-branch-student",
+    "Branch Package History": "branch-package-history",
+  },
+  "Application / Admission": {
+    "Branch Applications": "branch-applications",
+    "Pending Applications": "pending-applications",
+    "Submitted Applications": "submitted-applications",
+    "Offer Letters": "offer-letters",
+  },
+  "Visa Processing": {
+    "Branch Visa Files": "branch-visa-files",
+    "Pending Visa Files": "pending-visa-files",
+    "Submitted Files": "submitted-files",
+    "Visa Results": "visa-results",
+  },
+  "Document Management": {
+    "Branch Documents": "branch-documents",
+    "Pending Documents": "pending-documents",
+    "Verified Documents": "verified-documents",
+    "Rejected Documents": "rejected-documents",
+  },
+  "Accounts View": {
+    "Payment Summary": "payment-summary",
+    "Due Payment List": "due-payment-list",
+    "Invoice View": "invoice-view",
+    "Receipt View": "receipt-view",
+    "Package Payment View": "package-payment-view",
+  },
+  "Agent/Sub-Agent": {
+    "Branch Agents": "branch-agents",
+    "Agent Leads": "agent-leads",
+    "Agent Students": "agent-students",
+    "Agent Performance": "agent-performance",
+  },
+  "Task & Follow-up": {
+    "Branch Tasks": "branch-tasks",
+    "Team Tasks": "team-tasks",
+    "Overdue Tasks": "overdue-tasks",
+    "Follow-up Calendar": "follow-up-calendar",
+  },
+  "Reports": {
+    "Branch Lead Report": "branch-lead-report",
+    "Branch Student Report": "branch-student-report",
+    "Team Report": "team-report",
+    "Admission Report": "admission-report",
+    "Visa Report": "visa-report",
+    "Payment Summary": "payment-summary",
+    "Package Sales Report": "package-sales-report",
+  },
+  "Notifications": {
+    "Branch Notifications": "branch-notifications",
+    "Team Notifications": "team-notifications",
+  },
+  "Profile": {
+    "My Profile": "my-profile",
+    "Change Password": "change-password",
+    "Logout": "logout",
+  },
+};
+
 export function getMenuForRole(role: RoleKey): MenuModule[] {
   const menus = roleMenus[role] || [];
   const isCompanyAdmin = role === "company_admin";
+  const isBranchAdmin = role === "branch_admin";
 
   const menuTree: MenuItem[] = menus.map((menu, index) => {
     const parentId = `m_${index}`;
 
-    // For company admin, use explicit URL mapping
     let menuUrl: string;
     if (isCompanyAdmin && companyAdminUrlMap[menu.title]) {
       menuUrl = `/company-admin/${companyAdminUrlMap[menu.title]}`;
+    } else if (isBranchAdmin && branchAdminUrlMap[menu.title]) {
+      menuUrl = `/branch-admin/${branchAdminUrlMap[menu.title]}`;
     } else {
       menuUrl = `/${menu.title.toLowerCase().replace(/\s+/g, "-")}`;
     }
@@ -1962,10 +2092,11 @@ export function getMenuForRole(role: RoleKey): MenuModule[] {
         const childTitle = typeof child === "string" ? child : child.title;
         const childIcon = typeof child === "object" ? child.icon : undefined;
 
-        // For company admin, use explicit child URL mapping
         let childUrl: string;
         if (isCompanyAdmin && companyAdminChildUrlMap[menu.title]?.[childTitle]) {
           childUrl = `/company-admin/${companyAdminUrlMap[menu.title]}/${companyAdminChildUrlMap[menu.title][childTitle]}`;
+        } else if (isBranchAdmin && branchAdminChildUrlMap[menu.title]?.[childTitle]) {
+          childUrl = `/branch-admin/${branchAdminUrlMap[menu.title]}/${branchAdminChildUrlMap[menu.title][childTitle]}`;
         } else {
           childUrl = `/${menu.title.toLowerCase().replace(/\s+/g, "-")}/${childTitle.toLowerCase().replace(/\s+/g, "-")}`;
         }

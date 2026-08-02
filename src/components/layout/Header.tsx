@@ -444,7 +444,7 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
             <div className="flex border-t border-gray-100">
               <button
                 onClick={() => setShowLogoutModal(false)}
-                className="flex-1 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="flex-1 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -453,7 +453,7 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
                   setShowLogoutModal(false);
                   handleLogout();
                 }}
-                className="flex-1 px-4 py-3 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 transition-colors border-l border-gray-100"
+                className="flex-1 px-4 py-3 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 transition-colors border-l border-gray-100 cursor-pointer"
               >
                 Sign Out
               </button>

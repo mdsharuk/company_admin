@@ -32,7 +32,14 @@ export default function LoginPage() {
     try {
       const { data } = await authApi.login({ email, password } as any);
       dispatch(setAccessToken(data.accessToken));
-      router.replace("/company-admin/dashboard/company-overview");
+
+      // Redirect based on role
+      const role = (data as any).role || "company_admin";
+      if (role === "branch_admin") {
+        router.replace("/branch-admin/dashboard/branch-overview");
+      } else {
+        router.replace("/company-admin/dashboard/company-overview");
+      }
     } catch (err) {
       alert("Login failed");
     } finally {
@@ -115,7 +122,7 @@ export default function LoginPage() {
               type="submit"
               disabled={loading}
               style={{ height: 48, borderRadius: 8 }}
-              className="w-full bg-[#0073ea] text-base font-semibold text-white transition hover:bg-[#0060c6] active:scale-[0.98] disabled:opacity-70"
+              className="w-full bg-[#0073ea] text-base font-semibold text-white transition hover:bg-[#0060c6] active:scale-[0.98] disabled:opacity-70 cursor-pointer"
             >
               {loading ? "Signing in..." : "Continue"}
             </button>
@@ -123,19 +130,19 @@ export default function LoginPage() {
 
           <p className="mt-4 text-center text-xs leading-relaxed text-gray-400">
             By proceeding, you agree to the{" "}
-            <a href="#" className="text-[#0073ea] hover:underline">
+            <a href="#" className="text-[#0073ea] hover:underline cursor-pointer">
               Terms of Service
             </a>{" "}
             and{" "}
-            <a href="#" className="text-[#0073ea] hover:underline">
+            <a href="#" className="text-[#0073ea] hover:underline cursor-pointer">
               Privacy Policy
             </a>
           </p>
 
           <p className="mt-8 text-center text-sm text-gray-500">
-            Already have an account?{" "}
-            <a href="#" className="font-medium text-[#0073ea] hover:underline">
-              Log in
+            Don&apos;t have an account?{" "}
+            <a href="#" className="font-medium text-[#0073ea] hover:underline cursor-pointer">
+              Contact Admin
             </a>
           </p>
         </div>
