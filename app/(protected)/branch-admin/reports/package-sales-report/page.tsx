@@ -1,75 +1,72 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Table, Tag, Input, Select, Space, Button, DatePicker, Progress } from "antd";
-import {
-  SearchOutlined,
-  ReloadOutlined,
-  DownloadOutlined,
-  FileTextOutlined,
-} from "@ant-design/icons";
-import { StatCard, StatCardGrid, Card, CardPadding } from "@/modules/@common";
+import { useState } from "react";
+import { Button, DatePicker, Table, Tag } from "antd";
+import type { ColumnsType } from "antd/es/table";
+import { DownloadOutlined, FileTextOutlined, ReloadOutlined } from "@ant-design/icons";
+import { BarChart, Card, CardPadding, StatCard, StatCardGrid } from "@/modules/@common";
 import Breadcrumb from "@/modules/@common/breadcrumb";
-import { BarChart3, DollarSign, Star, TrendingUp } from "lucide-react";
+import { Award, DollarSign, Package, ShoppingBag, Star, TrendingUp } from "lucide-react";
 import dayjs from "dayjs";
 
 const { RangePicker } = DatePicker;
 
-const mockPackageData = [
-  { id: 1, packageName: "Premium Consultation", totalSold: 125, revenue: 62500, avgPrice: 500, mostPopular: true, satisfaction: 4.8 },
-  { id: 2, packageName: "Standard Processing", totalSold: 210, revenue: 42000, avgPrice: 200, mostPopular: true, satisfaction: 4.5 },
-  { id: 3, packageName: "Express Visa Service", totalSold: 85, revenue: 51000, avgPrice: 600, mostPopular: false, satisfaction: 4.7 },
-  { id: 4, packageName: "Document Review", totalSold: 178, revenue: 26700, avgPrice: 150, mostPopular: true, satisfaction: 4.3 },
-  { id: 5, packageName: "University Placement", totalSold: 62, revenue: 93000, avgPrice: 1500, mostPopular: false, satisfaction: 4.9 },
-  { id: 6, packageName: "Pre-Departure Orientation", totalSold: 145, revenue: 21750, avgPrice: 150, mostPopular: false, satisfaction: 4.4 },
+type PackageRow = { key: string; packageName: string; unitsSold: number; revenue: number; topSelling: boolean };
+type DateRange = [dayjs.Dayjs | null | undefined, dayjs.Dayjs | null | undefined] | null;
+
+const PACKAGE_DATA: PackageRow[] = [
+  { key: "1", packageName: "Standard Processing", unitsSold: 210, revenue: 420000, topSelling: true },
+  { key: "2", packageName: "Document Review", unitsSold: 178, revenue: 267000, topSelling: false },
+  { key: "3", packageName: "Pre-Departure Orientation", unitsSold: 145, revenue: 217500, topSelling: false },
+  { key: "4", packageName: "Premium Consultation", unitsSold: 125, revenue: 625000, topSelling: false },
+  { key: "5", packageName: "Express Visa Service", unitsSold: 85, revenue: 510000, topSelling: false },
+  { key: "6", packageName: "University Placement", unitsSold: 62, revenue: 930000, topSelling: false },
 ];
 
-const packageOptions = [
-  { value: "Premium Consultation", label: "Premium Consultation" },
-  { value: "Standard Processing", label: "Standard Processing" },
-  { value: "Express Visa Service", label: "Express Visa Service" },
-  { value: "Document Review", label: "Document Review" },
-  { value: "University Placement", label: "University Placement" },
-  { value: "Pre-Departure Orientation", label: "Pre-Departure Orientation" },
+const totalUnits = PACKAGE_DATA.reduce((sum, p) => sum + p.unitsSold, 0);
+const totalRevenue = PACKAGE_DATA.reduce((sum, p) => sum + p.revenue, 0);
+const topSelling = PACKAGE_DATA.reduce((a, b) => (b.unitsSold > a.unitsSold ? b : a)).packageName;
+
+const columns: ColumnsType<PackageRow> = [
+  {
+    title: "Package",
+    dataIndex: "packageName",
+    key: "packageName",
+    render: (val: string) => (
+      <span className="flex items-center gap-2">
+        <span className="font-medium text-gray-900">{val}</span>
+        {val === topSelling && <Tag color="gold">★ Top-Selling</Tag>}
+      </span>
+    ),
+  },
+  { title: "Units Sold", dataIndex: "unitsSold", key: "unitsSold", sorter: (a, b) => a.unitsSold - b.unitsSold },
+  {
+    title: "Revenue Generated",
+    dataIndex: "revenue",
+    key: "revenue",
+    render: (val: number) => <span className="font-medium text-gray-900">Tk {val.toLocaleString()}</span>,
+    sorter: (a, b) => a.revenue - b.revenue,
+  },
+  {
+    title: "Market Share",
+    dataIndex: "unitsSold",
+    key: "share",
+    render: (value: number) => `${((value / totalUnits) * 100).toFixed(1)}%`,
+  },
 ];
 
 export default function PackageSalesReportPage() {
-  const [packageFilter, setPackageFilter] = useState<string | null>(null);
-  const [dateRange, setDateRange] = useState<[dayjs.Dayjs | null, dayjs.Dayjs | null] | null>(null);
-  const [searchText, setSearchText] = useState("");
+  const [dateRange, setDateRange] = useState<DateRange>(null);
 
-  const filteredData = useMemo(() => {
-    return mockPackageData.filter((item) => {
-      if (packageFilter && item.packageName !== packageFilter) return false;
-      if (searchText && !item.packageName.toLowerCase().includes(searchText.toLowerCase())) return false;
-      return true;
-    });
-  }, [packageFilter, searchText]);
+  const highestRevenue = PACKAGE_DATA.reduce((a, b) => (b.revenue > a.revenue ? b : a)).packageName;
+  const avgPackagePrice = totalUnits > 0 ? Math.round(totalRevenue / totalUnits) : 0;
 
-  const totalSold = useMemo(() => filteredData.reduce((sum, item) => sum + item.totalSold, 0), [filteredData]);
-  const totalRevenue = useMemo(() => filteredData.reduce((sum, item) => sum + item.revenue, 0), [filteredData]);
-  const topPackage = useMemo(() => {
-    return filteredData.sort((a, b) => b.totalSold - a.totalSold)[0]?.packageName || "N/A";
-  }, [filteredData]);
-  const avgSatisfaction = useMemo(() => {
-    if (filteredData.length === 0) return 0;
-    return (filteredData.reduce((sum, item) => sum + item.satisfaction, 0) / filteredData.length).toFixed(1);
-  }, [filteredData]);
+  const handleReset = () => setDateRange(null);
 
-  const columns = [
-    { title: "Package", dataIndex: "packageName", key: "packageName", render: (val: string) => <span style={{ fontWeight: 500 }}>{val}</span> },
-    { title: "Units Sold", dataIndex: "totalSold", key: "totalSold", sorter: (a: any, b: any) => a.totalSold - b.totalSold },
-    { title: "Revenue", dataIndex: "revenue", key: "revenue", render: (val: number) => <Tag color="success">Tk {val.toLocaleString()}</Tag>, sorter: (a: any, b: any) => a.revenue - b.revenue },
-    { title: "Avg Price", dataIndex: "avgPrice", key: "avgPrice", render: (val: number) => `Tk ${val}` },
-    { title: "Popular", dataIndex: "mostPopular", key: "mostPopular", render: (val: boolean) => val ? <Tag color="gold">★ Popular</Tag> : <Tag>-</Tag> },
-    { title: "Satisfaction", dataIndex: "satisfaction", key: "satisfaction", render: (val: number) => <Progress percent={val * 20} size="small" format={() => `${val} ★`} /> },
-  ];
-
-  const handleReset = () => {
-    setPackageFilter(null);
-    setDateRange(null);
-    setSearchText("");
-  };
+  const chartData = PACKAGE_DATA.map((item) => ({
+    label: item.packageName.length > 12 ? item.packageName.substring(0, 11) + "…" : item.packageName,
+    values: [item.unitsSold],
+  }));
 
   return (
     <div className="space-y-4">
@@ -77,75 +74,66 @@ export default function PackageSalesReportPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl md:text-[20px] font-medium text-gray-900 pb-1">Package Sales Report</h1>
-          <p className="text-sm text-gray-500 mt-1">Service package sales analytics</p>
+          <p className="text-sm text-gray-500 mt-1">Service package sales and revenue analytics</p>
+        </div>
+        <div className="flex gap-2">
+          <Button type="primary" icon={<FileTextOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}>PDF</Button>
+          <Button type="primary" icon={<DownloadOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}>Excel</Button>
         </div>
       </div>
 
       <StatCardGrid>
-        <StatCard
-          label="Total Packages Sold"
-          value={String(totalSold)}
-          icon={BarChart3}
-          change="22.5%"
-          up={true}
-        />
-        <StatCard
-          label="Total Revenue"
-          value={`Tk ${totalRevenue.toLocaleString()}`}
-          icon={DollarSign}
-          change="18.3%"
-          up={true}
-        />
-        <StatCard
-          label="Top Package"
-          value={topPackage}
-          icon={Star}
-        />
-        <StatCard
-          label="Avg Satisfaction"
-          value={`${avgSatisfaction} ★`}
-          icon={TrendingUp}
-          change="3.1%"
-          up={true}
-        />
+        <StatCard label="Total Units Sold" value={String(totalUnits)} icon={ShoppingBag} change="22.5%" up />
+        <StatCard label="Total Revenue Generated" value={`Tk ${totalRevenue.toLocaleString()}`} icon={DollarSign} change="18.3%" up />
+        <StatCard label="Top-Selling Package" value={topSelling} icon={Star} />
+        <StatCard label="Highest Revenue" value={highestRevenue} icon={Award} />
+        <StatCard label="Avg Package Price" value={`Tk ${avgPackagePrice.toLocaleString()}`} icon={TrendingUp} change="4.6%" up />
       </StatCardGrid>
 
       <Card>
         <CardPadding>
-          <div className="flex flex-wrap gap-3 mb-4">
-            <Select
-              placeholder="Package"
-              value={packageFilter}
-              onChange={setPackageFilter}
-              options={packageOptions}
-              allowClear
-              className="w-40"
-            />
-            <RangePicker
-              value={dateRange as any}
-              onChange={(dates) => setDateRange(dates as any)}
-              className="w-64"
-            />
-            <Input
-              placeholder="Search..."
-              prefix={<SearchOutlined />}
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              className="max-w-xs"
-            />
-            <Button icon={<ReloadOutlined />} onClick={handleReset}>Reset</Button>
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium text-gray-700">Units Sold by Package</span>
+              <span className="text-xs text-gray-400">Total {totalUnits} units</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <RangePicker
+                value={dateRange}
+                onChange={(dates) => setDateRange(dates)}
+                className="w-64"
+                size="small"
+              />
+              <Button size="small" icon={<ReloadOutlined />} onClick={handleReset} style={{ transition: "none" }}>Reset</Button>
+            </div>
           </div>
+          <BarChart data={chartData} colors={["bg-blue-500"]} />
+        </CardPadding>
+      </Card>
 
+      <Card>
+        <CardPadding>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-medium text-gray-900">Package Sales Breakdown</h3>
+              <p className="text-xs text-gray-400 mt-0.5">Units sold and revenue generated by each package</p>
+            </div>
+            <Package size={18} className="text-gray-300" />
+          </div>
           <Table
             columns={columns}
-            dataSource={filteredData}
-            rowKey="id"
-            pagination={{
-              defaultPageSize: 10,
-              showSizeChanger: true,
-              pageSizeOptions: ["10", "15", "20"],
-              showTotal: (total) => `Total ${total} records`,
-            }}
+            dataSource={PACKAGE_DATA}
+            rowKey="key"
+            pagination={false}
+            scroll={{ x: 700 }}
+            summary={() => (
+              <Table.Summary.Row>
+                <Table.Summary.Cell index={0}><span className="font-semibold">Total</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={1}><span className="font-semibold">{totalUnits}</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={2}><span className="font-semibold">Tk {totalRevenue.toLocaleString()}</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={3}><span className="font-semibold">100%</span></Table.Summary.Cell>
+              </Table.Summary.Row>
+            )}
           />
         </CardPadding>
       </Card>

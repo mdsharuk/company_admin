@@ -1,76 +1,104 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Table, Tag, Input, Select, Space, Button, DatePicker } from "antd";
-import {
-  SearchOutlined,
-  ReloadOutlined,
-  DownloadOutlined,
-  FileTextOutlined,
-} from "@ant-design/icons";
-import { StatCard, StatCardGrid, Card, CardPadding } from "@/modules/@common";
+import { useState } from "react";
+import { Button, DatePicker, Table, Tag } from "antd";
+import type { ColumnsType } from "antd/es/table";
+import { DownloadOutlined, FileTextOutlined, ReloadOutlined } from "@ant-design/icons";
+import { BarChart, Card, CardPadding, StatCard, StatCardGrid } from "@/modules/@common";
 import Breadcrumb from "@/modules/@common/breadcrumb";
-import { FileText, TrendingUp, Building2, Clock } from "lucide-react";
+import { Building2, CheckCircle2, Clock, FileText, FileX2, Send, UserCheck } from "lucide-react";
 import dayjs from "dayjs";
 
 const { RangePicker } = DatePicker;
 
-const mockAdmissionData = [
-  { id: 1, month: "2026-01", applications: 95, submitted: 82, pending: 8, approved: 78, rejected: 5, acceptanceRate: 93.9, topUniversity: "University of Toronto" },
-  { id: 2, month: "2026-02", applications: 112, submitted: 98, pending: 10, approved: 89, rejected: 7, acceptanceRate: 92.7, topUniversity: "University of Melbourne" },
-  { id: 3, month: "2026-03", applications: 128, submitted: 115, pending: 12, approved: 105, rejected: 8, acceptanceRate: 92.1, topUniversity: "University of Toronto" },
-  { id: 4, month: "2026-04", applications: 105, submitted: 92, pending: 9, approved: 85, rejected: 6, acceptanceRate: 93.4, topUniversity: "University of British Columbia" },
-  { id: 5, month: "2026-05", applications: 142, submitted: 128, pending: 14, approved: 118, rejected: 8, acceptanceRate: 93.7, topUniversity: "University of Melbourne" },
-  { id: 6, month: "2026-06", applications: 155, submitted: 140, pending: 15, approved: 130, rejected: 10, acceptanceRate: 92.9, topUniversity: "University of Toronto" },
-  { id: 7, month: "2026-07", applications: 138, submitted: 122, pending: 11, approved: 112, rejected: 9, acceptanceRate: 93.3, topUniversity: "University of British Columbia" },
-  { id: 8, month: "2026-08", applications: 168, submitted: 152, pending: 16, approved: 142, rejected: 10, acceptanceRate: 93.4, topUniversity: "University of Melbourne" },
+type StatusRow = { key: string; status: string; count: number };
+type OfficerRow = { key: string; name: string; assigned: number; submitted: number; offers: number; rejected: number; rate: number };
+type DateRange = [dayjs.Dayjs | null | undefined, dayjs.Dayjs | null | undefined] | null;
+
+const APPLICATION_STATUSES: StatusRow[] = [
+  { key: "1", status: "Draft", count: 18 },
+  { key: "2", status: "Submitted", count: 52 },
+  { key: "3", status: "Pending", count: 12 },
+  { key: "4", status: "Offer Received (Conditional)", count: 26 },
+  { key: "5", status: "Offer Received (Unconditional)", count: 38 },
+  { key: "6", status: "Rejected", count: 22 },
 ];
 
-const statusOptions = [
-  { value: "approved", label: "Approved" },
-  { value: "pending", label: "Pending" },
-  { value: "rejected", label: "Rejected" },
+const OFFICER_PERFORMANCE: OfficerRow[] = [
+  { key: "1", name: "Ali Khan", assigned: 68, submitted: 56, offers: 28, rejected: 9, rate: 50.0 },
+  { key: "2", name: "Sara Malik", assigned: 52, submitted: 44, offers: 22, rejected: 8, rate: 50.0 },
+  { key: "3", name: "Hassan Ibrahim", assigned: 48, submitted: 40, offers: 14, rejected: 5, rate: 35.0 },
+];
+
+const MONTHLY = [
+  { month: "2026-01", applications: 16, offers: 6 },
+  { month: "2026-02", applications: 19, offers: 7 },
+  { month: "2026-03", applications: 16, offers: 6 },
+  { month: "2026-04", applications: 21, offers: 8 },
+  { month: "2026-05", applications: 23, offers: 9 },
+  { month: "2026-06", applications: 21, offers: 9 },
+  { month: "2026-07", applications: 25, offers: 10 },
+  { month: "2026-08", applications: 27, offers: 9 },
+];
+
+const STATUS_COLORS: Record<string, string> = {
+  "Draft": "default",
+  "Submitted": "blue",
+  "Pending": "orange",
+  "Offer Received (Conditional)": "geekblue",
+  "Offer Received (Unconditional)": "success",
+  "Rejected": "error",
+};
+
+const totalApplications = APPLICATION_STATUSES.reduce((sum, s) => sum + s.count, 0);
+
+const statusColumns: ColumnsType<StatusRow> = [
+  {
+    title: "Status",
+    dataIndex: "status",
+    key: "status",
+    render: (val: string) => <Tag color={STATUS_COLORS[val]}>{val}</Tag>,
+  },
+  { title: "Count", dataIndex: "count", key: "count", sorter: (a, b) => a.count - b.count },
+  {
+    title: "Percentage",
+    dataIndex: "count",
+    key: "percentage",
+    render: (count: number) => `${((count / totalApplications) * 100).toFixed(1)}%`,
+  },
+];
+
+const officerColumns: ColumnsType<OfficerRow> = [
+  { title: "Officer", dataIndex: "name", key: "name", render: (val: string) => <span className="font-medium text-gray-900">{val}</span> },
+  { title: "Assigned", dataIndex: "assigned", key: "assigned", sorter: (a, b) => a.assigned - b.assigned },
+  { title: "Submitted", dataIndex: "submitted", key: "submitted", render: (val: number) => <Tag color="blue">{val}</Tag> },
+  { title: "Offer Received", dataIndex: "offers", key: "offers", render: (val: number) => <Tag color="success">{val}</Tag> },
+  { title: "Rejected", dataIndex: "rejected", key: "rejected", render: (val: number) => <Tag color="error">{val}</Tag> },
+  { title: "Success Rate", dataIndex: "rate", key: "rate", render: (val: number) => <Tag color="geekblue">{val.toFixed(1)}%</Tag> },
 ];
 
 export default function AdmissionReportPage() {
-  const [dateRange, setDateRange] = useState<[dayjs.Dayjs | null, dayjs.Dayjs | null] | null>(null);
-  const [statusFilter, setStatusFilter] = useState<string | null>(null);
-  const [searchText, setSearchText] = useState("");
+  const [dateRange, setDateRange] = useState<DateRange>(null);
 
-  const filteredData = useMemo(() => {
-    return mockAdmissionData.filter((item) => {
-      if (searchText && !item.month.toLowerCase().includes(searchText.toLowerCase())) return false;
-      return true;
-    });
-  }, [searchText]);
+  const filteredMonthly = !dateRange || !dateRange[0] || !dateRange[1]
+    ? MONTHLY
+    : MONTHLY.filter((item) => {
+        const m = dayjs(item.month);
+        return m.isAfter(dateRange[0]!.subtract(1, "day")) && m.isBefore(dateRange[1]!.add(1, "day"));
+      });
 
-  const totalApplications = useMemo(() => filteredData.reduce((sum, item) => sum + item.applications, 0), [filteredData]);
-  const avgAcceptance = useMemo(() => {
-    if (filteredData.length === 0) return 0;
-    return (filteredData.reduce((sum, item) => sum + item.acceptanceRate, 0) / filteredData.length).toFixed(1);
-  }, [filteredData]);
-  const topUniversity = useMemo(() => {
-    const counts: Record<string, number> = {};
-    filteredData.forEach((item) => { counts[item.topUniversity] = (counts[item.topUniversity] || 0) + 1; });
-    return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || "N/A";
-  }, [filteredData]);
+  const handleReset = () => setDateRange(null);
 
-  const columns = [
-    { title: "Month", dataIndex: "month", key: "month", render: (val: string) => dayjs(val).format("MMM YYYY") },
-    { title: "Applications", dataIndex: "applications", key: "applications", sorter: (a: any, b: any) => a.applications - b.applications },
-    { title: "Submitted", dataIndex: "submitted", key: "submitted" },
-    { title: "Pending", dataIndex: "pending", key: "pending", render: (val: number) => <Tag color="warning">{val}</Tag> },
-    { title: "Approved", dataIndex: "approved", key: "approved", render: (val: number) => <Tag color="success">{val}</Tag> },
-    { title: "Rejected", dataIndex: "rejected", key: "rejected", render: (val: number) => <Tag color="error">{val}</Tag> },
-    { title: "Acceptance Rate (%)", dataIndex: "acceptanceRate", key: "acceptanceRate", render: (val: number) => <Tag color="blue">{val}%</Tag> },
-    { title: "Top University", dataIndex: "topUniversity", key: "topUniversity", render: (val: string) => <Tag>{val}</Tag> },
-  ];
+  const chartData = filteredMonthly.map((item) => ({
+    label: dayjs(item.month).format("MMM"),
+    values: [item.applications, item.offers],
+  }));
 
-  const handleReset = () => {
-    setDateRange(null);
-    setStatusFilter(null);
-    setSearchText("");
-  };
+  const totalAssigned = OFFICER_PERFORMANCE.reduce((sum, o) => sum + o.assigned, 0);
+  const totalSubmitted = OFFICER_PERFORMANCE.reduce((sum, o) => sum + o.submitted, 0);
+  const totalOffers = OFFICER_PERFORMANCE.reduce((sum, o) => sum + o.offers, 0);
+  const totalRejected = OFFICER_PERFORMANCE.reduce((sum, o) => sum + o.rejected, 0);
+  const avgSuccess = totalSubmitted > 0 ? ((totalOffers / totalSubmitted) * 100).toFixed(1) : "0.0";
 
   return (
     <div className="space-y-4">
@@ -78,76 +106,100 @@ export default function AdmissionReportPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl md:text-[20px] font-medium text-gray-900 pb-1">Admission Report</h1>
-          <p className="text-sm text-gray-500 mt-1">Application and admission statistics</p>
+          <p className="text-sm text-gray-500 mt-1">Application and admission offer analytics</p>
+        </div>
+        <div className="flex gap-2">
+          <Button type="primary" icon={<FileTextOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}>PDF</Button>
+          <Button type="primary" icon={<DownloadOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}>Excel</Button>
         </div>
       </div>
 
       <StatCardGrid>
-        <StatCard
-          label="Total Applications"
-          value={String(totalApplications)}
-          icon={FileText}
-          change="18.5%"
-          up={true}
-        />
-        <StatCard
-          label="Acceptance Rate"
-          value={`${avgAcceptance}%`}
-          icon={TrendingUp}
-          change="2.3%"
-          up={true}
-        />
-        <StatCard
-          label="Top University"
-          value={topUniversity}
-          icon={Building2}
-        />
-        <StatCard
-          label="Processing Time"
-          value="3.2 days"
-          icon={Clock}
-          change="5.0%"
-          up={true}
-        />
+        <StatCard label="Total Applications" value={String(totalApplications)} icon={FileText} change="18.5%" up />
+        <StatCard label="Draft" value="18" icon={FileX2} change="3.2%" up={false} />
+        <StatCard label="Submitted" value="52" icon={Send} change="11.4%" up />
+        <StatCard label="Pending" value="12" icon={Clock} change="2.1%" up={false} />
+        <StatCard label="Offer (Conditional)" value="26" icon={Building2} change="6.8%" up />
+        <StatCard label="Offer (Unconditional)" value="38" icon={CheckCircle2} change="9.7%" up />
+        <StatCard label="Rejected" value="22" icon={UserCheck} change="4.5%" up={false} />
       </StatCardGrid>
 
       <Card>
         <CardPadding>
-          <div className="flex flex-wrap gap-3 mb-4">
-            <RangePicker
-              value={dateRange as any}
-              onChange={(dates) => setDateRange(dates as any)}
-              className="w-64"
-            />
-            <Select
-              placeholder="Status"
-              value={statusFilter}
-              onChange={setStatusFilter}
-              options={statusOptions}
-              allowClear
-              className="w-40"
-            />
-            <Input
-              placeholder="Search..."
-              prefix={<SearchOutlined />}
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              className="max-w-xs"
-            />
-            <Button icon={<ReloadOutlined />} onClick={handleReset}>Reset</Button>
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium text-gray-700">Applications Trend</span>
+              <span className="text-xs text-gray-400">Applications vs offers received</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <RangePicker
+                value={dateRange}
+                onChange={(dates) => setDateRange(dates)}
+                className="w-64"
+                size="small"
+              />
+              <Button size="small" icon={<ReloadOutlined />} onClick={handleReset} style={{ transition: "none" }}>Reset</Button>
+            </div>
           </div>
+          <BarChart
+            data={chartData}
+            colors={["bg-blue-500", "bg-emerald-500"]}
+            labels={["Applications", "Offer Received"]}
+          />
+        </CardPadding>
+      </Card>
 
+      <Card>
+        <CardPadding>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-medium text-gray-900">Application Status</h3>
+              <p className="text-xs text-gray-400 mt-0.5">Breakdown of all applications by current status</p>
+            </div>
+            <FileText size={18} className="text-gray-300" />
+          </div>
           <Table
-            columns={columns}
-            dataSource={filteredData}
-            rowKey="id"
-            scroll={{ x: 1100 }}
-            pagination={{
-              defaultPageSize: 10,
-              showSizeChanger: true,
-              pageSizeOptions: ["10", "15", "20"],
-              showTotal: (total, range) => `Showing ${range[0]} to ${range[1]} of ${total} entries`,
-            }}
+            columns={statusColumns}
+            dataSource={APPLICATION_STATUSES}
+            rowKey="key"
+            pagination={false}
+            scroll={{ x: 600 }}
+            summary={() => (
+              <Table.Summary.Row>
+                <Table.Summary.Cell index={0}><span className="font-semibold">Total</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={1}><span className="font-semibold">{totalApplications}</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={2}><span className="font-semibold">100%</span></Table.Summary.Cell>
+              </Table.Summary.Row>
+            )}
+          />
+        </CardPadding>
+      </Card>
+
+      <Card>
+        <CardPadding>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-medium text-gray-900">Admission Officer Performance</h3>
+              <p className="text-xs text-gray-400 mt-0.5">Officers ranked by submitted applications and offers received</p>
+            </div>
+            <span className="text-xs text-gray-400">Avg success rate: {avgSuccess}%</span>
+          </div>
+          <Table
+            columns={officerColumns}
+            dataSource={OFFICER_PERFORMANCE}
+            rowKey="key"
+            pagination={false}
+            scroll={{ x: 700 }}
+            summary={() => (
+              <Table.Summary.Row>
+                <Table.Summary.Cell index={0}><span className="font-semibold">Total</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={1}><span className="font-semibold">{totalAssigned}</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={2}><Tag color="blue">{totalSubmitted}</Tag></Table.Summary.Cell>
+                <Table.Summary.Cell index={3}><Tag color="success">{totalOffers}</Tag></Table.Summary.Cell>
+                <Table.Summary.Cell index={4}><Tag color="error">{totalRejected}</Tag></Table.Summary.Cell>
+                <Table.Summary.Cell index={5}><Tag color="geekblue">{avgSuccess}%</Tag></Table.Summary.Cell>
+              </Table.Summary.Row>
+            )}
           />
         </CardPadding>
       </Card>

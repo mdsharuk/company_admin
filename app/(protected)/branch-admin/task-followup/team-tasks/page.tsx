@@ -1,46 +1,25 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Table, Tag, Input, Select, Space, Button, Modal } from "antd";
+import { Table, Tag, Input, Select, Space, Button, Switch, Modal } from "antd";
 import { SearchOutlined, ReloadOutlined, EyeOutlined, CheckOutlined } from "@ant-design/icons";
 import { StatCard, StatCardGrid, Card, CardPadding } from "@/modules/@common";
 import Breadcrumb from "@/modules/@common/breadcrumb";
-import { Users, Target, CheckCircle, ListTodo } from "lucide-react";
+import { Users, Target, CheckCircle, ListTodo, Layers } from "lucide-react";
 import dayjs from "dayjs";
+import { branchTasks, branchStaff, DEMO_TODAY } from "@/data/branch-task-followup.data";
+import type { BranchTask } from "@/data/branch-task-followup.data";
 
-type TeamTask = {
-  id: string;
-  title: string;
-  description: string;
-  assignedTo: string;
-  assignedBy: string;
-  priority: "High" | "Medium" | "Low";
-  status: "Pending" | "In Progress" | "Completed" | "Overdue";
-  dueDate: string;
-  createdAt: string;
-  category: "Follow-up" | "Document" | "Call" | "Meeting" | "Other";
-};
-
-const mockTeamTasks: TeamTask[] = [
-  { id: "TK-3001", title: "Follow up with Mariam Saeed", description: "Check application status for University of Toronto", assignedTo: "Ali Khan", assignedBy: "Branch Manager", priority: "High", status: "Pending", dueDate: "2026-08-03", createdAt: "2026-07-28", category: "Follow-up" },
-  { id: "TK-3002", title: "Collect documents from Ahmed Al-Rashid", description: "Gather passport copies and transcripts for UK application", assignedTo: "Sara Malik", assignedBy: "Ali Khan", priority: "High", status: "In Progress", dueDate: "2026-08-04", createdAt: "2026-07-29", category: "Document" },
-  { id: "TK-3003", title: "Call Fatima Hassan regarding IELTS scores", description: "Confirm IELTS results and update student profile", assignedTo: "Ali Khan", assignedBy: "Branch Manager", priority: "Medium", status: "Completed", dueDate: "2026-08-01", createdAt: "2026-07-27", category: "Call" },
-  { id: "TK-3004", title: "Schedule meeting with Omar Khalil", description: "Discuss offer letter from University of Melbourne", assignedTo: "Hassan Ibrahim", assignedBy: "Sara Malik", priority: "Medium", status: "Pending", dueDate: "2026-08-05", createdAt: "2026-07-30", category: "Meeting" },
-  { id: "TK-3005", title: "Update visa file for Khalid Mansour", description: "Add financial documents to the visa application file", assignedTo: "Ali Khan", assignedBy: "Branch Manager", priority: "High", status: "Overdue", dueDate: "2026-07-30", createdAt: "2026-07-25", category: "Document" },
-  { id: "TK-3006", title: "Follow up with Nadia Farouk", description: "Check nursing program admission status in Australia", assignedTo: "Hassan Ibrahim", assignedBy: "Branch Manager", priority: "Low", status: "Pending", dueDate: "2026-08-07", createdAt: "2026-08-01", category: "Follow-up" },
-  { id: "TK-3007", title: "Call Tariq Osman about offer letter", description: "University of Auckland offer received, confirm acceptance", assignedTo: "Sara Malik", assignedBy: "Ali Khan", priority: "Medium", status: "In Progress", dueDate: "2026-08-03", createdAt: "2026-07-30", category: "Call" },
-  { id: "TK-3008", title: "Send application reminder to Lina Adel", description: "Remind student to submit pending bank statements", assignedTo: "Ali Khan", assignedBy: "Branch Manager", priority: "Low", status: "Overdue", dueDate: "2026-07-29", createdAt: "2026-07-26", category: "Follow-up" },
-  { id: "TK-3009", title: "Review visa application for Rami Saleh", description: "Verify all documents before embassy submission", assignedTo: "Hassan Ibrahim", assignedBy: "Branch Manager", priority: "High", status: "Pending", dueDate: "2026-08-06", createdAt: "2026-08-01", category: "Other" },
-  { id: "TK-3010", title: "Schedule follow-up with Yasmin Nasser", description: "Post-enrolment check-in and orientation planning", assignedTo: "Sara Malik", assignedBy: "Branch Manager", priority: "Low", status: "Completed", dueDate: "2026-08-02", createdAt: "2026-07-31", category: "Meeting" },
-];
-
-const teamMembers = [...new Set(mockTeamTasks.map((t) => t.assignedTo))];
+const today = DEMO_TODAY;
 
 const statusColorMap: Record<string, string> = {
   Pending: "gold", "In Progress": "blue", Completed: "green", Overdue: "red",
 };
 const priorityColorMap: Record<string, string> = {
   High: "red", Medium: "orange", Low: "blue",
+};
+const relatedToColorMap: Record<string, string> = {
+  Lead: "cyan", Student: "purple", Application: "geekblue",
 };
 
 const avatarColors = ["#06b6d4", "#14b8a6", "#3b82f6", "#6366f1", "#8b5cf6", "#a855f7", "#ec4899", "#f43f5e"];
@@ -56,14 +35,17 @@ export default function TeamTasksPage() {
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [priorityFilter, setPriorityFilter] = useState<string>("");
   const [memberFilter, setMemberFilter] = useState<string>("");
+  const [groupByMember, setGroupByMember] = useState(false);
   const [viewModalOpen, setViewModalOpen] = useState(false);
-  const [selectedTask, setSelectedTask] = useState<TeamTask | null>(null);
+  const [selectedTask, setSelectedTask] = useState<BranchTask | null>(null);
+  const [completeModalOpen, setCompleteModalOpen] = useState(false);
+  const [taskToComplete, setTaskToComplete] = useState<BranchTask | null>(null);
 
   const filteredData = useMemo(() => {
-    return mockTeamTasks.filter((task) => {
+    return branchTasks.filter((task) => {
       const matchesSearch = !searchTerm ||
         task.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        task.assignedTo.toLowerCase().includes(searchTerm.toLowerCase());
+        task.relatedName.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesStatus = !statusFilter || task.status === statusFilter;
       const matchesPriority = !priorityFilter || task.priority === priorityFilter;
       const matchesMember = !memberFilter || task.assignedTo === memberFilter;
@@ -71,11 +53,18 @@ export default function TeamTasksPage() {
     });
   }, [searchTerm, statusFilter, priorityFilter, memberFilter]);
 
-  const totalMembers = teamMembers.length;
-  const activeTasks = mockTeamTasks.filter((t) => t.status === "Pending" || t.status === "In Progress").length;
-  const completedTasks = mockTeamTasks.filter((t) => t.status === "Completed").length;
-  const completionRate = mockTeamTasks.length > 0 ? Math.round((completedTasks / mockTeamTasks.length) * 100) : 0;
-  const avgTasksPerMember = totalMembers > 0 ? (mockTeamTasks.length / totalMembers).toFixed(1) : "0";
+  const grouped = useMemo(() => {
+    if (!groupByMember) return [];
+    return branchStaff
+      .map((member) => ({ member, tasks: filteredData.filter((t) => t.assignedTo === member) }))
+      .filter((g) => g.tasks.length > 0);
+  }, [groupByMember, filteredData]);
+
+  const totalMembers = branchStaff.length;
+  const activeTasks = branchTasks.filter((t) => t.status === "Pending" || t.status === "In Progress").length;
+  const completedTasks = branchTasks.filter((t) => t.status === "Completed").length;
+  const completionRate = branchTasks.length > 0 ? Math.round((completedTasks / branchTasks.length) * 100) : 0;
+  const avgTasksPerMember = totalMembers > 0 ? (branchTasks.length / totalMembers).toFixed(1) : "0";
 
   const statCards = [
     { label: "Team Members", value: String(totalMembers), icon: Users, color: "bg-blue-50 text-blue-600" },
@@ -85,22 +74,28 @@ export default function TeamTasksPage() {
   ];
 
   const columns = [
+    { title: "ID", dataIndex: "id", width: 90, render: (id: string) => <span className="text-xs text-gray-500 font-mono">{id}</span> },
+    { title: "Task", dataIndex: "title", width: 240, render: (v: string, r: BranchTask) => <div><p className="text-sm font-medium text-gray-900 truncate max-w-[200px]">{v}</p><p className="text-xs text-gray-400 truncate max-w-[200px]">{r.description}</p></div> },
+    { title: "Related To", dataIndex: "relatedTo", width: 180, render: (_: unknown, r: BranchTask) => <div><span className="block text-sm text-gray-700 truncate max-w-[140px]">{r.relatedName}</span><div><Tag color={relatedToColorMap[r.relatedTo]} className="text-[10px]">{r.relatedTo}</Tag></div></div> },
     {
-      title: "Team Member", dataIndex: "assignedTo", width: 220, render: (name: string) => (
+      title: "Assigned To", dataIndex: "assignedTo", width: 170, render: (name: string) => (
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-semibold shrink-0" style={{ backgroundColor: getAvatarColor(name) }}>{getInitials(name)}</div>
-          <span className="text-sm font-medium text-gray-900">{name}</span>
+          <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-semibold shrink-0" style={{ backgroundColor: getAvatarColor(name) }}>{getInitials(name)}</div>
+          <span className="text-sm text-gray-600">{name}</span>
         </div>
       ),
     },
-    { title: "Task", dataIndex: "title", width: 260, render: (v: string) => <span className="text-sm text-gray-700">{v}</span> },
     { title: "Priority", dataIndex: "priority", width: 100, render: (v: string) => <Tag color={priorityColorMap[v]}>{v}</Tag> },
     { title: "Status", dataIndex: "status", width: 120, render: (v: string) => <Tag color={statusColorMap[v]}>{v}</Tag> },
-    { title: "Category", dataIndex: "category", width: 110, render: (v: string) => <span className="text-sm text-gray-600">{v}</span> },
-    { title: "Due Date", dataIndex: "dueDate", width: 120, render: (v: string) => <span className="text-sm text-gray-600">{dayjs(v).format("MMM D, YYYY")}</span> },
+    { title: "Due Date", dataIndex: "dueDate", width: 120, render: (v: string) => <span className={`text-sm ${v < today ? "text-red-600 font-medium" : "text-gray-600"}`}>{dayjs(v).format("MMM D, YYYY")}</span> },
     {
-      title: "Actions", width: 80, render: (_: unknown, record: TeamTask) => (
-        <Button size="small" icon={<EyeOutlined />} style={{ transition: "none" }} onClick={() => { setSelectedTask(record); setViewModalOpen(true); }}>View</Button>
+      title: "Actions", width: 130, render: (_: unknown, record: BranchTask) => (
+        <Space size="small">
+          <Button size="small" icon={<EyeOutlined />} style={{ transition: "none" }} onClick={() => { setSelectedTask(record); setViewModalOpen(true); }}>View</Button>
+          {record.status !== "Completed" && (
+            <Button size="small" type="primary" icon={<CheckOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }} onClick={() => { setTaskToComplete(record); setCompleteModalOpen(true); }}>Complete</Button>
+          )}
+        </Space>
       ),
     },
   ];
@@ -110,7 +105,7 @@ export default function TeamTasksPage() {
       <Breadcrumb />
       <div>
         <h1 className="text-2xl md:text-[20px] font-medium text-gray-900 pb-1">Team Tasks</h1>
-        <p className="text-sm text-gray-500 mt-1">Tasks assigned to team members</p>
+        <p className="text-sm text-gray-500 mt-1">Every task assigned to anyone in the branch</p>
       </div>
 
       <StatCardGrid>
@@ -122,7 +117,7 @@ export default function TeamTasksPage() {
       <Card>
         <CardPadding>
 
-          <div className="flex flex-wrap gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
             <Input placeholder="Search tasks..." prefix={<SearchOutlined className="text-gray-400" />} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="max-w-xs" allowClear />
             <Select placeholder="Status" value={statusFilter || undefined} onChange={(v) => setStatusFilter(v || "")} className="w-40" allowClear options={[
               { value: "Pending", label: "Pending" }, { value: "In Progress", label: "In Progress" }, { value: "Completed", label: "Completed" }, { value: "Overdue", label: "Overdue" },
@@ -130,10 +125,41 @@ export default function TeamTasksPage() {
             <Select placeholder="Priority" value={priorityFilter || undefined} onChange={(v) => setPriorityFilter(v || "")} className="w-36" allowClear options={[
               { value: "High", label: "High" }, { value: "Medium", label: "Medium" }, { value: "Low", label: "Low" },
             ]} />
-            <Select placeholder="Team Member" value={memberFilter || undefined} onChange={(v) => setMemberFilter(v || "")} className="w-44" allowClear options={teamMembers.map((m) => ({ value: m, label: m }))} />
+            <Select placeholder="Team Member" value={memberFilter || undefined} onChange={(v) => setMemberFilter(v || "")} className="w-44" allowClear options={branchStaff.map((m) => ({ value: m, label: m }))} />
             <Button icon={<ReloadOutlined />} onClick={() => { setSearchTerm(""); setStatusFilter(""); setPriorityFilter(""); setMemberFilter(""); }}>Reset</Button>
+            <div className="flex items-center gap-2 ml-auto">
+              <Layers size={16} className="text-gray-400" />
+              <span className="text-xs text-gray-500">Group by staff member</span>
+              <Switch size="small" checked={groupByMember} onChange={setGroupByMember} />
+            </div>
           </div>
-          <Table columns={columns} dataSource={filteredData} rowKey="id" scroll={{ x: 1100 }} pagination={{ defaultPageSize: 10, showSizeChanger: true, pageSizeOptions: ["10", "15", "20"], showTotal: (total, range) => `Showing ${range[0]} to ${range[1]} of ${total} entries` }} />
+
+          {groupByMember ? (
+            <div className="space-y-4">
+              {grouped.map((group) => (
+                <div key={group.member} className="rounded-xl border border-gray-200 overflow-hidden">
+                  <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 border-b border-gray-200">
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-semibold" style={{ backgroundColor: getAvatarColor(group.member) }}>{getInitials(group.member)}</div>
+                    <span className="text-sm font-semibold text-gray-900">{group.member}</span>
+                    <span className="text-xs text-gray-500 ml-auto">{group.tasks.length} task{group.tasks.length !== 1 ? "s" : ""}</span>
+                  </div>
+                  <Table
+                    columns={columns.filter((c) => c.title !== "Assigned To")}
+                    dataSource={group.tasks}
+                    rowKey="id"
+                    scroll={{ x: 1100 }}
+                    pagination={false}
+                    size="small"
+                  />
+                </div>
+              ))}
+              {grouped.length === 0 && (
+                <div className="text-center py-8 text-sm text-gray-400">No tasks match the current filters</div>
+              )}
+            </div>
+          ) : (
+            <Table columns={columns} dataSource={filteredData} rowKey="id" scroll={{ x: 1250 }} pagination={{ defaultPageSize: 10, showSizeChanger: true, pageSizeOptions: ["10", "15", "20"], showTotal: (total, range) => `Showing ${range[0]} to ${range[1]} of ${total} entries` }} />
+          )}
         </CardPadding>
       </Card>
 
@@ -151,13 +177,20 @@ export default function TeamTasksPage() {
             <h3 className="text-base font-semibold text-gray-900">{selectedTask.title}</h3>
             <p className="text-sm text-gray-600">{selectedTask.description}</p>
             <div className="grid grid-cols-2 gap-3 text-sm">
+              <div><span className="text-gray-400">Related To:</span> <span className="text-gray-700 ml-1">{selectedTask.relatedName} <Tag color={relatedToColorMap[selectedTask.relatedTo]} className="text-[10px]">{selectedTask.relatedTo}</Tag></span></div>
               <div><span className="text-gray-400">Priority:</span> <Tag color={priorityColorMap[selectedTask.priority]} className="ml-1">{selectedTask.priority}</Tag></div>
               <div><span className="text-gray-400">Category:</span> <span className="text-gray-700 ml-1">{selectedTask.category}</span></div>
               <div><span className="text-gray-400">Assigned By:</span> <span className="text-gray-700 ml-1">{selectedTask.assignedBy}</span></div>
-              <div><span className="text-gray-400">Due Date:</span> <span className="text-gray-700 ml-1">{dayjs(selectedTask.dueDate).format("MMM D, YYYY")}</span></div>
+              <div><span className="text-gray-400">Due Date:</span> <span className={`text-gray-700 ml-1 ${selectedTask.dueDate < today ? "text-red-600 font-medium" : ""}`}>{dayjs(selectedTask.dueDate).format("MMM D, YYYY")}</span></div>
               <div><span className="text-gray-400">Created:</span> <span className="text-gray-700 ml-1">{dayjs(selectedTask.createdAt).format("MMM D, YYYY")}</span></div>
             </div>
           </div>
+        )}
+      </Modal>
+
+      <Modal title="Complete Task" open={completeModalOpen} onCancel={() => setCompleteModalOpen(false)} onOk={() => setCompleteModalOpen(false)} okText="Mark Complete" okButtonProps={{ icon: <CheckOutlined />, style: { backgroundColor: "#0B3A5D", borderColor: "#0B3A5D" } }}>
+        {taskToComplete && (
+          <p className="text-sm text-gray-600">Are you sure you want to mark <strong>{taskToComplete.title}</strong> as completed?</p>
         )}
       </Modal>
     </div>

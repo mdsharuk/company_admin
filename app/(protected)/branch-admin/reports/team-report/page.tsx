@@ -1,73 +1,73 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Table, Tag, Input, Select, Space, Button, Progress } from "antd";
-import {
-  SearchOutlined,
-  ReloadOutlined,
-  DownloadOutlined,
-  FileTextOutlined,
-} from "@ant-design/icons";
-import { StatCard, StatCardGrid, Card, CardPadding } from "@/modules/@common";
+import { useState } from "react";
+import { Button, DatePicker, Table, Tag } from "antd";
+import type { ColumnsType } from "antd/es/table";
+import { DownloadOutlined, FileTextOutlined, ReloadOutlined } from "@ant-design/icons";
+import { BarChart, Card, CardPadding, StatCard, StatCardGrid } from "@/modules/@common";
 import Breadcrumb from "@/modules/@common/breadcrumb";
-import { Users, TrendingUp, Star, Clock } from "lucide-react";
+import { Award, Banknote, Building2, CheckCircle2, FileText, Plane, Target, Users, Wallet } from "lucide-react";
+import dayjs from "dayjs";
 
-const mockTeamData = [
-  { id: 1, name: "Sarah Johnson", role: "Senior Counselor", leadsHandled: 85, studentsManaged: 42, tasksCompleted: 128, avgResponseTime: "1.2h", rating: 4.9, attendance: 98.5 },
-  { id: 2, name: "Michael Chen", role: "Counselor", leadsHandled: 72, studentsManaged: 38, tasksCompleted: 112, avgResponseTime: "1.8h", rating: 4.7, attendance: 97.2 },
-  { id: 3, name: "Emily Rodriguez", role: "Counselor", leadsHandled: 68, studentsManaged: 35, tasksCompleted: 105, avgResponseTime: "2.0h", rating: 4.6, attendance: 96.8 },
-  { id: 4, name: "David Kim", role: "Junior Counselor", leadsHandled: 55, studentsManaged: 28, tasksCompleted: 89, avgResponseTime: "2.5h", rating: 4.4, attendance: 95.5 },
-  { id: 5, name: "Lisa Thompson", role: "Admissions Officer", leadsHandled: 48, studentsManaged: 30, tasksCompleted: 95, avgResponseTime: "1.5h", rating: 4.8, attendance: 99.1 },
-  { id: 6, name: "James Wilson", role: "Junior Counselor", leadsHandled: 42, studentsManaged: 22, tasksCompleted: 76, avgResponseTime: "3.0h", rating: 4.2, attendance: 94.3 },
+const { RangePicker } = DatePicker;
+
+type SummaryRow = { key: string; metric: string; value: string };
+type StaffRow = { key: string; rank: number; name: string; role: string; leadsHandled: number; conversions: number; tasksCompleted: number; rate: number };
+type DateRange = [dayjs.Dayjs | null | undefined, dayjs.Dayjs | null | undefined] | null;
+
+const STAFF_PERFORMANCE: StaffRow[] = [
+  { key: "1", rank: 1, name: "Ali Khan", role: "Branch Manager", leadsHandled: 195, conversions: 82, tasksCompleted: 58, rate: 42.1 },
+  { key: "2", rank: 2, name: "Sara Malik", role: "Senior Counselor", leadsHandled: 168, conversions: 71, tasksCompleted: 49, rate: 42.3 },
+  { key: "3", rank: 3, name: "Hassan Ibrahim", role: "Counselor", leadsHandled: 152, conversions: 63, tasksCompleted: 44, rate: 41.4 },
 ];
 
-const roleOptions = [
-  { value: "Senior Counselor", label: "Senior Counselor" },
-  { value: "Counselor", label: "Counselor" },
-  { value: "Junior Counselor", label: "Junior Counselor" },
-  { value: "Admissions Officer", label: "Admissions Officer" },
+const BRANCH_SUMMARY: SummaryRow[] = [
+  { key: "1", metric: "Total Leads", value: "540" },
+  { key: "2", metric: "Converted Students", value: "216" },
+  { key: "3", metric: "Applications", value: "168" },
+  { key: "4", metric: "Visa Approved", value: "84" },
+  { key: "5", metric: "Revenue Collected", value: "Tk 3,520,000" },
+  { key: "6", metric: "Due Amount", value: "Tk 660,000" },
+  { key: "7", metric: "Active Staff", value: "3" },
+  { key: "8", metric: "Conversion Rate", value: "40.0%" },
+];
+
+const summaryColumns: ColumnsType<SummaryRow> = [
+  { title: "Metric", dataIndex: "metric", key: "metric", render: (val: string) => <span className="font-medium text-gray-900">{val}</span> },
+  { title: "Value", dataIndex: "value", key: "value", render: (val: string) => <span className="text-gray-700">{val}</span> },
+];
+
+const staffColumns: ColumnsType<StaffRow> = [
+  {
+    title: "Rank",
+    dataIndex: "rank",
+    key: "rank",
+    width: 70,
+    render: (val: number) =>
+      val === 1 ? <Tag color="gold"><Award size={12} className="inline mr-1" />1</Tag> : <Tag>{val}</Tag>,
+  },
+  { title: "Staff", dataIndex: "name", key: "name", render: (val: string) => <span className="font-medium text-gray-900">{val}</span> },
+  { title: "Role", dataIndex: "role", key: "role", render: (val: string) => <Tag color="blue">{val}</Tag> },
+  { title: "Leads Handled", dataIndex: "leadsHandled", key: "leadsHandled", sorter: (a, b) => a.leadsHandled - b.leadsHandled },
+  { title: "Conversions", dataIndex: "conversions", key: "conversions", render: (val: number) => <Tag color="success">{val}</Tag>, sorter: (a, b) => a.conversions - b.conversions },
+  { title: "Tasks Completed", dataIndex: "tasksCompleted", key: "tasksCompleted", sorter: (a, b) => a.tasksCompleted - b.tasksCompleted },
+  { title: "Conversion Rate", dataIndex: "rate", key: "rate", render: (val: number) => <Tag color="blue">{val.toFixed(1)}%</Tag> },
 ];
 
 export default function TeamReportPage() {
-  const [roleFilter, setRoleFilter] = useState<string | null>(null);
-  const [searchText, setSearchText] = useState("");
+  const [dateRange, setDateRange] = useState<DateRange>(null);
 
-  const filteredData = useMemo(() => {
-    return mockTeamData.filter((item) => {
-      if (roleFilter && item.role !== roleFilter) return false;
-      if (searchText && !item.name.toLowerCase().includes(searchText.toLowerCase())) return false;
-      return true;
-    });
-  }, [roleFilter, searchText]);
+  const totalLeadsHandled = STAFF_PERFORMANCE.reduce((sum, s) => sum + s.leadsHandled, 0);
+  const totalConversions = STAFF_PERFORMANCE.reduce((sum, s) => sum + s.conversions, 0);
+  const totalTasks = STAFF_PERFORMANCE.reduce((sum, s) => sum + s.tasksCompleted, 0);
+  const avgConversion = totalLeadsHandled > 0 ? ((totalConversions / totalLeadsHandled) * 100).toFixed(1) : "0.0";
 
-  const teamSize = filteredData.length;
-  const avgPerformance = useMemo(() => {
-    if (filteredData.length === 0) return 0;
-    return (filteredData.reduce((sum, item) => sum + item.rating, 0) / filteredData.length).toFixed(1);
-  }, [filteredData]);
-  const bestPerformer = useMemo(() => {
-    return filteredData.sort((a, b) => b.rating - a.rating)[0]?.name || "N/A";
-  }, [filteredData]);
-  const avgAttendance = useMemo(() => {
-    if (filteredData.length === 0) return 0;
-    return (filteredData.reduce((sum, item) => sum + item.attendance, 0) / filteredData.length).toFixed(1);
-  }, [filteredData]);
+  const handleReset = () => setDateRange(null);
 
-  const columns = [
-    { title: "Staff", dataIndex: "name", key: "name", render: (val: string) => <span style={{ fontWeight: 500 }}>{val}</span> },
-    { title: "Role", dataIndex: "role", key: "role", render: (val: string) => <Tag color="blue">{val}</Tag> },
-    { title: "Leads Handled", dataIndex: "leadsHandled", key: "leadsHandled", sorter: (a: any, b: any) => a.leadsHandled - b.leadsHandled },
-    { title: "Students", dataIndex: "studentsManaged", key: "studentsManaged" },
-    { title: "Tasks Done", dataIndex: "tasksCompleted", key: "tasksCompleted", sorter: (a: any, b: any) => a.tasksCompleted - b.tasksCompleted },
-    { title: "Avg Response", dataIndex: "avgResponseTime", key: "avgResponseTime" },
-    { title: "Rating", dataIndex: "rating", key: "rating", render: (val: number) => <Tag color="gold">{"★".repeat(Math.round(val))} {val}</Tag> },
-    { title: "Attendance (%)", dataIndex: "attendance", key: "attendance", render: (val: number) => <Progress percent={val} size="small" strokeColor={val >= 97 ? "#52c41a" : val >= 95 ? "#faad14" : "#ff4d4f"} /> },
-  ];
-
-  const handleReset = () => {
-    setRoleFilter(null);
-    setSearchText("");
-  };
+  const chartData = STAFF_PERFORMANCE.map((item) => ({
+    label: item.name.split(" ")[0],
+    values: [item.leadsHandled, item.conversions],
+  }));
 
   return (
     <div className="space-y-4">
@@ -75,69 +75,89 @@ export default function TeamReportPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl md:text-[20px] font-medium text-gray-900 pb-1">Team Report</h1>
-          <p className="text-sm text-gray-500 mt-1">Staff performance and productivity metrics</p>
+          <p className="text-sm text-gray-500 mt-1">Branch performance and staff productivity metrics</p>
+        </div>
+        <div className="flex gap-2">
+          <Button type="primary" icon={<FileTextOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}>PDF</Button>
+          <Button type="primary" icon={<DownloadOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}>Excel</Button>
         </div>
       </div>
 
       <StatCardGrid>
-        <StatCard
-          label="Team Size"
-          value={String(teamSize)}
-          icon={Users}
-        />
-        <StatCard
-          label="Avg Performance"
-          value={`${avgPerformance} ★`}
-          icon={Star}
-          change="4.2%"
-          up={true}
-        />
-        <StatCard
-          label="Best Performer"
-          value={bestPerformer}
-          icon={TrendingUp}
-        />
-        <StatCard
-          label="Attendance Rate"
-          value={`${avgAttendance}%`}
-          icon={Clock}
-          change="1.5%"
-          up={true}
-        />
+        <StatCard label="Branch" value="Main Branch" icon={Building2} />
+        <StatCard label="Total Leads" value={String(totalLeadsHandled)} icon={Target} change="12.5%" up />
+        <StatCard label="Converted Students" value={String(totalConversions)} icon={CheckCircle2} change="18.6%" up />
+        <StatCard label="Applications" value="168" icon={FileText} change="9.2%" up />
+        <StatCard label="Visa Approved" value="84" icon={Plane} change="7.8%" up />
+        <StatCard label="Revenue Collected" value="Tk 3,520,000" icon={Banknote} change="14.2%" up />
+        <StatCard label="Due Amount" value="Tk 660,000" icon={Wallet} change="5.3%" up={false} />
+        <StatCard label="Active Staff" value="3" icon={Users} />
       </StatCardGrid>
 
       <Card>
         <CardPadding>
-          <div className="flex flex-wrap gap-3 mb-4">
-            <Select
-              placeholder="Role"
-              value={roleFilter}
-              onChange={setRoleFilter}
-              options={roleOptions}
-              allowClear
-              className="w-40"
-            />
-            <Input
-              placeholder="Search staff..."
-              prefix={<SearchOutlined />}
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              className="max-w-xs"
-            />
-            <Button icon={<ReloadOutlined />} onClick={handleReset}>Reset</Button>
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium text-gray-700">Staff Performance</span>
+              <span className="text-xs text-gray-400">Leads handled vs conversions</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <RangePicker
+                value={dateRange}
+                onChange={(dates) => setDateRange(dates)}
+                className="w-64"
+                size="small"
+              />
+              <Button size="small" icon={<ReloadOutlined />} onClick={handleReset} style={{ transition: "none" }}>Reset</Button>
+            </div>
           </div>
+          <BarChart
+            data={chartData}
+            colors={["bg-blue-500", "bg-emerald-500"]}
+            labels={["Leads Handled", "Conversions"]}
+          />
+        </CardPadding>
+      </Card>
 
+      <Card>
+        <CardPadding>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-medium text-gray-900">Branch Summary</h3>
+              <p className="text-xs text-gray-400 mt-0.5">Overall performance of the branch for the selected period</p>
+            </div>
+            <span className="text-xs text-gray-400">Avg conversion rate: {avgConversion}%</span>
+          </div>
+          <Table columns={summaryColumns} dataSource={BRANCH_SUMMARY} rowKey="key" pagination={false} />
+        </CardPadding>
+      </Card>
+
+      <Card>
+        <CardPadding>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-medium text-gray-900">Staff Performance Ranking</h3>
+              <p className="text-xs text-gray-400 mt-0.5">Staff ranked by leads handled, conversions and tasks completed</p>
+            </div>
+            <span className="text-xs text-gray-400">Tasks completed: {totalTasks}</span>
+          </div>
           <Table
-            columns={columns}
-            dataSource={filteredData}
-            rowKey="id"
-            scroll={{ x: 1100 }}
-            pagination={{
-              defaultPageSize: 10,
-              showSizeChanger: true,
-              pageSizeOptions: ["10", "15", "20"],
-              showTotal: (total, range) => `Showing ${range[0]} to ${range[1]} of ${total} entries`,
-            }}
+            columns={staffColumns}
+            dataSource={STAFF_PERFORMANCE}
+            rowKey="key"
+            pagination={false}
+            scroll={{ x: 800 }}
+            summary={() => (
+              <Table.Summary.Row>
+                <Table.Summary.Cell index={0} />
+                <Table.Summary.Cell index={1}><span className="font-semibold">Total</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={2} />
+                <Table.Summary.Cell index={3}><span className="font-semibold">{totalLeadsHandled}</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={4}><Tag color="success">{totalConversions}</Tag></Table.Summary.Cell>
+                <Table.Summary.Cell index={5}><span className="font-semibold">{totalTasks}</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={6}><Tag color="blue">{avgConversion}%</Tag></Table.Summary.Cell>
+              </Table.Summary.Row>
+            )}
           />
         </CardPadding>
       </Card>

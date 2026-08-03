@@ -241,7 +241,7 @@ export function AllLeadsTable({ data }: AllLeadsTableProps) {
             pageSizeOptions: ["10", "15", "20", "50"],
             showTotal: (total, range) =>
               `Showing ${range[0]} to ${range[1]} of ${total} entries`,
-            size: "default",
+            size: "medium",
             responsive: true,
           }}
           rowSelection={{

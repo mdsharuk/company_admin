@@ -7,38 +7,16 @@ import { StatCard, StatCardGrid, Card, CardPadding } from "@/modules/@common";
 import Breadcrumb from "@/modules/@common/breadcrumb";
 import { AlertTriangle, Clock, Timer, Target } from "lucide-react";
 import dayjs from "dayjs";
+import { branchTasks, branchStaff, DEMO_TODAY } from "@/data/branch-task-followup.data";
+import type { BranchTask } from "@/data/branch-task-followup.data";
 
-type OverdueTask = {
-  id: string;
-  title: string;
-  description: string;
-  assignedTo: string;
-  assignedBy: string;
-  priority: "High" | "Medium" | "Low";
-  status: "Pending" | "In Progress" | "Completed" | "Overdue";
-  dueDate: string;
-  createdAt: string;
-  category: "Follow-up" | "Document" | "Call" | "Meeting" | "Other";
-  daysOverdue: number;
-};
+const today = DEMO_TODAY;
 
-const mockOverdueTasks: OverdueTask[] = [
-  { id: "TK-3005", title: "Update visa file for Khalid Mansour", description: "Add financial documents to the visa application file", assignedTo: "Ali Khan", assignedBy: "Branch Manager", priority: "High", status: "Overdue", dueDate: "2026-07-30", createdAt: "2026-07-25", category: "Document", daysOverdue: 3 },
-  { id: "TK-3008", title: "Send application reminder to Lina Adel", description: "Remind student to submit pending bank statements", assignedTo: "Ali Khan", assignedBy: "Branch Manager", priority: "Low", status: "Overdue", dueDate: "2026-07-29", createdAt: "2026-07-26", category: "Follow-up", daysOverdue: 4 },
-  { id: "TK-3011", title: "Follow up with Tariq Osman visa status", description: "Check status of New Zealand student visa application", assignedTo: "Sara Malik", assignedBy: "Ali Khan", priority: "High", status: "Overdue", dueDate: "2026-07-28", createdAt: "2026-07-24", category: "Call", daysOverdue: 5 },
-  { id: "TK-3012", title: "Collect medical certificates from Fatima Hassan", description: "Student needs to submit medical reports for Australian visa", assignedTo: "Hassan Ibrahim", assignedBy: "Branch Manager", priority: "Medium", status: "Overdue", dueDate: "2026-07-31", createdAt: "2026-07-27", category: "Document", daysOverdue: 2 },
-  { id: "TK-3013", title: "Send offer letter follow-up to Nadia Farouk", description: "University of Sydney offer letter pending response", assignedTo: "Hassan Ibrahim", assignedBy: "Branch Manager", priority: "Medium", status: "Overdue", dueDate: "2026-07-27", createdAt: "2026-07-23", category: "Follow-up", daysOverdue: 6 },
-  { id: "TK-3014", title: "Update financial documents for Rami Saleh", description: "Bank statements expired, need updated copies for embassy", assignedTo: "Ali Khan", assignedBy: "Branch Manager", priority: "High", status: "Overdue", dueDate: "2026-08-01", createdAt: "2026-07-28", category: "Document", daysOverdue: 1 },
-  { id: "TK-3015", title: "Schedule counselling session for Ahmed Al-Rashid", description: "Student requested additional consultation on UK universities", assignedTo: "Sara Malik", assignedBy: "Ali Khan", priority: "Low", status: "Overdue", dueDate: "2026-07-30", createdAt: "2026-07-26", category: "Meeting", daysOverdue: 3 },
-];
-
-const uniqueStaff = [...new Set(mockOverdueTasks.map((t) => t.assignedTo))];
-
-const statusColorMap: Record<string, string> = {
-  Pending: "gold", "In Progress": "blue", Completed: "green", Overdue: "red",
-};
 const priorityColorMap: Record<string, string> = {
   High: "red", Medium: "orange", Low: "blue",
+};
+const relatedToColorMap: Record<string, string> = {
+  Lead: "cyan", Student: "purple", Application: "geekblue",
 };
 
 const avatarColors = ["#06b6d4", "#14b8a6", "#3b82f6", "#6366f1", "#8b5cf6", "#a855f7", "#ec4899", "#f43f5e"];
@@ -49,6 +27,12 @@ const getAvatarColor = (name: string) => {
 };
 const getInitials = (name: string) => name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
 
+type OverdueTask = BranchTask & { daysOverdue: number };
+
+const overdueTasks: OverdueTask[] = branchTasks
+  .filter((t) => t.dueDate < today && t.status !== "Completed")
+  .map((t) => ({ ...t, daysOverdue: dayjs(today).diff(dayjs(t.dueDate), "day") }));
+
 export default function OverdueTasksPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [priorityFilter, setPriorityFilter] = useState<string>("");
@@ -57,25 +41,24 @@ export default function OverdueTasksPage() {
   const [selectedTask, setSelectedTask] = useState<OverdueTask | null>(null);
   const [extendModalOpen, setExtendModalOpen] = useState(false);
   const [taskToExtend, setTaskToExtend] = useState<OverdueTask | null>(null);
-  const [newDeadline, setNewDeadline] = useState<string>("");
   const [completeModalOpen, setCompleteModalOpen] = useState(false);
   const [taskToComplete, setTaskToComplete] = useState<OverdueTask | null>(null);
 
   const filteredData = useMemo(() => {
-    return mockOverdueTasks.filter((task) => {
+    return overdueTasks.filter((task) => {
       const matchesSearch = !searchTerm ||
         task.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        task.assignedTo.toLowerCase().includes(searchTerm.toLowerCase());
+        task.relatedName.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesPriority = !priorityFilter || task.priority === priorityFilter;
       const matchesAssigned = !assignedToFilter || task.assignedTo === assignedToFilter;
       return matchesSearch && matchesPriority && matchesAssigned;
     });
   }, [searchTerm, priorityFilter, assignedToFilter]);
 
-  const totalOverdue = mockOverdueTasks.length;
-  const highPriority = mockOverdueTasks.filter((t) => t.priority === "High").length;
-  const mediumPriority = mockOverdueTasks.filter((t) => t.priority === "Medium").length;
-  const avgDaysOverdue = totalOverdue > 0 ? (mockOverdueTasks.reduce((sum, t) => sum + t.daysOverdue, 0) / totalOverdue).toFixed(1) : "0";
+  const totalOverdue = overdueTasks.length;
+  const highPriority = overdueTasks.filter((t) => t.priority === "High").length;
+  const mediumPriority = overdueTasks.filter((t) => t.priority === "Medium").length;
+  const avgDaysOverdue = totalOverdue > 0 ? (overdueTasks.reduce((sum, t) => sum + t.daysOverdue, 0) / totalOverdue).toFixed(1) : "0";
 
   const statCards = [
     { label: "Total Overdue", value: String(totalOverdue), icon: AlertTriangle, color: "bg-red-50 text-red-600" },
@@ -86,7 +69,8 @@ export default function OverdueTasksPage() {
 
   const columns = [
     { title: "ID", dataIndex: "id", width: 90, render: (id: string) => <span className="text-xs text-gray-500 font-mono">{id}</span> },
-    { title: "Title", dataIndex: "title", width: 280, render: (v: string) => <span className="text-sm font-medium text-gray-900">{v}</span> },
+    { title: "Task", dataIndex: "title", width: 250, render: (v: string, r: OverdueTask) => <div><p className="text-sm font-medium text-gray-900 truncate max-w-[200px]">{v}</p><p className="text-xs text-gray-400 truncate max-w-[200px]">{r.description}</p></div> },
+    { title: "Related To", dataIndex: "relatedTo", width: 180, render: (_: unknown, r: OverdueTask) => <div><span className="block text-sm text-gray-700 truncate max-w-[140px]">{r.relatedName}</span><div><Tag color={relatedToColorMap[r.relatedTo]} className="text-[10px]">{r.relatedTo}</Tag></div></div> },
     {
       title: "Assigned To", dataIndex: "assignedTo", width: 170, render: (name: string) => (
         <div className="flex items-center gap-2">
@@ -109,8 +93,8 @@ export default function OverdueTasksPage() {
       title: "Actions", width: 170, render: (_: unknown, record: OverdueTask) => (
         <Space size="small">
           <Button size="small" icon={<EyeOutlined />} style={{ transition: "none" }} onClick={() => { setSelectedTask(record); setViewModalOpen(true); }}>View</Button>
-          <Button size="small" type="primary" danger icon={<CheckOutlined />} style={{ transition: "none" }} onClick={() => { setTaskToComplete(record); setCompleteModalOpen(true); }}>Complete</Button>
-          <Button size="small" style={{ transition: "none" }} onClick={() => { setTaskToExtend(record); setNewDeadline(""); setExtendModalOpen(true); }}>Extend</Button>
+          <Button size="small" type="primary" icon={<CheckOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }} onClick={() => { setTaskToComplete(record); setCompleteModalOpen(true); }}>Complete</Button>
+          <Button size="small" style={{ transition: "none" }} onClick={() => { setTaskToExtend(record); setExtendModalOpen(true); }}>Extend</Button>
         </Space>
       ),
     },
@@ -138,10 +122,17 @@ export default function OverdueTasksPage() {
             <Select placeholder="Priority" value={priorityFilter || undefined} onChange={(v) => setPriorityFilter(v || "")} className="w-36" allowClear options={[
               { value: "High", label: "High" }, { value: "Medium", label: "Medium" }, { value: "Low", label: "Low" },
             ]} />
-            <Select placeholder="Assigned To" value={assignedToFilter || undefined} onChange={(v) => setAssignedToFilter(v || "")} className="w-44" allowClear options={uniqueStaff.map((s) => ({ value: s, label: s }))} />
+            <Select placeholder="Assigned To" value={assignedToFilter || undefined} onChange={(v) => setAssignedToFilter(v || "")} className="w-44" allowClear options={branchStaff.map((s) => ({ value: s, label: s }))} />
             <Button icon={<ReloadOutlined />} onClick={() => { setSearchTerm(""); setPriorityFilter(""); setAssignedToFilter(""); }}>Reset</Button>
           </div>
-          <Table columns={columns} dataSource={filteredData} rowKey="id" scroll={{ x: 1100 }} pagination={{ defaultPageSize: 10, showSizeChanger: true, pageSizeOptions: ["10", "15", "20"], showTotal: (total, range) => `Showing ${range[0]} to ${range[1]} of ${total} entries` }} />
+          <Table
+            rowClassName={() => "bg-red-50/40 hover:bg-red-50/70"}
+            columns={columns}
+            dataSource={filteredData}
+            rowKey="id"
+            scroll={{ x: 1300 }}
+            pagination={{ defaultPageSize: 10, showSizeChanger: true, pageSizeOptions: ["10", "15", "20"], showTotal: (total, range) => `Showing ${range[0]} to ${range[1]} of ${total} entries` }}
+          />
         </CardPadding>
       </Card>
 
@@ -156,6 +147,7 @@ export default function OverdueTasksPage() {
             <h3 className="text-base font-semibold text-gray-900">{selectedTask.title}</h3>
             <p className="text-sm text-gray-600">{selectedTask.description}</p>
             <div className="grid grid-cols-2 gap-3 text-sm">
+              <div><span className="text-gray-400">Related To:</span> <span className="text-gray-700 ml-1">{selectedTask.relatedName} <Tag color={relatedToColorMap[selectedTask.relatedTo]} className="text-[10px]">{selectedTask.relatedTo}</Tag></span></div>
               <div><span className="text-gray-400">Assigned To:</span> <span className="text-gray-700 ml-1">{selectedTask.assignedTo}</span></div>
               <div><span className="text-gray-400">Assigned By:</span> <span className="text-gray-700 ml-1">{selectedTask.assignedBy}</span></div>
               <div><span className="text-gray-400">Category:</span> <span className="text-gray-700 ml-1">{selectedTask.category}</span></div>
@@ -166,20 +158,20 @@ export default function OverdueTasksPage() {
         )}
       </Modal>
 
-      <Modal title="Mark Task Complete" open={completeModalOpen} onCancel={() => setCompleteModalOpen(false)} onOk={() => setCompleteModalOpen(false)} okText="Confirm Complete" okButtonProps={{ icon: <CheckOutlined /> }}>
+      <Modal title="Mark Task Complete" open={completeModalOpen} onCancel={() => setCompleteModalOpen(false)} onOk={() => setCompleteModalOpen(false)} okText="Confirm Complete" okButtonProps={{ icon: <CheckOutlined />, style: { backgroundColor: "#0B3A5D", borderColor: "#0B3A5D" } }}>
         {taskToComplete && (
           <p className="text-sm text-gray-600">Are you sure you want to mark <strong>{taskToComplete.title}</strong> as completed?</p>
         )}
       </Modal>
 
-      <Modal title="Extend Deadline" open={extendModalOpen} onCancel={() => setExtendModalOpen(false)} onOk={() => setExtendModalOpen(false)} okText="Update Deadline">
+      <Modal title="Extend Deadline" open={extendModalOpen} onCancel={() => setExtendModalOpen(false)} onOk={() => setExtendModalOpen(false)} okText="Update Deadline" okButtonProps={{ style: { backgroundColor: "#0B3A5D", borderColor: "#0B3A5D" } }}>
         {taskToExtend && (
           <div className="space-y-3">
             <p className="text-sm text-gray-600">Task: <strong>{taskToExtend.title}</strong></p>
             <p className="text-sm text-gray-500">Current deadline: <span className="text-red-500 font-medium">{dayjs(taskToExtend.dueDate).format("MMM D, YYYY")}</span></p>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">New Deadline</label>
-              <DatePicker className="w-full" onChange={(_date, dateString) => setNewDeadline(dateString as string)} />
+              <DatePicker className="w-full" />
             </div>
           </div>
         )}

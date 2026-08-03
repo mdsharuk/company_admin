@@ -1,164 +1,196 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Table, Tag, Input, Select, Space, Button, DatePicker } from "antd";
-import {
-  SearchOutlined,
-  ReloadOutlined,
-  DownloadOutlined,
-  FileTextOutlined,
-} from "@ant-design/icons";
-import { StatCard, StatCardGrid, Card, CardHeader, CardPadding } from "@/modules/@common";
+import { useState } from "react";
+import { Button, DatePicker, Table, Tag } from "antd";
+import type { ColumnsType } from "antd/es/table";
+import { DownloadOutlined, FileTextOutlined, ReloadOutlined } from "@ant-design/icons";
+import { BarChart, Card, CardPadding, StatCard, StatCardGrid } from "@/modules/@common";
 import Breadcrumb from "@/modules/@common/breadcrumb";
-import { FileText, TrendingUp, Globe, Clock } from "lucide-react";
+import { CheckCircle2, Clock, FileText, Globe, Plane, ThumbsUp, XCircle } from "lucide-react";
 import dayjs from "dayjs";
 
 const { RangePicker } = DatePicker;
 
-const mockVisaData = [
-  { id: 1, month: "2026-01", applications: 68, approved: 58, rejected: 5, pending: 5, successRate: 85.3, topDestination: "Canada", avgProcessingDays: 18 },
-  { id: 2, month: "2026-02", applications: 75, approved: 65, rejected: 6, pending: 4, successRate: 86.7, topDestination: "Australia", avgProcessingDays: 16 },
-  { id: 3, month: "2026-03", applications: 82, approved: 72, rejected: 5, pending: 5, successRate: 87.8, topDestination: "Canada", avgProcessingDays: 15 },
-  { id: 4, month: "2026-04", applications: 70, approved: 61, rejected: 6, pending: 3, successRate: 87.1, topDestination: "United Kingdom", avgProcessingDays: 14 },
-  { id: 5, month: "2026-05", applications: 88, approved: 78, rejected: 6, pending: 4, successRate: 88.6, topDestination: "Australia", avgProcessingDays: 13 },
-  { id: 6, month: "2026-06", applications: 95, approved: 85, rejected: 7, pending: 3, successRate: 89.5, topDestination: "Canada", avgProcessingDays: 12 },
-  { id: 7, month: "2026-07", applications: 90, approved: 81, rejected: 6, pending: 3, successRate: 90.0, topDestination: "United Kingdom", avgProcessingDays: 12 },
-  { id: 8, month: "2026-08", applications: 102, approved: 93, rejected: 5, pending: 4, successRate: 91.2, topDestination: "Canada", avgProcessingDays: 11 },
+type StatusRow = { key: string; status: string; count: number };
+type OfficerRow = { key: string; name: string; assigned: number; submitted: number; approved: number; refused: number; rate: number };
+type DateRange = [dayjs.Dayjs | null | undefined, dayjs.Dayjs | null | undefined] | null;
+
+const VISA_STATUSES: StatusRow[] = [
+  { key: "1", status: "Preparing", count: 16 },
+  { key: "2", status: "Submitted", count: 104 },
+  { key: "3", status: "Approved", count: 84 },
+  { key: "4", status: "Refused", count: 10 },
+  { key: "5", status: "Pending Decision", count: 10 },
 ];
 
-const destinationOptions = [
-  { value: "Canada", label: "Canada" },
-  { value: "Australia", label: "Australia" },
-  { value: "United Kingdom", label: "United Kingdom" },
-  { value: "USA", label: "USA" },
-  { value: "New Zealand", label: "New Zealand" },
+const OFFICER_PERFORMANCE: OfficerRow[] = [
+  { key: "1", name: "Ali Khan", assigned: 48, submitted: 42, approved: 34, refused: 4, rate: 89.5 },
+  { key: "2", name: "Sara Malik", assigned: 40, submitted: 36, approved: 30, refused: 3, rate: 90.9 },
+  { key: "3", name: "Hassan Ibrahim", assigned: 32, submitted: 26, approved: 20, refused: 3, rate: 87.0 },
+];
+
+const MONTHLY = [
+  { month: "2026-01", submitted: 10, approved: 8 },
+  { month: "2026-02", submitted: 12, approved: 10 },
+  { month: "2026-03", submitted: 11, approved: 9 },
+  { month: "2026-04", submitted: 13, approved: 11 },
+  { month: "2026-05", submitted: 14, approved: 12 },
+  { month: "2026-06", submitted: 13, approved: 11 },
+  { month: "2026-07", submitted: 15, approved: 12 },
+  { month: "2026-08", submitted: 16, approved: 11 },
+];
+
+const STATUS_COLORS: Record<string, string> = {
+  "Preparing": "orange",
+  "Submitted": "blue",
+  "Approved": "success",
+  "Refused": "error",
+  "Pending Decision": "gold",
+};
+
+const statusColumns: ColumnsType<StatusRow> = [
+  {
+    title: "Status",
+    dataIndex: "status",
+    key: "status",
+    render: (val: string) => <Tag color={STATUS_COLORS[val]}>{val}</Tag>,
+  },
+  { title: "Count", dataIndex: "count", key: "count", sorter: (a, b) => a.count - b.count },
+  {
+    title: "Percentage",
+    dataIndex: "count",
+    key: "percentage",
+    render: (count: number) => `${((count / 120) * 100).toFixed(1)}%`,
+  },
+];
+
+const officerColumns: ColumnsType<OfficerRow> = [
+  { title: "Officer", dataIndex: "name", key: "name", render: (val: string) => <span className="font-medium text-gray-900">{val}</span> },
+  { title: "Assigned Files", dataIndex: "assigned", key: "assigned", sorter: (a, b) => a.assigned - b.assigned },
+  { title: "Submitted", dataIndex: "submitted", key: "submitted", render: (val: number) => <Tag color="blue">{val}</Tag> },
+  { title: "Approved", dataIndex: "approved", key: "approved", render: (val: number) => <Tag color="success">{val}</Tag> },
+  { title: "Refused", dataIndex: "refused", key: "refused", render: (val: number) => <Tag color="error">{val}</Tag> },
+  { title: "Success Rate", dataIndex: "rate", key: "rate", render: (val: number) => <Tag color="geekblue">{val.toFixed(1)}%</Tag> },
 ];
 
 export default function VisaReportPage() {
-  const [dateRange, setDateRange] = useState<[dayjs.Dayjs | null, dayjs.Dayjs | null] | null>(null);
-  const [destinationFilter, setDestinationFilter] = useState<string | null>(null);
-  const [searchText, setSearchText] = useState("");
+  const [dateRange, setDateRange] = useState<DateRange>(null);
 
-  const filteredData = useMemo(() => {
-    return mockVisaData.filter((item) => {
-      if (destinationFilter && item.topDestination !== destinationFilter) return false;
-      if (searchText && !item.month.toLowerCase().includes(searchText.toLowerCase())) return false;
-      return true;
-    });
-  }, [destinationFilter, searchText]);
+  const totalVisaFiles = 120;
+  const totalApproved = VISA_STATUSES.find((s) => s.status === "Approved")?.count ?? 0;
+  const totalRefused = VISA_STATUSES.find((s) => s.status === "Refused")?.count ?? 0;
+  const decided = totalApproved + totalRefused;
+  const successRate = decided > 0 ? ((totalApproved / decided) * 100).toFixed(1) : "0.0";
+  const refusalRate = decided > 0 ? ((totalRefused / decided) * 100).toFixed(1) : "0.0";
 
-  const totalApplications = useMemo(() => filteredData.reduce((sum, item) => sum + item.applications, 0), [filteredData]);
-  const avgSuccessRate = useMemo(() => {
-    if (filteredData.length === 0) return 0;
-    return (filteredData.reduce((sum, item) => sum + item.successRate, 0) / filteredData.length).toFixed(1);
-  }, [filteredData]);
-  const topDestination = useMemo(() => {
-    const counts: Record<string, number> = {};
-    filteredData.forEach((item) => { counts[item.topDestination] = (counts[item.topDestination] || 0) + 1; });
-    return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || "N/A";
-  }, [filteredData]);
-  const avgProcessingDays = useMemo(() => {
-    if (filteredData.length === 0) return 0;
-    return (filteredData.reduce((sum, item) => sum + item.avgProcessingDays, 0) / filteredData.length).toFixed(1);
-  }, [filteredData]);
+  const filteredMonthly = !dateRange || !dateRange[0] || !dateRange[1]
+    ? MONTHLY
+    : MONTHLY.filter((item) => {
+        const m = dayjs(item.month);
+        return m.isAfter(dateRange[0]!.subtract(1, "day")) && m.isBefore(dateRange[1]!.add(1, "day"));
+      });
 
-  const columns = [
-    { title: "Month", dataIndex: "month", key: "month", render: (val: string) => dayjs(val).format("MMM YYYY") },
-    { title: "Applications", dataIndex: "applications", key: "applications", sorter: (a: any, b: any) => a.applications - b.applications },
-    { title: "Approved", dataIndex: "approved", key: "approved", render: (val: number) => <Tag color="success">{val}</Tag> },
-    { title: "Rejected", dataIndex: "rejected", key: "rejected", render: (val: number) => <Tag color="error">{val}</Tag> },
-    { title: "Pending", dataIndex: "pending", key: "pending", render: (val: number) => <Tag color="warning">{val}</Tag> },
-    { title: "Success Rate (%)", dataIndex: "successRate", key: "successRate", render: (val: number) => <Tag color="blue">{val}%</Tag> },
-    { title: "Top Destination", dataIndex: "topDestination", key: "topDestination", render: (val: string) => <Tag>{val}</Tag> },
-    { title: "Avg Days", dataIndex: "avgProcessingDays", key: "avgProcessingDays", render: (val: number) => <Tag>{val} days</Tag> },
-  ];
+  const handleReset = () => setDateRange(null);
 
-  const handleReset = () => {
-    setDateRange(null);
-    setDestinationFilter(null);
-    setSearchText("");
-  };
+  const chartData = filteredMonthly.map((item) => ({
+    label: dayjs(item.month).format("MMM"),
+    values: [item.submitted, item.approved],
+  }));
+
+  const totalAssigned = OFFICER_PERFORMANCE.reduce((sum, o) => sum + o.assigned, 0);
+  const totalSubmitted = OFFICER_PERFORMANCE.reduce((sum, o) => sum + o.submitted, 0);
+  const totalApprovedAll = OFFICER_PERFORMANCE.reduce((sum, o) => sum + o.approved, 0);
+  const totalRefusedAll = OFFICER_PERFORMANCE.reduce((sum, o) => sum + o.refused, 0);
+  const avgOfficerSuccess = totalSubmitted > 0 ? ((totalApprovedAll / totalSubmitted) * 100).toFixed(1) : "0.0";
 
   return (
-    <div>
+    <div className="space-y-4">
       <Breadcrumb />
-      <h1 style={{ fontSize: 24, fontWeight: 600, marginBottom: 4 }}>Visa Report</h1>
-      <p style={{ color: "#666", marginBottom: 24 }}>Visa application success rates and analytics</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl md:text-[20px] font-medium text-gray-900 pb-1">Visa Report</h1>
+          <p className="text-sm text-gray-500 mt-1">Visa file processing and approval analytics</p>
+        </div>
+        <div className="flex gap-2">
+          <Button type="primary" icon={<FileTextOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}>PDF</Button>
+          <Button type="primary" icon={<DownloadOutlined />} style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}>Excel</Button>
+        </div>
+      </div>
 
       <StatCardGrid>
-        <StatCard
-          label="Total Applications"
-          value={String(totalApplications)}
-          icon={FileText}
-          change="20.5%"
-          up={true}
-        />
-        <StatCard
-          label="Success Rate"
-          value={`${avgSuccessRate}%`}
-          icon={TrendingUp}
-          change="4.2%"
-          up={true}
-        />
-        <StatCard
-          label="Top Destination"
-          value={topDestination}
-          icon={Globe}
-        />
-        <StatCard
-          label="Avg Processing Time"
-          value={`${avgProcessingDays} days`}
-          icon={Clock}
-          change="12.5%"
-          up={true}
-        />
+        <StatCard label="Total Visa Files" value={String(totalVisaFiles)} icon={FileText} change="20.5%" up />
+        <StatCard label="Preparing" value="16" icon={Clock} change="5.2%" up={false} />
+        <StatCard label="Submitted" value="104" icon={Plane} change="12.4%" up />
+        <StatCard label="Approved" value={String(totalApproved)} icon={CheckCircle2} change="15.8%" up />
+        <StatCard label="Refused" value={String(totalRefused)} icon={XCircle} change="3.1%" up={false} />
+        <StatCard label="Pending Decisions" value="10" icon={Globe} change="1.8%" up={false} />
+        <StatCard label="Success Rate" value={`${successRate}%`} icon={ThumbsUp} change="4.2%" up />
+        <StatCard label="Refusal Rate" value={`${refusalRate}%`} icon={FileText} change="2.4%" up={false} />
       </StatCardGrid>
 
       <Card>
-        <CardHeader
-          title="Visa Analytics"
-          action={
-            <Space>
-              <Button icon={<DownloadOutlined />} style={{ transition: "none" }}>Export CSV</Button>
-              <Button icon={<FileTextOutlined />} style={{ transition: "none" }}>Export PDF</Button>
-            </Space>
-          }
-        />
         <CardPadding>
-          <Space style={{ marginBottom: 16 }} wrap>
-            <RangePicker
-              value={dateRange as any}
-              onChange={(dates) => setDateRange(dates as any)}
-              style={{ width: 280 }}
-            />
-            <Select
-              placeholder="Destination"
-              value={destinationFilter}
-              onChange={setDestinationFilter}
-              options={destinationOptions}
-              allowClear
-              style={{ width: 180 }}
-            />
-            <Input
-              placeholder="Search..."
-              prefix={<SearchOutlined />}
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              style={{ width: 200 }}
-            />
-            <Button icon={<ReloadOutlined />} onClick={handleReset} style={{ transition: "none" }}>Reset</Button>
-          </Space>
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium text-gray-700">Visa Files Trend</span>
+              <span className="text-xs text-gray-400">Submitted vs approved files</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <RangePicker
+                value={dateRange}
+                onChange={(dates) => setDateRange(dates)}
+                className="w-64"
+                size="small"
+              />
+              <Button size="small" icon={<ReloadOutlined />} onClick={handleReset} style={{ transition: "none" }}>Reset</Button>
+            </div>
+          </div>
+          <BarChart
+            data={chartData}
+            colors={["bg-blue-500", "bg-emerald-500"]}
+            labels={["Submitted", "Approved"]}
+          />
+        </CardPadding>
+      </Card>
 
+      <Card>
+        <CardPadding>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-medium text-gray-900">Visa Status</h3>
+              <p className="text-xs text-gray-400 mt-0.5">Percentages are of total visa files</p>
+            </div>
+            <Plane size={18} className="text-gray-300" />
+          </div>
+          <Table columns={statusColumns} dataSource={VISA_STATUSES} rowKey="key" pagination={false} scroll={{ x: 500 }} />
+        </CardPadding>
+      </Card>
+
+      <Card>
+        <CardPadding>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-medium text-gray-900">Visa Officer Performance</h3>
+              <p className="text-xs text-gray-400 mt-0.5">Officers ranked by files submitted and approvals</p>
+            </div>
+            <span className="text-xs text-gray-400">Avg success rate: {avgOfficerSuccess}%</span>
+          </div>
           <Table
-            columns={columns}
-            dataSource={filteredData}
-            rowKey="id"
-            pagination={{
-              defaultPageSize: 10,
-              showSizeChanger: true,
-              pageSizeOptions: ["10", "15", "20"],
-              showTotal: (total) => `Total ${total} records`,
-            }}
+            columns={officerColumns}
+            dataSource={OFFICER_PERFORMANCE}
+            rowKey="key"
+            pagination={false}
+            scroll={{ x: 700 }}
+            summary={() => (
+              <Table.Summary.Row>
+                <Table.Summary.Cell index={0}><span className="font-semibold">Total</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={1}><span className="font-semibold">{totalAssigned}</span></Table.Summary.Cell>
+                <Table.Summary.Cell index={2}><Tag color="blue">{totalSubmitted}</Tag></Table.Summary.Cell>
+                <Table.Summary.Cell index={3}><Tag color="success">{totalApprovedAll}</Tag></Table.Summary.Cell>
+                <Table.Summary.Cell index={4}><Tag color="error">{totalRefusedAll}</Tag></Table.Summary.Cell>
+                <Table.Summary.Cell index={5}><Tag color="geekblue">{avgOfficerSuccess}%</Tag></Table.Summary.Cell>
+              </Table.Summary.Row>
+            )}
           />
         </CardPadding>
       </Card>
