@@ -10,10 +10,10 @@ export default function DuplicateLeadsPage() {
   const duplicateLeads = mockLeads.filter((l) => l.isDuplicate || mockLeads.some((d) => d.duplicateOfId === l.id));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <Breadcrumb />
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Duplicate Leads</h1>
+        <h1 className="text-2xl md:text-[20px] font-medium text-gray-900 pb-1">Duplicate Leads</h1>
         <p className="text-sm text-gray-500 mt-1">Leads flagged as possible duplicates based on phone/email matching</p>
       </div>
 

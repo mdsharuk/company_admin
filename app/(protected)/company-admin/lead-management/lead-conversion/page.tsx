@@ -25,10 +25,10 @@ export default function LeadConversionPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <Breadcrumb />
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Lead Conversion</h1>
+        <h1 className="text-2xl md:text-[20px] font-medium text-gray-900 pb-1">Lead Conversion</h1>
         <p className="text-sm text-gray-500 mt-1">Convert a qualified lead into a student record</p>
       </div>
 
