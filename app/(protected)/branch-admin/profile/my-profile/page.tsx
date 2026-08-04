@@ -197,6 +197,7 @@ export default function MyProfilePage() {
             {!editing ? (
               <Button
                 type="primary"
+                style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}
                 onClick={() => {
                   setEditing(true);
                   form.setFieldsValue(profile);
@@ -213,6 +214,7 @@ export default function MyProfilePage() {
                 </Button>
                 <Button
                   type="primary"
+                  style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}
                   onClick={handleSave}
                 >
                   Save Changes

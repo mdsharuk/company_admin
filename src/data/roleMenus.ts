@@ -2062,10 +2062,101 @@ const branchAdminChildUrlMap: Record<string, Record<string, string>> = {
   },
 };
 
+const studentUrlMap: Record<string, string> = {
+  "Dashboard": "dashboard",
+  "My Profile": "my-profile",
+  "My Services & Packages": "services-packages",
+  "My Applications": "applications",
+  "Offer Letters": "offer-letters",
+  "Visa Status": "visa",
+  "Documents": "documents",
+  "Payments": "payments",
+  "Tasks": "tasks",
+  "Messages": "messages",
+  "Notifications": "notifications",
+  "Support": "support",
+  "Profile Settings": "profile-settings",
+};
+
+const studentChildUrlMap: Record<string, Record<string, string>> = {
+  "Dashboard": {
+    "Application Overview": "application-overview",
+    "Visa Overview": "visa-overview",
+    "Payment Summary": "payment-summary",
+    "Pending Tasks": "pending-tasks",
+  },
+  "My Profile": {
+    "Personal Information": "personal-information",
+    "Contact Information": "contact-information",
+    "Academic Information": "academic-information",
+    "Passport Information": "passport-information",
+  },
+  "My Services & Packages": {
+    "Purchased Services": "purchased-services",
+    "Assigned Packages": "assigned-packages",
+    "Package Details": "package-details",
+    "Service Status": "service-status",
+  },
+  "My Applications": {
+    "Application List": "application-list",
+    "University Details": "university-details",
+    "Course Details": "course-details",
+    "Application Status": "application-status",
+  },
+  "Offer Letters": {
+    "Conditional Offer": "conditional-offer",
+    "Unconditional Offer": "unconditional-offer",
+    "Offer Letter Download": "offer-letter-download",
+  },
+  "Visa Status": {
+    "Visa Checklist": "visa-checklist",
+    "Visa Progress": "visa-progress",
+    "Medical Status": "medical-status",
+    "Biometric Status": "biometric-status",
+    "Visa Result": "visa-result",
+  },
+  "Documents": {
+    "Upload Documents": "upload-documents",
+    "Required Documents": "required-documents",
+    "Verified Documents": "verified-documents",
+    "Rejected Documents": "rejected-documents",
+  },
+  "Payments": {
+    "Invoice List": "invoice-list",
+    "Package Invoice": "package-invoice",
+    "Payment History": "payment-history",
+    "Due Payments": "due-payments",
+    "Receipt Download": "receipt-download",
+  },
+  "Tasks": {
+    "Pending Tasks": "pending-tasks",
+    "Completed Tasks": "completed-tasks",
+    "Missing Document Requests": "missing-document-requests",
+  },
+  "Messages": {
+    "Counsellor Messages": "counsellor-messages",
+    "Admission Messages": "admission-messages",
+    "Visa Messages": "visa-messages",
+    "Support Messages": "support-messages",
+  },
+  "Notifications": {
+    "All Notifications": "all-notifications",
+  },
+  "Support": {
+    "Create Support Request": "create-support-request",
+    "Request History": "request-history",
+  },
+  "Profile Settings": {
+    "Change Password": "change-password",
+    "Logout": "logout",
+  },
+};
+
 export function getMenuForRole(role: RoleKey): MenuModule[] {
   const menus = roleMenus[role] || [];
   const isCompanyAdmin = role === "company_admin";
   const isBranchAdmin = role === "branch_admin";
+  const isStudent = role === "student";
 
   const menuTree: MenuItem[] = menus.map((menu, index) => {
     const parentId = `m_${index}`;
@@ -2075,6 +2166,8 @@ export function getMenuForRole(role: RoleKey): MenuModule[] {
       menuUrl = `/company-admin/${companyAdminUrlMap[menu.title]}`;
     } else if (isBranchAdmin && branchAdminUrlMap[menu.title]) {
       menuUrl = `/branch-admin/${branchAdminUrlMap[menu.title]}`;
+    } else if (isStudent && studentUrlMap[menu.title]) {
+      menuUrl = `/portal/${studentUrlMap[menu.title]}`;
     } else {
       menuUrl = `/${menu.title.toLowerCase().replace(/\s+/g, "-")}`;
     }
@@ -2097,6 +2190,8 @@ export function getMenuForRole(role: RoleKey): MenuModule[] {
           childUrl = `/company-admin/${companyAdminUrlMap[menu.title]}/${companyAdminChildUrlMap[menu.title][childTitle]}`;
         } else if (isBranchAdmin && branchAdminChildUrlMap[menu.title]?.[childTitle]) {
           childUrl = `/branch-admin/${branchAdminUrlMap[menu.title]}/${branchAdminChildUrlMap[menu.title][childTitle]}`;
+        } else if (isStudent && studentChildUrlMap[menu.title]?.[childTitle]) {
+          childUrl = `/portal/${studentUrlMap[menu.title]}/${studentChildUrlMap[menu.title][childTitle]}`;
         } else {
           childUrl = `/${menu.title.toLowerCase().replace(/\s+/g, "-")}/${childTitle.toLowerCase().replace(/\s+/g, "-")}`;
         }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { authApi } from "@/lib/api/auth.api";
 import { useDispatch } from "react-redux";
@@ -15,17 +15,6 @@ export default function LoginPage() {
   const router = useRouter();
   const dispatch = useDispatch();
 
-  // Force clear autofill after mount — defeats Chrome's autofill injection
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (emailRef.current) emailRef.current.value = "";
-      if (passwordRef.current) passwordRef.current.value = "";
-      setEmail("");
-      setPassword("");
-    }, 100);
-    return () => clearTimeout(timer);
-  }, []);
-
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -37,6 +26,8 @@ export default function LoginPage() {
       const role = (data as any).role || "company_admin";
       if (role === "branch_admin") {
         router.replace("/branch-admin/dashboard/branch-overview");
+      } else if (role === "student") {
+        router.replace("/portal/dashboard");
       } else {
         router.replace("/company-admin/dashboard/company-overview");
       }
@@ -68,37 +59,17 @@ export default function LoginPage() {
             Sign in to manage your company operations
           </p>
 
-          {/*
-            autoComplete="new-password" on the form + random name attributes
-            trick browsers into thinking these are registration fields, not login —
-            most reliable way to block autofill across Chrome, Firefox, Safari.
-          */}
           <form
             onSubmit={submit}
-            autoComplete="new-password"
+            autoComplete="off"
             className="flex flex-col gap-3"
           >
-            {/* Hidden honeypot inputs confuse browser autofill heuristics */}
-            <input
-              type="text"
-              style={{ display: "none" }}
-              aria-hidden="true"
-              readOnly
-            />
-            <input
-              type="password"
-              style={{ display: "none" }}
-              aria-hidden="true"
-              readOnly
-            />
-
             <input
               ref={emailRef}
               type="email"
               placeholder="name@company.com"
               required
-              autoComplete="new-password"
-              name={`email_${Math.random()}`}
+              autoComplete="off"
               style={{ height: 48, borderRadius: 8 }}
               className="w-full border border-gray-300 px-4 text-[15px] text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#0073ea] focus:ring-2 focus:ring-[#0073ea]/10"
               value={email}
@@ -110,8 +81,7 @@ export default function LoginPage() {
               type="password"
               placeholder="Password"
               required
-              autoComplete="new-password"
-              name={`password_${Math.random()}`}
+              autoComplete="one-time-code"
               style={{ height: 48, borderRadius: 8 }}
               className="w-full border border-gray-300 px-4 text-[15px] text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#0073ea] focus:ring-2 focus:ring-[#0073ea]/10"
               value={password}

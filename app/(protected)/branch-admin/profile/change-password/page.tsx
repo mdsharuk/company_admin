@@ -215,6 +215,7 @@ export default function ChangePasswordPage() {
                 htmlType="submit"
                 loading={loading}
                 block
+                style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}
               >
                 Change Password
               </Button>

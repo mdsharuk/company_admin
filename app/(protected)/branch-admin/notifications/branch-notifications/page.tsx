@@ -297,6 +297,7 @@ export default function BranchNotificationsPage() {
         <Button
           type="primary"
           icon={<CheckOutlined />}
+          style={{ backgroundColor: "#0B3A5D", borderColor: "#0B3A5D", transition: "none" }}
           onClick={handleMarkAllRead}
         >
           Mark All as Read

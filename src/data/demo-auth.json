@@ -64,6 +64,37 @@
         "manage_branch_followups"
       ],
       "menus": []
+    },
+    "student@company.com": {
+      "password": "password",
+      "id": "usr_student",
+      "name": "Ahmed Al-Rashid",
+      "email": "student@company.com",
+      "role": "student",
+      "accessToken": "student-access-token",
+      "refreshToken": "student-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_own_profile",
+        "edit_own_profile",
+        "view_own_services",
+        "view_own_packages",
+        "view_own_applications",
+        "view_own_offers",
+        "download_own_offer",
+        "view_own_visa",
+        "view_own_documents",
+        "upload_own_documents",
+        "view_own_invoices",
+        "view_own_payments",
+        "view_own_tasks",
+        "view_own_messages",
+        "send_own_messages",
+        "view_own_notifications",
+        "create_support_request",
+        "view_support_history"
+      ],
+      "menus": []
     }
   }
 }
