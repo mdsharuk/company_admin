@@ -114,7 +114,7 @@ export default function FollowUpCalendarPage() {
             <div className={`text-xs font-medium mb-1 ${isToday ? "text-blue-600 font-bold" : "text-gray-700"}`}>{day}</div>
             <div className="space-y-0.5">
               {dayEvents.slice(0, 3).map((event) => (
-                <button key={event.id} type="button" onClick={(e) => { e.stopPropagation(); setSelectedEvent(event); }} className={`w-full text-left flex items-center gap-1 px-1 py-0.5 rounded border text-[10px] truncate ${statusBgMap[event.status]}`}>
+                <button key={event.id} type="button" onClick={(e) => { e.stopPropagation(); setSelectedEvent(event); }} className={`w-full text-left flex items-center gap-1 px-1 py-0.5 rounded border text-[10px] truncate cursor-pointer ${statusBgMap[event.status]}`}>
                   <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: typeDotColor[event.relatedTo] }} />
                   <span className="truncate">{event.relatedName.split(" ")[0]}</span>
                 </button>
@@ -140,7 +140,7 @@ export default function FollowUpCalendarPage() {
             <p className={`text-xs font-medium mb-2 ${isToday ? "text-blue-600" : "text-gray-500"}`}>{day.format("ddd, MMM D")}</p>
             <div className="space-y-1">
               {events.map((ev) => (
-                <button key={ev.id} type="button" onClick={(e) => { e.stopPropagation(); setSelectedEvent(ev); }} className={`w-full text-left text-[11px] px-2 py-1.5 rounded-md border ${statusBgMap[ev.status]}`}>
+                <button key={ev.id} type="button" onClick={(e) => { e.stopPropagation(); setSelectedEvent(ev); }} className={`w-full text-left text-[11px] px-2 py-1.5 rounded-md border cursor-pointer ${statusBgMap[ev.status]}`}>
                   <p className="font-medium">{ev.time}</p>
                   <p className="truncate">{ev.relatedName.split(" ")[0]}</p>
                 </button>
@@ -207,7 +207,7 @@ export default function FollowUpCalendarPage() {
                   <Select placeholder="Counsellor" value={counsellorFilter || undefined} onChange={(v) => setCounsellorFilter(v || "")} className="w-40" allowClear size="small" options={branchStaff.map((c) => ({ value: c, label: c }))} />
                   <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5">
                     {(["month", "week", "day"] as const).map((mode) => (
-                      <button key={mode} onClick={() => setViewMode(mode)} className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors capitalize ${viewMode === mode ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>{mode}</button>
+                      <button key={mode} onClick={() => setViewMode(mode)} className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer transition-colors capitalize ${viewMode === mode ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>{mode}</button>
                     ))}
                   </div>
                 </div>
@@ -238,7 +238,7 @@ export default function FollowUpCalendarPage() {
                   { key: "upcoming", label: "Upcoming Follow-Up" },
                   { key: "missed", label: "Missed Follow-Up" },
                 ].map((item) => (
-                  <button key={item.key} onClick={() => setQuickList(item.key)} className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${quickList === item.key ? "bg-[#0B3A5D] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>{item.label}</button>
+                  <button key={item.key} onClick={() => setQuickList(item.key)} className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer transition-colors ${quickList === item.key ? "bg-[#0B3A5D] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>{item.label}</button>
                 ))}
               </div>
 

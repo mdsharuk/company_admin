@@ -79,7 +79,7 @@ export default function FollowUpCalendar() {
           <span className={`text-xs font-medium ${isToday ? "text-blue-600" : "text-gray-700"}`}>{day}</span>
           <div className="mt-1 space-y-0.5">
             {events.slice(0, 3).map((ev, i) => (
-              <button key={i} type="button" onClick={() => setSelectedEvent(ev)} className={`w-full text-left text-[10px] px-1.5 py-0.5 rounded border truncate ${statusColors[ev.data.status] || "bg-gray-100 text-gray-600 border-gray-200"}`}>
+              <button key={i} type="button" onClick={() => setSelectedEvent(ev)} className={`w-full text-left text-[10px] px-1.5 py-0.5 rounded border truncate cursor-pointer ${statusColors[ev.data.status] || "bg-gray-100 text-gray-600 border-gray-200"}`}>
                 {ev.type === "followup" ? (ev.data as FollowUp).title : (ev.data as Task).title}
               </button>
             ))}
@@ -113,7 +113,7 @@ export default function FollowUpCalendar() {
               </div>
               <div className="space-y-1">
                 {events.map((ev, i) => (
-                  <button key={i} type="button" onClick={() => setSelectedEvent(ev)} className={`w-full text-left text-xs px-2 py-1.5 rounded border truncate ${statusColors[ev.data.status] || "bg-gray-100 text-gray-600 border-gray-200"}`}>
+                  <button key={i} type="button" onClick={() => setSelectedEvent(ev)} className={`w-full text-left text-xs px-2 py-1.5 rounded border truncate cursor-pointer ${statusColors[ev.data.status] || "bg-gray-100 text-gray-600 border-gray-200"}`}>
                     {ev.type === "followup" ? (ev.data as FollowUp).title : (ev.data as Task).title}
                   </button>
                 ))}
@@ -136,7 +136,7 @@ export default function FollowUpCalendar() {
         ) : (
           <div className="space-y-2">
             {events.map((ev, i) => (
-              <button key={i} type="button" onClick={() => setSelectedEvent(ev)} className={`w-full text-left p-3 rounded-lg border ${statusColors[ev.data.status] || "bg-gray-100 text-gray-600 border-gray-200"}`}>
+              <button key={i} type="button" onClick={() => setSelectedEvent(ev)} className={`w-full text-left p-3 rounded-lg border cursor-pointer ${statusColors[ev.data.status] || "bg-gray-100 text-gray-600 border-gray-200"}`}>
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium">{ev.type === "followup" ? (ev.data as FollowUp).title : (ev.data as Task).title}</span>
                   <Tag className={`${statusColors[ev.data.status] || ""} border-0 rounded-full text-xs`}>{ev.data.status}</Tag>
@@ -169,7 +169,7 @@ export default function FollowUpCalendar() {
         </div>
         <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5">
           {(["month", "week", "day"] as ViewMode[]).map((mode) => (
-            <button key={mode} type="button" onClick={() => setViewMode(mode)} className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${viewMode === mode ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+            <button key={mode} type="button" onClick={() => setViewMode(mode)} className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer transition-colors ${viewMode === mode ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
               {mode.charAt(0).toUpperCase() + mode.slice(1)}
             </button>
           ))}

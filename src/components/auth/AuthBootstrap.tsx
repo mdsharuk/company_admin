@@ -14,6 +14,12 @@ import {
 import { clearNav, setModules } from "@/store/nav.slice";
 import { AppLoader } from "@/components/ui/AppLoader";
 
+const ROLE_TITLE_MAP: Record<string, string> = {
+  company_admin: "Study Abroad Company Admin",
+  branch_admin: "Study Abroad Branch Admin",
+  student: "Study Abroad Student Portal",
+};
+
 interface Props {
   children: React.ReactNode;
 }
@@ -45,9 +51,13 @@ export function AuthBootstrap({ children }: Props) {
         });
         dispatch(setAuth({ user: profile }));
         dispatch(setModules(modules));
+
+        const title = ROLE_TITLE_MAP[profile.role || ""] || "Study Abroad";
+        document.title = title;
       } catch (err) {
         dispatch(clearAuth());
         dispatch(clearNav());
+        document.title = "Study Abroad";
         router.replace("/login");
       }
     }

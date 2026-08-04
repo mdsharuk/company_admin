@@ -49,7 +49,7 @@ export default function BulkMessaging({ onSubmit }: Props) {
           <div className="flex gap-3">
             {channelOptions.map((opt) => (
               <button key={opt.value} type="button" onClick={() => { setChannel(opt.value); setTemplateId(""); }}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-colors ${channel === opt.value ? "border-[#0B3A5D] bg-[#0B3A5D]/5 text-[#0B3A5D]" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}>
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${channel === opt.value ? "border-[#0B3A5D] bg-[#0B3A5D]/5 text-[#0B3A5D]" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}>
                 {opt.icon} {opt.label}
               </button>
             ))}
@@ -86,8 +86,8 @@ export default function BulkMessaging({ onSubmit }: Props) {
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Schedule</label>
           <div className="flex gap-3">
-            <button type="button" onClick={() => setSchedule("now")} className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${schedule === "now" ? "border-[#0B3A5D] bg-[#0B3A5D]/5 text-[#0B3A5D]" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}>Send Now</button>
-            <button type="button" onClick={() => setSchedule("later")} className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${schedule === "later" ? "border-[#0B3A5D] bg-[#0B3A5D]/5 text-[#0B3A5D]" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}>Schedule for Later</button>
+            <button type="button" onClick={() => setSchedule("now")} className={`px-4 py-2 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${schedule === "now" ? "border-[#0B3A5D] bg-[#0B3A5D]/5 text-[#0B3A5D]" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}>Send Now</button>
+            <button type="button" onClick={() => setSchedule("later")} className={`px-4 py-2 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${schedule === "later" ? "border-[#0B3A5D] bg-[#0B3A5D]/5 text-[#0B3A5D]" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}>Schedule for Later</button>
           </div>
           {schedule === "later" && (
             <input type="datetime-local" value={scheduleDate} onChange={(e) => setScheduleDate(e.target.value)} className="mt-2 w-full px-3 py-2 text-sm border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-[#0B3A5D]/20 focus:border-[#0B3A5D]" />

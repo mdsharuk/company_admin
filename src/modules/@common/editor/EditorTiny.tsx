@@ -70,7 +70,7 @@ function ToolbarButton({
         document.execCommand(command, false);
       }}
       title={label}
-      className={`p-1.5 rounded transition-colors ${
+      className={`p-1.5 rounded transition-colors cursor-pointer ${
         active
           ? "bg-gray-200 text-gray-900"
           : "hover:bg-gray-100 text-gray-600 hover:text-gray-900"
@@ -147,7 +147,7 @@ function DropdownItem({
     <button
       type="button"
       onClick={() => { onClick(); onClose?.(); }}
-      className={`w-full text-left px-3 py-1.5 text-sm flex items-center gap-2 transition-colors ${
+      className={`w-full text-left px-3 py-1.5 text-sm flex items-center gap-2 transition-colors cursor-pointer ${
         active ? "bg-gray-100 text-gray-900" : "text-gray-700 hover:bg-gray-50"
       }`}
     >
@@ -640,7 +640,7 @@ function LinkForm({
         className="w-full px-2 py-1.5 text-sm border border-gray-200 rounded outline-none focus:border-[#0f2c52]"
       />
       <div className="flex justify-end gap-2">
-        <button type="button" onClick={onClose} className="px-3 py-1 text-xs text-gray-500 hover:text-gray-700">
+        <button type="button" onClick={onClose} className="px-3 py-1 text-xs text-gray-500 hover:text-gray-700 cursor-pointer">
           Cancel
         </button>
         <button
@@ -654,7 +654,7 @@ function LinkForm({
               onClose();
             }
           }}
-          className="px-3 py-1 text-xs bg-[#0f2c52] text-white rounded hover:bg-[#0f2c52]/90"
+          className="px-3 py-1 text-xs bg-[#0f2c52] text-white rounded hover:bg-[#0f2c52]/90 cursor-pointer"
         >
           Insert
         </button>
@@ -721,7 +721,7 @@ function VideoForm({
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200">
         <h3 className="text-base font-semibold text-gray-900">Insert/Edit Media</h3>
-        <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600 text-lg leading-none">&times;</button>
+        <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600 text-lg leading-none cursor-pointer">&times;</button>
       </div>
 
       {/* Tabs */}
@@ -731,7 +731,7 @@ function VideoForm({
             key={t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
+            className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors cursor-pointer ${
               tab === t.key
                 ? "border-blue-600 text-blue-600"
                 : "border-transparent text-gray-500 hover:text-gray-700"
@@ -857,7 +857,7 @@ function VideoForm({
         <button
           type="button"
           onClick={onClose}
-          className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+          className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
         >
           Cancel
         </button>
@@ -957,7 +957,7 @@ function TableForm({
       <button
         type="button"
         onClick={() => { insertHTML('<td class="border border-gray-300 px-3 py-2 text-sm">&nbsp;</td>'); onClose(); }}
-        className="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+        className="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
       >
         <span>Cell</span>
         <span className="text-gray-400 text-xs">&#9656;</span>
@@ -967,20 +967,20 @@ function TableForm({
       <div className="relative group">
         <button
           type="button"
-          className="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          className="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
         >
           <span>Row</span>
           <span className="text-gray-400 text-xs">&#9656;</span>
         </button>
         <div className="hidden group-hover:block absolute left-full top-0 ml-0.5 w-36 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50">
-          <button type="button" onClick={() => insertRow("above")} className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={() => insertRow("above")} className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer">
             Insert row above
           </button>
-          <button type="button" onClick={() => insertRow("below")} className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={() => insertRow("below")} className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer">
             Insert row below
           </button>
           <div className="border-t border-gray-100 my-1" />
-          <button type="button" className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="button" className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer">
             Delete row
           </button>
         </div>
@@ -990,20 +990,20 @@ function TableForm({
       <div className="relative group">
         <button
           type="button"
-          className="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          className="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
         >
           <span>Column</span>
           <span className="text-gray-400 text-xs">&#9656;</span>
         </button>
         <div className="hidden group-hover:block absolute left-full top-0 ml-0.5 w-36 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50">
-          <button type="button" onClick={() => { insertColumn(); }} className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={() => { insertColumn(); }} className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer">
             Insert column before
           </button>
-          <button type="button" onClick={() => { insertColumn(); }} className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={() => { insertColumn(); }} className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer">
             Insert column after
           </button>
           <div className="border-t border-gray-100 my-1" />
-          <button type="button" className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="button" className="w-full text-left px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer">
             Delete column
           </button>
         </div>

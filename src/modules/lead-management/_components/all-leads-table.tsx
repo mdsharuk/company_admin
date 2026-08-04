@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { Table } from "antd";
 import dayjs from "dayjs";
 import type { Lead } from "@/types/lead.types";
 import { FilterBar } from "./filter-bar";
-import { allLeadsColumns } from "./all-leads-columns";
+import { getAllLeadsColumns, LeadDetailModal } from "./all-leads-columns";
 import { SearchFilterModal } from "./search-filter-modal";
 import { CreateListModal } from "./create-list-modal";
 import { ImportLeadsDrawer } from "./import-leads-drawer";
@@ -13,9 +13,35 @@ import { CreateLeadsDrawer } from "./create-leads-drawer";
 
 type AllLeadsTableProps = {
   data: Lead[];
+  initialViewId?: string;
 };
 
-export function AllLeadsTable({ data }: AllLeadsTableProps) {
+export function AllLeadsTable({ data, initialViewId }: AllLeadsTableProps) {
+  const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
+  const [showDetail, setShowDetail] = useState(false);
+
+  useEffect(() => {
+    if (initialViewId) {
+      setSelectedLeadId(initialViewId);
+      setShowDetail(true);
+    }
+  }, [initialViewId]);
+
+  const selectedLead = useMemo(
+    () => data.find((l) => l.id === selectedLeadId) || null,
+    [data, selectedLeadId]
+  );
+
+  const handleViewLead = useCallback((id: string) => {
+    setSelectedLeadId(id);
+    setShowDetail(true);
+  }, []);
+
+  const handleCloseDetail = useCallback(() => {
+    setShowDetail(false);
+    setSelectedLeadId(null);
+    window.history.replaceState({}, "", window.location.pathname);
+  }, []);
   // Table state
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -231,7 +257,7 @@ export function AllLeadsTable({ data }: AllLeadsTableProps) {
 
       <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
         <Table
-          columns={allLeadsColumns}
+          columns={getAllLeadsColumns(handleViewLead)}
           dataSource={filteredData}
           rowKey="id"
           scroll={{ x: 800 }}
@@ -248,10 +274,16 @@ export function AllLeadsTable({ data }: AllLeadsTableProps) {
             selectedRowKeys,
             onChange: (keys) => setSelectedRowKeys(keys),
           }}
+          onRow={(record) => ({
+            onClick: () => handleViewLead(record.id),
+            className: "cursor-pointer",
+          })}
           rowClassName={() => "group"}
           className="lead-management-table"
         />
       </div>
+
+      <LeadDetailModal lead={selectedLead} open={showDetail} onClose={handleCloseDetail} />
 
       <SearchFilterModal
         open={showSearchFilter}

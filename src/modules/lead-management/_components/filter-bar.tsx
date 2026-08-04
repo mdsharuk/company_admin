@@ -84,13 +84,13 @@ type FilterBarProps = {
 };
 
 const btnBase =
-  "inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0";
+  "inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer";
 const btnInactive = `${btnBase} text-gray-700 bg-white hover:bg-gray-50 border border-gray-200`;
 const btnActive = `${btnBase} bg-blue-50 text-blue-700 border border-blue-300`;
 const clearBtn =
-  "px-4 py-1.5 text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 border border-gray-300 rounded-md transition-colors";
+  "px-4 py-1.5 text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 border border-gray-300 rounded-md transition-colors cursor-pointer";
 const applyBtn =
-  "px-4 py-1.5 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] border border-transparent rounded-md transition-colors";
+  "px-4 py-1.5 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] border border-transparent rounded-md transition-colors cursor-pointer";
 
 function CheckboxFilterPopover({
   label,

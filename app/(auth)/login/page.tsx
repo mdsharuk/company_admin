@@ -24,6 +24,12 @@ export default function LoginPage() {
 
       // Redirect based on role
       const role = (data as any).role || "company_admin";
+      const ROLE_TITLE_MAP: Record<string, string> = {
+        company_admin: "Study Abroad Company Admin",
+        branch_admin: "Study Abroad Branch Admin",
+        student: "Study Abroad Student Portal",
+      };
+      document.title = ROLE_TITLE_MAP[role] || "Study Abroad";
       if (role === "branch_admin") {
         router.replace("/branch-admin/dashboard/branch-overview");
       } else if (role === "student") {

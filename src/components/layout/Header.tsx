@@ -154,11 +154,13 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
       await authApi.logout();
       dispatch(clearAuth());
       dispatch(clearNav());
+      document.title = "Study Abroad";
       router.replace("/login");
     } catch (error) {
       console.error("Logout failed:", error);
       dispatch(clearAuth());
       dispatch(clearNav());
+      document.title = "Study Abroad";
       router.replace("/login");
     }
   };
@@ -183,7 +185,7 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
             )}
           </button>
 
-          <a href="#" className="flex items-center gap-3">
+          <a href="#" className="flex items-center gap-3 cursor-pointer">
             <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center shadow-sm">
               <span className="text-white font-bold text-sm">SA</span>
             </div>

@@ -218,8 +218,8 @@ export function CreateLeadsDrawer({ open, onClose }: CreateLeadsDrawerProps) {
       closable={false}
       footer={
         <div className="flex justify-end gap-2">
-          <button onClick={handleClose} className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors">Cancel</button>
-          <button onClick={handleCreate} className="px-4 py-2 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors">Apply</button>
+          <button onClick={handleClose} className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors cursor-pointer">Cancel</button>
+          <button onClick={handleCreate} className="px-4 py-2 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors cursor-pointer">Apply</button>
         </div>
       }
     >
@@ -390,7 +390,7 @@ export function CreateLeadsDrawer({ open, onClose }: CreateLeadsDrawerProps) {
                 <div className="flex justify-between items-center">
                   <span className="text-sm font-medium text-gray-700">Test {index + 1}</span>
                   {formData.englishTests.length > 1 && (
-                    <button onClick={() => removeEnglishTest(index)} className="text-red-500 hover:text-red-700">
+                    <button onClick={() => removeEnglishTest(index)} className="text-red-500 hover:text-red-700 cursor-pointer">
                       <X size={16} />
                     </button>
                   )}
@@ -408,7 +408,7 @@ export function CreateLeadsDrawer({ open, onClose }: CreateLeadsDrawerProps) {
               </div>
             ))}
 
-            <button onClick={addEnglishTest} className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-800">
+            <button onClick={addEnglishTest} className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-800 cursor-pointer">
               <Plus size={16} /> Add test
             </button>
           </div>

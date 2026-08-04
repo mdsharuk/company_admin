@@ -123,13 +123,13 @@ export function AllUsersTable({ data, onAdd }: AllUsersTableProps) {
         const user = record as unknown as User;
         return (
           <div className="flex items-center gap-2">
-            <button className="text-xs font-medium text-blue-600 hover:text-blue-700 transition-colors">
+            <button className="text-xs font-medium text-blue-600 hover:text-blue-700 transition-colors cursor-pointer">
               Edit
             </button>
             {user.status === "Active" && (
               <>
                 <span className="text-gray-200">|</span>
-                <button className="text-xs font-medium text-red-500 hover:text-red-600 transition-colors">
+                <button className="text-xs font-medium text-red-500 hover:text-red-600 transition-colors cursor-pointer">
                   Deactivate
                 </button>
               </>

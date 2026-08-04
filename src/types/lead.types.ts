@@ -69,6 +69,37 @@ export interface Lead {
   dateOfBirth?: string;
   gender?: string;
   maritalStatus?: string;
+  // Basic Information
+  address?: string;
+  zipcode?: string;
+  funding?: string;
+  subject?: string;
+  leadSource?: string;
+  referralSource?: string;
+  // Study Preference
+  preferenceCountries?: string[];
+  targetCourseLevel?: string;
+  coursePreference?: string;
+  specializations?: string[];
+  intakes?: string[];
+  objective?: string;
+  budget?: string;
+  // English Proficiency
+  englishTests?: { test: string; marks: string }[];
+  // Education Summary
+  levelOfEducation?: string;
+  nameOfCourse?: string;
+  nameOfInstitute?: string;
+  primaryLanguage?: string;
+  gradingSystem?: string;
+  gradesAchieved?: string;
+  attendedFrom?: string;
+  attendedTo?: string;
+  hasGraduated?: boolean;
+  countryOfInstitution?: string;
+  cityTown?: string;
+  institutionState?: string;
+  institutionZipCode?: string;
 }
 
 export interface LeadSourceItem {

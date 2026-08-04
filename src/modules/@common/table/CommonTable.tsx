@@ -48,6 +48,7 @@ export type CommonTableProps<T extends Record<string, unknown>> = {
   pageSize?: number;
   onAdd?: () => void;
   onRowSave?: (record: T) => void;
+  onRowClick?: (record: T) => void;
   searchKey?: (record: T, searchTerm: string) => boolean;
   editable?: boolean;
   onTitleChange?: (title: string) => void;
@@ -91,6 +92,7 @@ export function CommonTable<T extends Record<string, unknown>>({
   pageSize: initialPageSize = 10,
   onAdd,
   onRowSave,
+  onRowClick,
   searchKey,
   editable = false,
   onTitleChange,
@@ -564,7 +566,8 @@ export function CommonTable<T extends Record<string, unknown>>({
                 return (
                   <tr
                     key={String(rowId ?? index)}
-                    className="group hover:bg-gray-50/60 transition-colors"
+                    className={`group hover:bg-gray-50/60 transition-colors ${onRowClick ? "cursor-pointer" : ""}`}
+                    onClick={() => onRowClick?.(record)}
                   >
                     {effectiveColumns.map((column) => {
                       const colKey = String(column.key);

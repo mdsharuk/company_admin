@@ -172,16 +172,22 @@ function ApplicationStatus() {
     {
       title: "Recent Progress",
       key: "progress",
-      render: (_: unknown, record: StudentApplication) => (
-        <ul className="space-y-0.5 text-xs text-gray-600">
-          {(timeline[record.id] || []).map((step) => (
-            <li key={step} className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0B3A5D]" />
-              {step}
-            </li>
-          ))}
-        </ul>
-      ),
+      render: (_: unknown, record: StudentApplication) => {
+        const steps = timeline[record.id] || [];
+        return (
+          <ul className="relative ml-1.5 space-y-2 text-xs text-gray-600">
+            {steps.map((step, i) => (
+              <li key={step} className="relative pl-4">
+                {i < steps.length - 1 && (
+                  <span className="absolute left-[3px] top-[10px] bottom-[-8px] w-px bg-gray-300" />
+                )}
+                <span className="absolute left-0 top-[5px] h-[7px] w-[7px] rounded-full bg-[#0B3A5D]" />
+                {step}
+              </li>
+            ))}
+          </ul>
+        );
+      },
     },
   ];
 

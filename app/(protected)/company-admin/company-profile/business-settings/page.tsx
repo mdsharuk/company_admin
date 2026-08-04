@@ -158,7 +158,7 @@ export default function BusinessSettingsPage() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">{field.type}</span>
                   <span className="text-xs text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">{field.target}</span>
-                  <button onClick={() => removeField(i)} className="p-1 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded transition-colors">
+                  <button onClick={() => removeField(i)} className="p-1 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded cursor-pointer transition-colors">
                     <X size={14} />
                   </button>
                 </div>
@@ -174,7 +174,7 @@ export default function BusinessSettingsPage() {
               <select value={newField.target} onChange={(e) => setNewField({ ...newField, target: e.target.value })} className="flex-1 min-w-0 px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white">
                 <option>Lead</option><option>Student</option><option>Application</option>
               </select>
-              <button onClick={addField} className="inline-flex items-center justify-center gap-1 px-4 py-2 text-sm font-medium rounded-lg hover:opacity-90 transition-colors whitespace-nowrap" style={{ color: "#fff", backgroundColor: "#0B3A5D" }}>
+              <button onClick={addField} className="inline-flex items-center justify-center gap-1 px-4 py-2 text-sm font-medium rounded-lg hover:opacity-90 cursor-pointer transition-colors whitespace-nowrap" style={{ color: "#fff", backgroundColor: "#0B3A5D" }}>
                 <Plus size={14} />
                 Add
               </button>
@@ -184,7 +184,7 @@ export default function BusinessSettingsPage() {
       </Card>
 
       <div className="flex justify-end">
-        <button className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg hover:opacity-90 transition-colors" style={{ color: "#fff", backgroundColor: "#0B3A5D" }}>
+        <button className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg hover:opacity-90 cursor-pointer transition-colors" style={{ color: "#fff", backgroundColor: "#0B3A5D" }}>
           <Save size={16} />
           Save Settings
         </button>

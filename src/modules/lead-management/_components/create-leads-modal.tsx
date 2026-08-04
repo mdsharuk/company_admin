@@ -28,8 +28,8 @@ export function CreateLeadsModal({ open, onClose }: CreateLeadsModalProps) {
       onCancel={onClose}
       footer={
         <div className="flex justify-end gap-2">
-          <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors">Cancel</button>
-          <button onClick={handleCreate} className="px-4 py-2 text-sm font-medium text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors">Apply</button>
+          <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors cursor-pointer">Cancel</button>
+          <button onClick={handleCreate} className="px-4 py-2 text-sm font-medium text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors cursor-pointer">Apply</button>
         </div>
       }
       width={800}
@@ -38,7 +38,7 @@ export function CreateLeadsModal({ open, onClose }: CreateLeadsModalProps) {
         <div className="w-48 shrink-0">
           <nav className="space-y-1">
             {tabs.map((tab) => (
-              <button key={tab.key} className="w-full text-left px-3 py-2 text-sm font-medium rounded-md transition-colors text-gray-600 hover:bg-gray-50">
+              <button key={tab.key} className="w-full text-left px-3 py-2 text-sm font-medium rounded-md transition-colors text-gray-600 hover:bg-gray-50 cursor-pointer">
                 {tab.label}
               </button>
             ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { CommonTable, type CommonTableColumn, type CommonTableFilter } from "@/modules/@common/table/CommonTable";
 import type { Lead } from "@/types/lead.types";
 import { Select, Button, message } from "antd";
@@ -23,6 +24,7 @@ const sourceColorMap: Record<string, string> = {
 };
 
 export function UnassignedLeadsTable({ data, onAssign }: UnassignedLeadsTableProps) {
+  const router = useRouter();
   const [assigningLeadId, setAssigningLeadId] = useState<string | null>(null);
   const [selectedCounsellor, setSelectedCounsellor] = useState<string>("");
 
@@ -163,6 +165,10 @@ export function UnassignedLeadsTable({ data, onAssign }: UnassignedLeadsTablePro
           lead.email.toLowerCase().includes(searchTerm) ||
           lead.phone.includes(searchTerm)
         );
+      }}
+      onRowClick={(record) => {
+        const lead = record as unknown as Lead;
+        router.push(`/company-admin/lead-management/all-leads?view=${lead.id}`);
       }}
       pageSize={10}
     />

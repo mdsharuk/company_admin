@@ -98,7 +98,7 @@ export default function LogoBrandingPage() {
       </Card>
 
       <div className="flex justify-end">
-        <button className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-colors hover:opacity-90" style={{ color: "#fff", backgroundColor: primaryColor }}>
+        <button className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg cursor-pointer transition-colors hover:opacity-90" style={{ color: "#fff", backgroundColor: primaryColor }}>
           <Save size={16} />
           Save Branding
         </button>

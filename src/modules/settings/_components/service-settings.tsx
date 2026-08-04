@@ -61,7 +61,7 @@ export default function ServiceSettingsComponent() {
                 <p className="text-xs text-gray-500">{cat.description}</p>
               </div>
               <Tag className="text-xs border-0 rounded-full bg-blue-100 text-blue-700">{cat.serviceCount} services</Tag>
-              <button type="button" onClick={() => removeCategory(cat.id)} className="text-gray-400 hover:text-red-500">
+              <button type="button" onClick={() => removeCategory(cat.id)} className="text-gray-400 hover:text-red-500 cursor-pointer">
                 <Trash2 size={14} />
               </button>
             </div>
@@ -85,7 +85,7 @@ export default function ServiceSettingsComponent() {
               <Tag className={`text-xs border-0 rounded-full ${rule.active ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}>
                 {rule.active ? "Active" : "Inactive"}
               </Tag>
-              <button type="button" onClick={() => removeRule(rule.id)} className="text-gray-400 hover:text-red-500">
+              <button type="button" onClick={() => removeRule(rule.id)} className="text-gray-400 hover:text-red-500 cursor-pointer">
                 <Trash2 size={14} />
               </button>
             </div>

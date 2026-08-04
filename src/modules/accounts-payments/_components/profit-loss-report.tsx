@@ -99,7 +99,7 @@ export default function ProfitLossReport() {
         <h2 className="text-lg font-semibold text-gray-900">
           Profit &amp; Loss Summary
         </h2>
-        <button className="border border-gray-300 hover:border-gray-400 rounded-lg text-gray-600 hover:text-gray-800 px-4 py-2 text-sm font-medium flex items-center gap-2 transition-colors">
+        <button className="border border-gray-300 hover:border-gray-400 rounded-lg text-gray-600 hover:text-gray-800 px-4 py-2 text-sm font-medium flex items-center gap-2 transition-colors cursor-pointer">
           <Download size={16} />
           Export
         </button>

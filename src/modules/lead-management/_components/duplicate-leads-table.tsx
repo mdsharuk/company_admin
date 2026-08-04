@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import { CommonTable, type CommonTableColumn } from "@/modules/@common/table/CommonTable";
 import type { Lead } from "@/types/lead.types";
 import { Button, message } from "antd";
@@ -12,6 +13,7 @@ type DuplicateLeadsTableProps = {
 };
 
 export function DuplicateLeadsTable({ data, onMerge, onKeepBoth }: DuplicateLeadsTableProps) {
+  const router = useRouter();
   const duplicateGroups = data.filter((l) => l.isDuplicate);
 
   const columns: CommonTableColumn<Record<string, unknown>>[] = [
@@ -145,6 +147,10 @@ export function DuplicateLeadsTable({ data, onMerge, onKeepBoth }: DuplicateLead
         );
       }}
       pageSize={10}
+      onRowClick={(record) => {
+        const lead = record as unknown as Lead;
+        router.push(`/company-admin/lead-management/all-leads?view=${lead.id}`);
+      }}
     />
   );
 }

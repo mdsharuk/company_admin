@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import { CommonTable, type CommonTableColumn, type CommonTableFilter } from "@/modules/@common/table/CommonTable";
 import type { Lead } from "@/types/lead.types";
-import Link from "next/link";
 
 type AssignedLeadsTableProps = {
   data: Lead[];
@@ -31,6 +31,7 @@ const sourceColorMap: Record<string, string> = {
 };
 
 export function AssignedLeadsTable({ data }: AssignedLeadsTableProps) {
+  const router = useRouter();
   const assignedUsers = [...new Set(data.map((l) => l.assignedTo))];
 
   const filters: CommonTableFilter[] = [
@@ -59,12 +60,7 @@ export function AssignedLeadsTable({ data }: AssignedLeadsTableProps) {
       render: (_value, record) => {
         const lead = record as unknown as Lead;
         return (
-          <Link
-            href={`/company-admin/lead-management/all-leads?view=${lead.id}`}
-            className="font-mono text-xs text-blue-600 hover:text-blue-700"
-          >
-            {lead.id}
-          </Link>
+          <span className="font-mono text-xs text-gray-500">{lead.id}</span>
         );
       },
     },
@@ -160,6 +156,10 @@ export function AssignedLeadsTable({ data }: AssignedLeadsTableProps) {
           lead.phone.includes(searchTerm) ||
           lead.assignedTo.toLowerCase().includes(searchTerm)
         );
+      }}
+      onRowClick={(record) => {
+        const lead = record as unknown as Lead;
+        router.push(`/company-admin/lead-management/all-leads?view=${lead.id}`);
       }}
       pageSize={10}
     />

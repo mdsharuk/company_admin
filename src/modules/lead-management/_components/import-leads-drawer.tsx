@@ -71,8 +71,8 @@ export function ImportLeadsDrawer({ open, onClose, importActionType, setImportAc
       closable={false}
       footer={
         <div className="flex justify-end gap-2">
-          <button onClick={handleClose} className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors">Cancel</button>
-          <button onClick={handleImport} className="px-4 py-2 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors">Import</button>
+          <button onClick={handleClose} className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors cursor-pointer">Cancel</button>
+          <button onClick={handleImport} className="px-4 py-2 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors cursor-pointer">Import</button>
         </div>
       }
     >
@@ -96,7 +96,7 @@ export function ImportLeadsDrawer({ open, onClose, importActionType, setImportAc
                 <p className="text-xs text-gray-500">{(selectedFile.size / 1024).toFixed(1)} KB</p>
                 <button
                   onClick={(e) => { e.stopPropagation(); setSelectedFile(null); }}
-                  className="inline-flex items-center gap-1 text-xs text-red-500 hover:text-red-700"
+                  className="inline-flex items-center gap-1 text-xs text-red-500 hover:text-red-700 cursor-pointer"
                 >
                   <X size={12} />Remove
                 </button>
@@ -124,7 +124,7 @@ export function ImportLeadsDrawer({ open, onClose, importActionType, setImportAc
             <span className="font-medium">To make sure every record is imported, your file must have data in these mandatory fields</span>
           </p>
         </div>
-        <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors">
+        <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors cursor-pointer">
           <Download size={14} />Example File
         </button>
       </div>

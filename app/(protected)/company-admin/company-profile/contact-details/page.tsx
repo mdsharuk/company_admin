@@ -94,7 +94,7 @@ export default function ContactDetailsPage() {
       </Card>
 
       <div className="flex justify-end">
-        <button className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg hover:opacity-90 transition-colors" style={{ color: "#fff", backgroundColor: "#0B3A5D" }}>
+        <button className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg hover:opacity-90 cursor-pointer transition-colors" style={{ color: "#fff", backgroundColor: "#0B3A5D" }}>
           <Save size={16} />
           Update Contact Info
         </button>

@@ -19,12 +19,12 @@ export default function InvoiceDetailModal({ invoice, onClose }: Props) {
   const balance = invoice.totalAmount - invoice.paidAmount;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 cursor-pointer" onClick={onClose}>
       <div className="bg-white rounded-xl shadow-xl w-[600px] max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
           <h2 className="text-lg font-semibold text-gray-900">Invoice Details</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600"><X size={20} /></button>
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 cursor-pointer"><X size={20} /></button>
         </div>
 
         {/* Body */}

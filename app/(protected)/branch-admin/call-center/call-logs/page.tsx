@@ -172,7 +172,7 @@ export default function CallLogsPage() {
               <div className="bg-blue-50 rounded-lg p-3 flex items-center gap-2">
                 <PlayCircleOutlined size={18} className="text-blue-600" />
                 <span className="text-sm font-medium text-blue-700">Call Recording Available</span>
-                <a href={detailsModal.log.recordingUrl} className="text-xs text-blue-600 underline ml-auto">Play Recording</a>
+                <a href={detailsModal.log.recordingUrl} className="text-xs text-blue-600 underline ml-auto cursor-pointer">Play Recording</a>
               </div>
             )}
           </div>

@@ -202,7 +202,7 @@ export default function CustomReportBuilderComponent() {
                     {selectedFields.map((f) => (
                       <span key={f.key} className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded-full">
                         {f.label}
-                        <button type="button" onClick={() => toggleField(f.key)} className="hover:text-blue-900"><X size={10} /></button>
+                        <button type="button" onClick={() => toggleField(f.key)} className="hover:text-blue-900 cursor-pointer"><X size={10} /></button>
                       </span>
                     ))}
                   </div>
@@ -220,7 +220,7 @@ export default function CustomReportBuilderComponent() {
                     {activeFilters.map((f) => (
                       <span key={f} className="inline-flex items-center gap-1 bg-yellow-50 text-yellow-700 text-xs px-2 py-1 rounded-full">
                         {f}
-                        <button type="button" onClick={() => setActiveFilters((prev) => prev.filter((x) => x !== f))} className="hover:text-yellow-900"><X size={10} /></button>
+                        <button type="button" onClick={() => setActiveFilters((prev) => prev.filter((x) => x !== f))} className="hover:text-yellow-900 cursor-pointer"><X size={10} /></button>
                       </span>
                     ))}
                   </div>

@@ -38,6 +38,7 @@ export default function ProfileSettingsPage({
             void authApi.logout();
             dispatch(clearAuth());
             dispatch(clearNav());
+            document.title = "Study Abroad";
             message.success("Logged out successfully.");
             router.replace("/login");
           }}
@@ -69,7 +70,9 @@ export default function ProfileSettingsPage({
           />
           <Tabs
             activeKey={activeTab}
-            onChange={(key) => router.replace(`/portal/profile-settings/${key}`)}
+            onChange={(key) =>
+              router.replace(`/portal/profile-settings/${key}`)
+            }
             items={tabs}
           />
         </CardPadding>
@@ -95,7 +98,9 @@ function ChangePassword() {
         <Form.Item
           name="currentPassword"
           label="Current Password"
-          rules={[{ required: true, message: "Please enter your current password" }]}
+          rules={[
+            { required: true, message: "Please enter your current password" },
+          ]}
         >
           <Input.Password placeholder="Current password" />
         </Form.Item>
@@ -162,7 +167,9 @@ function LogoutCard({ onLogout }: { onLogout: () => void }) {
         onCancel={() => setOpen(false)}
         okText="Logout"
         cancelText="Stay"
-        okButtonProps={{ style: { backgroundColor: "#0B3A5D", borderColor: "#0B3A5D" } }}
+        okButtonProps={{
+          style: { backgroundColor: "#0B3A5D", borderColor: "#0B3A5D" },
+        }}
       >
         <p className="text-sm text-gray-600">
           Are you sure you want to log out of the Student Portal?
