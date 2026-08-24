@@ -9,3 +9,8 @@ export { LeadDashboardStats } from "./lead-dashboard-stats";
 export { LeadPipelineBoard } from "./lead-pipeline-board";
 export { LeadDetailPanel } from "./lead-detail-panel";
 export { LeadStatusManager } from "./lead-status-manager";
+export { LeadView } from "./lead-view";
+export { SmsModal } from "./sms-modal";
+export { AssignToModal } from "./assign-to-modal";
+export { AddTaskDrawer } from "./add-task-drawer";
+export { EditLeadDrawer } from "./edit-lead-drawer";

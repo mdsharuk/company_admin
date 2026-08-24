@@ -64,6 +64,11 @@ export function getAllLeadsColumns(onViewLead: (id: string) => void): ColumnsTyp
 function ActionsDropdown({ record, onViewLead }: { record: Lead; onViewLead: (id: string) => void }) {
   const [open, setOpen] = useState(false);
 
+  const handleView = () => {
+    window.open(`/company-admin/lead-management/view-lead/${record.id}`, "_blank");
+    setOpen(false);
+  };
+
   return (
     <div className="relative" onClick={(e) => e.stopPropagation()}>
       <button
@@ -77,13 +82,13 @@ function ActionsDropdown({ record, onViewLead }: { record: Lead; onViewLead: (id
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-full mt-1 z-20 w-32 bg-white border border-gray-200 rounded-lg shadow-lg py-1">
             <button
-              onClick={() => { onViewLead(record.id); setOpen(false); }}
+              onClick={handleView}
               className="w-full flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
             >
               <Eye size={14} className="text-green-500" /> View
             </button>
             <button
-              onClick={() => { console.log("Edit", record.id); setOpen(false); }}
+              onClick={() => { window.open(`/company-admin/lead-management/view-lead/${record.id}`, "_blank"); setOpen(false); }}
               className="w-full flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
             >
               <Edit3 size={14} className="text-blue-500" /> Edit

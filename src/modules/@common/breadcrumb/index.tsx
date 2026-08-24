@@ -45,6 +45,7 @@ const breadcrumbMap: Record<string, string> = {
   "lead-management": "Lead Management",
   "all-leads": "All Leads",
   "add-new-lead": "Add New Lead",
+  "view-lead": "View Lead",
   "assigned-leads": "Assigned Leads",
   "unassigned-leads": "Unassigned Leads",
   "duplicate-leads": "Duplicate Leads",

@@ -219,7 +219,8 @@ export function CustomDateRangeCalendar({
             </button>
             <button
               onClick={() => onClose()}
-              className="px-4 py-1.5 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] border border-transparent rounded-md transition-colors"
+              style={{ color: '#ffffff', backgroundColor: '#0B3A5D', border: 'none' }}
+              className="px-4 py-1.5 text-sm font-medium rounded-md cursor-pointer"
             >
               Apply
             </button>

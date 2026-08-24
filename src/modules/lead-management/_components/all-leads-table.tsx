@@ -33,8 +33,7 @@ export function AllLeadsTable({ data, initialViewId }: AllLeadsTableProps) {
   );
 
   const handleViewLead = useCallback((id: string) => {
-    setSelectedLeadId(id);
-    setShowDetail(true);
+    window.open(`/company-admin/lead-management/view-lead/${id}`, "_blank");
   }, []);
 
   const handleCloseDetail = useCallback(() => {

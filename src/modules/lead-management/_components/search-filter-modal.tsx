@@ -21,8 +21,8 @@ export function SearchFilterModal({ open, searchBy, setSearchBy, searchKeyword, 
       onCancel={() => onClear()}
       footer={
         <div className="flex justify-end gap-2">
-          <button onClick={onClear} className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors cursor-pointer">Clear</button>
-          <button onClick={onApply} className="px-4 py-2 text-sm font-medium !text-white bg-[#0B3A5D] hover:bg-[#0a3352] rounded-md transition-colors cursor-pointer">Apply</button>
+          <button onClick={onClear} style={{ color: '#374151', backgroundColor: '#f3f4f6', border: 'none' }} className="px-4 py-2 text-sm font-medium rounded-md cursor-pointer">Clear</button>
+          <button onClick={onApply} style={{ color: '#ffffff', backgroundColor: '#0B3A5D', border: 'none' }} className="px-4 py-2 text-sm font-medium rounded-md cursor-pointer">Apply</button>
         </div>
       }
       width={400}
