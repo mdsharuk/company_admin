@@ -103,130 +103,132 @@ export function LeadView({ lead }: LeadViewProps) {
   return (
     <div className="bg-white rounded-lg min-h-screen">
       {/* Header Bar */}
-      <div className="px-5 py-3 border-b border-gray-200 flex items-center justify-between flex-wrap gap-3">
-        <div className="flex items-center gap-2 flex-wrap text-xs">
-          <span className="text-gray-700 font-medium">Lead Details:</span>
-          <span className="text-gray-700">
-            ID: <span className="font-semibold">{lead.id}</span>
-          </span>
-          <span className="text-gray-400">|</span>
-          <span className="text-gray-700">
-            Created At:{" "}
-            <span className="font-semibold">
-              {new Date(lead.createdAt).toLocaleString()}
+      <div className="px-4 sm:px-5 py-3 border-b border-gray-200">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs">
+            <span className="text-gray-700 font-medium">Lead Details:</span>
+            <span className="text-gray-700">
+              ID: <span className="font-semibold">{lead.id}</span>
             </span>
-          </span>
-          <span className="text-gray-400">|</span>
-          <span className="text-gray-700">
-            Last Update At:{" "}
-            <span className="font-semibold">
-              {new Date(lead.updatedAt).toLocaleString()}
+            <span className="text-gray-400 hidden sm:inline">|</span>
+            <span className="text-gray-700">
+              Created At:{" "}
+              <span className="font-semibold">
+                {new Date(lead.createdAt).toLocaleString()}
+              </span>
             </span>
-          </span>
-          <span className="text-gray-400">|</span>
-          <span className="text-gray-700">
-            Created By:{" "}
-            <span className="font-semibold">Maohmmad Mamun Hossain</span>
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setShowSms(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+            <span className="text-gray-400 hidden sm:inline">|</span>
+            <span className="text-gray-700">
+              Last Update At:{" "}
+              <span className="font-semibold">
+                {new Date(lead.updatedAt).toLocaleString()}
+              </span>
+            </span>
+            <span className="text-gray-400 hidden sm:inline">|</span>
+            <span className="text-gray-700">
+              Created By:{" "}
+              <span className="font-semibold">Maohmmad Mamun Hossain</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              onClick={() => setShowSms(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              />
-            </svg>
-            SMS
-          </button>
-          <button
-            onClick={() => setShowAssign(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+              SMS
+            </button>
+            <button
+              onClick={() => setShowAssign(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-              />
-            </svg>
-            Assign to
-          </button>
-          <button
-            onClick={() => setShowAddTask(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                />
+              </svg>
+              Assign to
+            </button>
+            <button
+              onClick={() => setShowAddTask(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-              />
-            </svg>
-            Add Task
-          </button>
-          <button className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer">
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                />
+              </svg>
+              Add Task
+            </button>
+            <button className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer">
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
+                />
+              </svg>
+              Add To List
+            </button>
+            <button
+              onClick={() => setShowEditLead(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
-              />
-            </svg>
-            Add To List
-          </button>
-          <button
-            onClick={() => setShowEditLead(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50 transition-colors cursor-pointer"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-              />
-            </svg>
-            Edit Profile
-          </button>
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                />
+              </svg>
+              Edit Profile
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Sub Header - Assigned To */}
-      <div className="px-5 py-2 border-b border-gray-200">
+      <div className="px-4 sm:px-5 py-2 border-b border-gray-200">
         <span className="text-xs text-gray-700">
           Assigned To:{" "}
           <span className="font-semibold">{lead.assignedTo || "N/A"}</span>
@@ -234,9 +236,9 @@ export function LeadView({ lead }: LeadViewProps) {
       </div>
 
       {/* Main Content */}
-      <div className="flex">
+      <div className="flex flex-col xl:flex-row">
         {/* Left Sidebar - Lead Info */}
-        <div className="w-72 shrink-0 border-r border-gray-200 p-5">
+        <div className="w-full xl:w-72 shrink-0 border-b xl:border-b-0 xl:border-r border-gray-200 p-4 sm:p-5">
           <div className="flex flex-col items-start mb-5">
             <div
               className="w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold mb-2"
@@ -329,7 +331,7 @@ export function LeadView({ lead }: LeadViewProps) {
                 <span className="text-xs text-gray-500">No</span>
                 <button
                   onClick={() => setWalkIn(!walkIn)}
-                  className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${walkIn ? "bg-[#0B3A5D]" : "bg-gray-300"}`}
+                  className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${walkIn ? "bg-[#0B3A5D]" : "bg-gray-300"}`}
                 >
                   <span
                     className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform shadow ${walkIn ? "translate-x-[18px]" : "translate-x-0.5"}`}
@@ -342,9 +344,9 @@ export function LeadView({ lead }: LeadViewProps) {
         </div>
 
         {/* Right Content */}
-        <div className="flex-1 p-5">
+        <div className="flex-1 min-w-0 p-4 sm:p-5">
           {/* Info Cards Grid */}
-          <div className="grid grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 mb-6">
             <InfoCard
               icon="cap"
               label="Course Level"
@@ -390,7 +392,7 @@ export function LeadView({ lead }: LeadViewProps) {
 
           {/* Lifecycle Stage & Status Pipeline */}
           <div className="mb-6 bg-gray-50 rounded-lg p-4">
-            <div className="grid grid-cols-[180px_1fr] gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
               <div>
                 <p className="text-xs text-gray-500 font-medium mb-1">
                   Lifecycle Stage
@@ -399,49 +401,56 @@ export function LeadView({ lead }: LeadViewProps) {
               </div>
               <div>
                 <p className="text-xs text-gray-500 font-medium mb-3">Status</p>
-                <div style={{ height: "36px", width: "100%" }}>
-                  <svg
-                    viewBox="0 0 1000 36"
-                    preserveAspectRatio="none"
-                    style={{ width: "100%", height: "90%" }}
+                <div className="overflow-x-auto">
+                  <div
+                    style={{ height: "36px", width: "100%", minWidth: "400px" }}
                   >
-                    {statusSteps.map((step, i) => {
-                      const isActive = i === 0;
-                      const stepWidth = 1000 / statusSteps.length;
-                      const x = i * stepWidth;
-                      const chevronW = 30;
-                      const r = 18;
+                    <svg
+                      viewBox="0 0 1000 36"
+                      preserveAspectRatio="none"
+                      style={{ width: "100%", height: "90%" }}
+                    >
+                      {statusSteps.map((step, i) => {
+                        const isActive = i === 0;
+                        const stepWidth = 1000 / statusSteps.length;
+                        const x = i * stepWidth;
+                        const chevronW = 30;
+                        const r = 18;
 
-                      let d: string;
-                      if (i === 0) {
-                        d = `M${r},0 L${x + stepWidth - chevronW},0 L${x + stepWidth},18 L${x + stepWidth - chevronW},36 L${r},36 A${r},${r} 0 0,1 0,18 A${r},${r} 0 0,1 ${r},0 Z`;
-                      } else if (i === statusSteps.length - 1) {
-                        d = `M${x},0 L${x + stepWidth - r},0 A${r},${r} 0 0,1 ${x + stepWidth},18 A${r},${r} 0 0,1 ${x + stepWidth - r},36 L${x},36 L${x + chevronW},18 Z`;
-                      } else {
-                        d = `M${x},0 L${x + stepWidth - chevronW},0 L${x + stepWidth},18 L${x + stepWidth - chevronW},36 L${x},36 L${x + chevronW},18 Z`;
-                      }
+                        let d: string;
+                        if (i === 0) {
+                          d = `M${r},0 L${x + stepWidth - chevronW},0 L${x + stepWidth},18 L${x + stepWidth - chevronW},36 L${r},36 A${r},${r} 0 0,1 0,18 A${r},${r} 0 0,1 ${r},0 Z`;
+                        } else if (i === statusSteps.length - 1) {
+                          d = `M${x},0 L${x + stepWidth - r},0 A${r},${r} 0 0,1 ${x + stepWidth},18 A${r},${r} 0 0,1 ${x + stepWidth - r},36 L${x},36 L${x + chevronW},18 Z`;
+                        } else {
+                          d = `M${x},0 L${x + stepWidth - chevronW},0 L${x + stepWidth},18 L${x + stepWidth - chevronW},36 L${x},36 L${x + chevronW},18 Z`;
+                        }
 
-                      return (
-                        <g key={step.key}>
-                          <path d={d} fill={isActive ? "#0B3A5D" : "#e5e7eb"} />
-                          <text
-                            x={x + stepWidth / 2}
-                            y={19}
-                            textAnchor="middle"
-                            dominantBaseline="middle"
-                            fill={isActive ? "#ffffff" : "#9ca3af"}
-                            style={{
-                              fontSize: "12px",
-                              fontFamily: "inherit",
-                              fontWeight: 500,
-                            }}
-                          >
-                            {step.label}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
+                        return (
+                          <g key={step.key}>
+                            <path
+                              d={d}
+                              fill={isActive ? "#0B3A5D" : "#e5e7eb"}
+                            />
+                            <text
+                              x={x + stepWidth / 2}
+                              y={19}
+                              textAnchor="middle"
+                              dominantBaseline="middle"
+                              fill={isActive ? "#ffffff" : "#9ca3af"}
+                              style={{
+                                fontSize: "12px",
+                                fontFamily: "inherit",
+                                fontWeight: 500,
+                              }}
+                            >
+                              {step.label}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  </div>
                 </div>
               </div>
             </div>
@@ -449,16 +458,16 @@ export function LeadView({ lead }: LeadViewProps) {
 
           {/* Lead Details Section */}
           <div className="border-t border-gray-200 pt-5">
-            <div className="flex">
+            <div className="flex flex-col md:flex-row">
               {/* Left sidebar */}
-              <div className="w-56 shrink-0 border-r border-gray-200 pr-4">
+              <div className="w-full md:w-56 shrink-0 border-b md:border-b-0 md:border-r border-gray-200 pr-0 md:pr-4 pb-4 md:pb-0 mb-4 md:mb-0">
                 <h3 className="text-sm font-semibold text-gray-900 mb-3">
                   Lead Details
                 </h3>
                 <nav className="space-y-1">
                   <button
                     onClick={() => setActiveDetailTab("activity")}
-                    className={`w-full flex items-center gap-2 px-3 py-2.5 text-sm font-medium rounded transition-colors ${
+                    className={`w-full flex items-center gap-2 px-3 py-2.5 text-sm font-medium rounded transition-colors cursor-pointer ${
                       activeDetailTab === "activity"
                         ? "bg-blue-50 text-[#0B3A5D] border-l-3 border-[#0B3A5D]"
                         : "text-gray-600 hover:bg-gray-50"
@@ -481,7 +490,7 @@ export function LeadView({ lead }: LeadViewProps) {
                   </button>
                   <button
                     onClick={() => setActiveDetailTab("conversation")}
-                    className={`w-full flex items-center gap-2 px-3 py-2.5 text-sm font-medium rounded transition-colors ${
+                    className={`w-full flex items-center gap-2 px-3 py-2.5 text-sm font-medium rounded transition-colors cursor-pointer ${
                       activeDetailTab === "conversation"
                         ? "bg-blue-50 text-[#0B3A5D] border-l-3 border-[#0B3A5D]"
                         : "text-gray-600 hover:bg-gray-50"
@@ -506,12 +515,12 @@ export function LeadView({ lead }: LeadViewProps) {
               </div>
 
               {/* Right content */}
-              <div className="flex-1 pl-6">
+              <div className="flex-1 min-w-0 md:pl-6">
                 {/* Tabs */}
-                <div className="flex items-center gap-6 border-b border-gray-200 mb-4">
+                <div className="flex items-center gap-4 sm:gap-6 border-b border-gray-200 mb-4 overflow-x-auto">
                   <button
                     onClick={() => setActiveContentTab("timeline")}
-                    className={`pb-2.5 text-sm font-medium transition-colors ${
+                    className={`pb-2.5 text-sm font-medium transition-colors cursor-pointer ${
                       activeContentTab === "timeline"
                         ? "text-[#0B3A5D] border-b-2 border-[#0B3A5D]"
                         : "text-gray-500 hover:text-gray-700"
@@ -521,7 +530,7 @@ export function LeadView({ lead }: LeadViewProps) {
                   </button>
                   <button
                     onClick={() => setActiveContentTab("notes")}
-                    className={`pb-2.5 text-sm font-medium transition-colors ${
+                    className={`pb-2.5 text-sm font-medium transition-colors cursor-pointer ${
                       activeContentTab === "notes"
                         ? "text-[#0B3A5D] border-b-2 border-[#0B3A5D]"
                         : "text-gray-500 hover:text-gray-700"
@@ -531,7 +540,7 @@ export function LeadView({ lead }: LeadViewProps) {
                   </button>
                   <button
                     onClick={() => setActiveContentTab("tasks")}
-                    className={`pb-2.5 text-sm font-medium transition-colors ${
+                    className={`pb-2.5 text-sm font-medium transition-colors cursor-pointer ${
                       activeContentTab === "tasks"
                         ? "text-[#0B3A5D] border-b-2 border-[#0B3A5D]"
                         : "text-gray-500 hover:text-gray-700"
@@ -560,18 +569,18 @@ export function LeadView({ lead }: LeadViewProps) {
                                 >
                                   {entry.user.charAt(0)}
                                 </div>
-                                <div className="flex-1 bg-gray-50 rounded-lg px-4 py-2.5 border border-gray-100">
-                                  <p className="text-sm">
+                                <div className="flex-1 bg-gray-50 rounded-lg px-3 sm:px-4 py-2.5 border border-gray-100">
+                                  <p className="text-xs sm:text-sm">
                                     <span className="text-[#0B3A5D] font-medium">
                                       {entry.action}
                                     </span>
-                                    <span className="text-gray-400 mx-2">
+                                    <span className="text-gray-400 mx-1 sm:mx-2">
                                       •
                                     </span>
                                     <span className="text-gray-500 text-xs">
                                       {entry.type}
                                     </span>
-                                    <span className="text-gray-400 mx-2">
+                                    <span className="text-gray-400 mx-1 sm:mx-2">
                                       •
                                     </span>
                                     <span className="text-gray-400 text-xs">
@@ -617,7 +626,7 @@ export function LeadView({ lead }: LeadViewProps) {
                 {activeContentTab === "tasks" && (
                   <div>
                     {/* Task Filters */}
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="flex items-center gap-2 sm:gap-3 mb-4 flex-wrap">
                       {(
                         ["all", "upcoming", "outcome", "completed"] as const
                       ).map((filter) => (
@@ -660,37 +669,39 @@ export function LeadView({ lead }: LeadViewProps) {
 
                     {/* Tasks Table */}
                     <div className="border border-gray-200 rounded-lg overflow-hidden">
-                      <table className="w-full">
-                        <thead className="bg-gray-50">
-                          <tr>
-                            <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
-                              Task
-                            </th>
-                            <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
-                              Due Date
-                            </th>
-                            <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
-                              Owner
-                            </th>
-                            <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
-                              Outcome
-                            </th>
-                            <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
-                              Actions
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-gray-200">
-                          <tr>
-                            <td
-                              colSpan={5}
-                              className="px-4 py-10 text-center text-sm text-gray-400"
-                            >
-                              No tasks found
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
+                      <div className="overflow-x-auto">
+                        <table className="w-full min-w-[600px]">
+                          <thead className="bg-gray-50">
+                            <tr>
+                              <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
+                                Task
+                              </th>
+                              <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
+                                Due Date
+                              </th>
+                              <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
+                                Owner
+                              </th>
+                              <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
+                                Outcome
+                              </th>
+                              <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">
+                                Actions
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-gray-200">
+                            <tr>
+                              <td
+                                colSpan={5}
+                                className="px-4 py-10 text-center text-sm text-gray-400"
+                              >
+                                No tasks found
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
                   </div>
                 )}
