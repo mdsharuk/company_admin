@@ -59,6 +59,30 @@
       animation-delay: 0.24s;
     }
   }
+
+  &--compact {
+    gap: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    box-shadow: none;
+
+    span {
+      width: 3px;
+
+      &:nth-child(1) {
+        height: 7px;
+      }
+
+      &:nth-child(2) {
+        height: 12px;
+      }
+
+      &:nth-child(3) {
+        height: 9px;
+      }
+    }
+  }
 }
 
 @keyframes m4-loader-rise {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authApi } from "@/lib/api/auth.api";
 import { useDispatch } from "react-redux";
@@ -10,35 +10,30 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const emailRef = useRef<HTMLInputElement>(null);
-  const passwordRef = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState("");
   const router = useRouter();
   const dispatch = useDispatch();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail || !password) {
+      setError("Please enter your email and password.");
+      return;
+    }
+
+    setError("");
     setLoading(true);
     try {
-      const { data } = await authApi.login({ email, password } as any);
+      const { data } = await authApi.login({
+        email: normalizedEmail,
+        password,
+      });
       dispatch(setAccessToken(data.accessToken));
-
-      // Redirect based on role
-      const role = (data as any).role || "company_admin";
-      const ROLE_TITLE_MAP: Record<string, string> = {
-        company_admin: "Study Abroad Company Admin",
-        branch_admin: "Study Abroad Branch Admin",
-        student: "Study Abroad Student Portal",
-      };
-      document.title = ROLE_TITLE_MAP[role] || "Study Abroad";
-      if (role === "branch_admin") {
-        router.replace("/branch-admin/dashboard/branch-overview");
-      } else if (role === "student") {
-        router.replace("/portal/dashboard");
-      } else {
-        router.replace("/company-admin/dashboard/company-overview");
-      }
-    } catch (err) {
-      alert("Login failed");
+      router.replace("/");
+    } catch {
+      setError("Login failed. Please check your email and password.");
     } finally {
       setLoading(false);
     }
@@ -59,46 +54,62 @@ export default function LoginPage() {
           </div>
 
           <h1 className="mb-1.5 text-2xl sm:text-[28px] font-bold leading-tight text-gray-900">
-            Welcome to Company Admin
+            Welcome to Study Abroad SaaS Admin
           </h1>
           <p className="mb-7 text-sm text-gray-500">
-            Sign in to manage your company operations
+            Get started — it&apos;s free. No credit card needed.
           </p>
 
           <form
             onSubmit={submit}
+            noValidate
             autoComplete="off"
             className="flex flex-col gap-3"
           >
             <input
-              ref={emailRef}
               type="email"
               placeholder="name@company.com"
               required
-              autoComplete="off"
+              autoComplete="email"
+              name="email"
               style={{ height: 48, borderRadius: 8 }}
               className="w-full border border-gray-300 px-4 text-[15px] text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#0073ea] focus:ring-2 focus:ring-[#0073ea]/10"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={!!error}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error) setError("");
+              }}
             />
 
             <input
-              ref={passwordRef}
               type="password"
               placeholder="Password"
               required
-              autoComplete="one-time-code"
+              autoComplete="current-password"
+              name="password"
               style={{ height: 48, borderRadius: 8 }}
               className="w-full border border-gray-300 px-4 text-[15px] text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#0073ea] focus:ring-2 focus:ring-[#0073ea]/10"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              aria-invalid={!!error}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (error) setError("");
+              }}
             />
+
+            {error && (
+              <p role="alert" className="text-sm font-medium text-red-600">
+                {error}
+              </p>
+            )}
 
             <button
               type="submit"
               disabled={loading}
               style={{ height: 48, borderRadius: 8 }}
-              className="w-full bg-[#0073ea] text-base font-semibold text-white transition hover:bg-[#0060c6] active:scale-[0.98] disabled:opacity-70 cursor-pointer"
+              aria-busy={loading}
+              className="w-full cursor-pointer bg-[#0073ea] text-base font-semibold text-white transition hover:bg-[#0060c6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading ? "Signing in..." : "Continue"}
             </button>
@@ -106,19 +117,19 @@ export default function LoginPage() {
 
           <p className="mt-4 text-center text-xs leading-relaxed text-gray-400">
             By proceeding, you agree to the{" "}
-            <a href="#" className="text-[#0073ea] hover:underline cursor-pointer">
+            <a href="#" className="text-[#0073ea] hover:underline">
               Terms of Service
             </a>{" "}
             and{" "}
-            <a href="#" className="text-[#0073ea] hover:underline cursor-pointer">
+            <a href="#" className="text-[#0073ea] hover:underline">
               Privacy Policy
             </a>
           </p>
 
           <p className="mt-8 text-center text-sm text-gray-500">
-            Don&apos;t have an account?{" "}
-            <a href="#" className="font-medium text-[#0073ea] hover:underline cursor-pointer">
-              Contact Admin
+            Already have an account?{" "}
+            <a href="#" className="font-medium text-[#0073ea] hover:underline">
+              Log in
             </a>
           </p>
         </div>

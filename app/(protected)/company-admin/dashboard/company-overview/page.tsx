@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { StatCard, StatCardGrid, BarChart, ActivityFeed, Card, CardHeader, CardPadding } from "@/modules/@common";
 import Breadcrumb from "@/modules/@common/breadcrumb";
 import { Users, GraduationCap, FileText, DollarSign, Building2, UserCheck, UserPlus, ClipboardCheck } from "lucide-react";
@@ -80,14 +81,14 @@ export default function CompanyOverviewPage() {
           <CardHeader title="Quick Actions" />
           <div className="flex flex-wrap gap-3">
             {shortcuts.map((s) => (
-              <a
+              <Link
                 key={s.label}
                 href={s.href}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-white text-sm font-medium transition-colors ${s.color}`}
               >
                 <s.icon size={16} />
                 {s.label}
-              </a>
+              </Link>
             ))}
           </div>
         </CardPadding>

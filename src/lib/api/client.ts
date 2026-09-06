@@ -6,8 +6,11 @@ import { clearNav } from "@/store/nav.slice";
 let isRefreshing = false;
 let failedQueue: Array<{
   resolve: (token: string) => void;
-  reject: (err: any) => void;
+  reject: (err: unknown) => void;
 }> = [];
+
+const AUTH_UNAUTHORIZED_EVENT = "auth:unauthorized";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 const processQueue = (error: Error | null, token: string | null) => {
   failedQueue.forEach((p) => (error ? p.reject(error) : p.resolve(token!)));
@@ -15,7 +18,7 @@ const processQueue = (error: Error | null, token: string | null) => {
 };
 
 export const apiClient: AxiosInstance = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL ?? "/api",
+  baseURL: API_BASE_URL,
   withCredentials: true,
 });
 
@@ -30,7 +33,16 @@ apiClient.interceptors.response.use(
   (response) => response,
   async (error) => {
     const original = error.config;
-    if (error.response?.status === 401 && !original._retry) {
+    const isCredentialRequest =
+      original?.url?.endsWith("/auth/login") ||
+      original?.url?.endsWith("/auth/refresh");
+
+    if (
+      error.response?.status === 401 &&
+      original &&
+      !original._retry &&
+      !isCredentialRequest
+    ) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
@@ -44,11 +56,11 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
       try {
         const { data } = await axios.post(
-          "/api/auth/refresh",
+          "/auth/refresh",
           {},
           {
             withCredentials: true,
-            baseURL: process.env.NEXT_PUBLIC_API_URL ?? "",
+            baseURL: API_BASE_URL,
           },
         );
         store.dispatch(setAccessToken(data.accessToken));
@@ -59,7 +71,9 @@ apiClient.interceptors.response.use(
         processQueue(refreshError as Error, null);
         store.dispatch(clearAuth());
         store.dispatch(clearNav());
-        if (typeof window !== "undefined") window.location.href = "/login";
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(new Event(AUTH_UNAUTHORIZED_EVENT));
+        }
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

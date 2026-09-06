@@ -1,14 +1,16 @@
 import { apiClient } from "./client";
 import type {
   LoginPayload,
-  TokenResponse,
+  LoginResponse,
+  AuthBootstrapResponse,
   UserProfile,
 } from "@/types/auth.types";
 import type { MenuModule } from "@/types/menu.types";
 
 export const authApi = {
   login: (payload: LoginPayload) =>
-    apiClient.post<TokenResponse>("/auth/login", payload),
+    apiClient.post<LoginResponse>("/auth/login", payload),
+  bootstrap: () => apiClient.get<AuthBootstrapResponse>("/auth/bootstrap"),
   validate: () => apiClient.get<{ valid: boolean }>("/auth/validate"),
   refresh: () => apiClient.post<{ accessToken: string }>("/auth/refresh"),
   profile: () => apiClient.get<UserProfile>("/auth/profile"),

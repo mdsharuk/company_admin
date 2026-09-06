@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { authApi } from "@/lib/api/auth.api";
 import { useDispatch, useSelector } from "react-redux";
 import { clearAuth } from "@/store/auth.slice";
@@ -167,6 +168,18 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
 
   const userEmail = auth.user?.email || "User";
   const userName = auth.user?.name || userEmail.split("@")[0];
+  const homeHref =
+    auth.user?.role === "branch_admin"
+      ? "/branch-admin/dashboard/branch-overview"
+      : auth.user?.role === "student"
+        ? "/portal/dashboard"
+        : "/company-admin/dashboard/company-overview";
+  const profileHref =
+    auth.user?.role === "branch_admin"
+      ? "/branch-admin/profile/my-profile"
+      : auth.user?.role === "student"
+        ? "/portal/my-profile"
+        : "/company-admin/profile/my-profile";
 
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-[1001] relative">
@@ -185,14 +198,14 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
             )}
           </button>
 
-          <a href="#" className="flex items-center gap-3 cursor-pointer">
+          <Link href={homeHref} className="flex items-center gap-3 cursor-pointer">
             <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center shadow-sm">
               <span className="text-white font-bold text-sm">SA</span>
             </div>
             <span className="font-semibold text-gray-900 hidden sm:inline text-lg">
               Study Abroad
             </span>
-          </a>
+          </Link>
         </div>
 
         {/* Right Section - Actions and Profile */}
@@ -397,15 +410,16 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
 
                 {/* Menu Items */}
                 <div className="py-1.5">
-                  <a
-                    href="/company-admin/profile/my-profile"
+                  <Link
+                    href={profileHref}
+                    onClick={() => setShowDropdown(false)}
                     className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors mx-1.5 rounded-lg cursor-pointer"
                   >
                     <User size={17} className="text-gray-500" />
                     <span className="text-[13px] font-medium text-gray-700">
                       View Profile
                     </span>
-                  </a>
+                  </Link>
                 </div>
 
                 {/* Divider */}
