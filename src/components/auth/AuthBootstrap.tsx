@@ -14,9 +14,20 @@ import { clearNav, setModules } from "@/store/nav.slice";
 import { AppLoader } from "@/components/ui/AppLoader";
 
 const ROLE_TITLE_MAP: Record<string, string> = {
+  system_admin: "Study Abroad Super Admin",
   company_admin: "Study Abroad Company Admin",
   branch_admin: "Study Abroad Branch Admin",
+  manager: "Study Abroad Manager",
+  call_center_agent: "Study Abroad Call Center",
+  counsellor: "Study Abroad Counsellor",
+  admission_officer: "Study Abroad Admission Officer",
+  visa_officer: "Study Abroad Visa Officer",
+  accounts_officer: "Study Abroad Accounts Officer",
+  marketing_officer: "Study Abroad Marketing Officer",
+  agent: "Study Abroad Agent Portal",
   student: "Study Abroad Student Portal",
+  support_staff: "Study Abroad Support",
+  document_verification_officer: "Study Abroad Document Verification",
 };
 
 const AUTH_UNAUTHORIZED_EVENT = "auth:unauthorized";

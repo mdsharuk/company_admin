@@ -45,8 +45,24 @@ pnpm dev
 
 ## Demo Credentials
 
-- **Email**: admin@company.com
-- **Password**: password
+All demo accounts use the password **`password`**.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Super Admin | superadmin@company.com | password |
+| Company Admin | admin@company.com | password |
+| Branch Admin | branch.admin@company.com | password |
+| Manager | manager@company.com | password |
+| Call Center Agent | callcenter@company.com | password |
+| Counsellor | counsellor@company.com | password |
+| Admission Officer | admission@company.com | password |
+| Visa Officer | visa@company.com | password |
+| Accounts Officer | accounts@company.com | password |
+| Marketing Officer | marketing@company.com | password |
+| Agent / Sub-Agent | agent@company.com | password |
+| Student | student@company.com | password |
+| Support Staff | support@company.com | password |
+| Document Verification Officer | documents@company.com | password |
 
 ## Tech Stack
 

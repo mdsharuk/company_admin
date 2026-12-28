@@ -6,17 +6,12 @@ import { useSelector } from "react-redux";
 import { Dashboard } from "@/modules/dashboard";
 import { AppLoader } from "@/components/ui/AppLoader";
 import type { RootState } from "@/store";
-
-const ROLE_DASHBOARD_ROUTES: Record<string, string> = {
-  company_admin: "/company-admin/dashboard/company-overview",
-  branch_admin: "/branch-admin/dashboard/branch-overview",
-  student: "/portal/dashboard",
-};
+import { ROLE_HOME_ROUTES } from "@/lib/role-routes";
 
 export default function DashboardPage() {
   const router = useRouter();
   const role = useSelector((state: RootState) => state.auth.user?.role);
-  const roleDashboard = role ? ROLE_DASHBOARD_ROUTES[role] : undefined;
+  const roleDashboard = role ? ROLE_HOME_ROUTES[role] : undefined;
 
   useEffect(() => {
     if (roleDashboard) {

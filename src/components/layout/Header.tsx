@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { clearAuth } from "@/store/auth.slice";
 import { clearNav } from "@/store/nav.slice";
 import type { RootState } from "@/store";
+import { getRoleHomeRoute, getRoleProfileRoute } from "@/lib/role-routes";
 import {
   Menu,
   X,
@@ -168,18 +169,8 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
 
   const userEmail = auth.user?.email || "User";
   const userName = auth.user?.name || userEmail.split("@")[0];
-  const homeHref =
-    auth.user?.role === "branch_admin"
-      ? "/branch-admin/dashboard/branch-overview"
-      : auth.user?.role === "student"
-        ? "/portal/dashboard"
-        : "/company-admin/dashboard/company-overview";
-  const profileHref =
-    auth.user?.role === "branch_admin"
-      ? "/branch-admin/profile/my-profile"
-      : auth.user?.role === "student"
-        ? "/portal/my-profile"
-        : "/company-admin/profile/my-profile";
+  const homeHref = getRoleHomeRoute(auth.user?.role);
+  const profileHref = getRoleProfileRoute(auth.user?.role);
 
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-[1001] relative">

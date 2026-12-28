@@ -1,5 +1,30 @@
 {
   "users": {
+    "superadmin@company.com": {
+      "password": "password",
+      "id": "usr_super_admin",
+      "name": "Super Admin",
+      "email": "superadmin@company.com",
+      "role": "system_admin",
+      "accessToken": "super-admin-access-token",
+      "refreshToken": "super-admin-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "manage_companies",
+        "manage_company_subscriptions",
+        "manage_feature_control",
+        "manage_services_module_control",
+        "manage_system_announcements",
+        "manage_support_tickets",
+        "manage_security",
+        "manage_audit_logs",
+        "manage_users",
+        "manage_roles",
+        "manage_settings",
+        "view_reports"
+      ],
+      "menus": []
+    },
     "admin@company.com": {
       "password": "password",
       "id": "usr_company_admin",
@@ -65,6 +90,170 @@
       ],
       "menus": []
     },
+    "manager@company.com": {
+      "password": "password",
+      "id": "usr_manager",
+      "name": "Operations Manager",
+      "email": "manager@company.com",
+      "role": "manager",
+      "accessToken": "manager-access-token",
+      "refreshToken": "manager-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_company_profile",
+        "manage_branches",
+        "manage_users",
+        "manage_roles",
+        "manage_leads",
+        "manage_call_center",
+        "manage_counselling",
+        "manage_students",
+        "manage_services",
+        "manage_packages",
+        "manage_applications",
+        "manage_visa",
+        "manage_documents",
+        "manage_accounts",
+        "manage_agents",
+        "manage_marketing",
+        "manage_tasks",
+        "view_reports",
+        "view_audit_logs"
+      ],
+      "menus": []
+    },
+    "callcenter@company.com": {
+      "password": "password",
+      "id": "usr_call_center_agent",
+      "name": "Call Center Agent",
+      "email": "callcenter@company.com",
+      "role": "call_center_agent",
+      "accessToken": "call-center-agent-access-token",
+      "refreshToken": "call-center-agent-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_leads",
+        "manage_leads",
+        "manage_call_center",
+        "manage_tasks",
+        "view_notifications"
+      ],
+      "menus": []
+    },
+    "counsellor@company.com": {
+      "password": "password",
+      "id": "usr_counsellor",
+      "name": "Student Counsellor",
+      "email": "counsellor@company.com",
+      "role": "counsellor",
+      "accessToken": "counsellor-access-token",
+      "refreshToken": "counsellor-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "manage_leads",
+        "manage_counselling",
+        "manage_students",
+        "view_applications",
+        "view_visa",
+        "view_documents",
+        "manage_tasks",
+        "view_notifications"
+      ],
+      "menus": []
+    },
+    "admission@company.com": {
+      "password": "password",
+      "id": "usr_admission_officer",
+      "name": "Admission Officer",
+      "email": "admission@company.com",
+      "role": "admission_officer",
+      "accessToken": "admission-officer-access-token",
+      "refreshToken": "admission-officer-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_leads",
+        "manage_students",
+        "manage_applications",
+        "view_visa",
+        "view_documents",
+        "manage_tasks",
+        "view_notifications"
+      ],
+      "menus": []
+    },
+    "visa@company.com": {
+      "password": "password",
+      "id": "usr_visa_officer",
+      "name": "Visa Officer",
+      "email": "visa@company.com",
+      "role": "visa_officer",
+      "accessToken": "visa-officer-access-token",
+      "refreshToken": "visa-officer-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_students",
+        "view_applications",
+        "manage_visa",
+        "manage_documents",
+        "manage_tasks",
+        "view_notifications"
+      ],
+      "menus": []
+    },
+    "accounts@company.com": {
+      "password": "password",
+      "id": "usr_accounts_officer",
+      "name": "Accounts Officer",
+      "email": "accounts@company.com",
+      "role": "accounts_officer",
+      "accessToken": "accounts-officer-access-token",
+      "refreshToken": "accounts-officer-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_students",
+        "manage_accounts",
+        "view_reports",
+        "manage_tasks",
+        "view_notifications"
+      ],
+      "menus": []
+    },
+    "marketing@company.com": {
+      "password": "password",
+      "id": "usr_marketing_officer",
+      "name": "Marketing Officer",
+      "email": "marketing@company.com",
+      "role": "marketing_officer",
+      "accessToken": "marketing-officer-access-token",
+      "refreshToken": "marketing-officer-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "manage_marketing",
+        "manage_leads",
+        "view_reports",
+        "manage_tasks",
+        "view_notifications"
+      ],
+      "menus": []
+    },
+    "agent@company.com": {
+      "password": "password",
+      "id": "usr_agent",
+      "name": "Sub Agent",
+      "email": "agent@company.com",
+      "role": "agent",
+      "accessToken": "agent-access-token",
+      "refreshToken": "agent-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_agent_leads",
+        "manage_agent_leads",
+        "view_agent_students",
+        "view_agent_commission",
+        "view_agent_performance"
+      ],
+      "menus": []
+    },
     "student@company.com": {
       "password": "password",
       "id": "usr_student",
@@ -93,6 +282,43 @@
         "view_own_notifications",
         "create_support_request",
         "view_support_history"
+      ],
+      "menus": []
+    },
+    "support@company.com": {
+      "password": "password",
+      "id": "usr_support_staff",
+      "name": "Support Staff",
+      "email": "support@company.com",
+      "role": "support_staff",
+      "accessToken": "support-staff-access-token",
+      "refreshToken": "support-staff-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_support_tickets",
+        "manage_support_tickets",
+        "view_notifications",
+        "manage_tasks"
+      ],
+      "menus": []
+    },
+    "documents@company.com": {
+      "password": "password",
+      "id": "usr_document_verification_officer",
+      "name": "Document Verification Officer",
+      "email": "documents@company.com",
+      "role": "document_verification_officer",
+      "accessToken": "document-verification-officer-access-token",
+      "refreshToken": "document-verification-officer-refresh-token",
+      "permissions": [
+        "view_dashboard",
+        "view_students",
+        "view_applications",
+        "view_documents",
+        "manage_documents",
+        "verify_documents",
+        "manage_tasks",
+        "view_notifications"
       ],
       "menus": []
     }
